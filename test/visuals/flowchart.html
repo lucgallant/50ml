@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearbox oil flowchart</title>
+<meta name="claude:search" content="A plain-language yes/no flowchart with three cold-climate cases (−40, −30 and −20°C), for choosing the oil in a small snowblower auger worm gearbox. Nine questions about maker's spec, coldest start, hottest running, gear material, leaks and change interval knock candidate oils off a list until one is left. Also called a decision tree or oil selection algorithm.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#5c5c5c,#a3a3a3);--grid:light-dark(#dcdcdc,#333);--red:light-dark(#e4002b,#ff4d6a);--band:light-dark(#f1f1f1,#1c1c1c);--ok:light-dark(#111,#eee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font:800 clamp(30px,4.6vw,50px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 12px;max-width:20ch}
+p{max-width:68ch;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol::before{content:"";position:absolute;left:21px;top:20px;bottom:40px;border-left:3px solid var(--ink)}
+li.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;margin-bottom:26px;position:relative}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 20px Archivo,system-ui,sans-serif;font-stretch:112%;z-index:1}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 28px;border-top:3px solid var(--ink);padding-top:10px}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+.q{font:800 clamp(21px,2.4vw,27px)/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 8px}
+.rule{display:inline-block;background:var(--band);padding:4px 10px;border-radius:4px;font-weight:600;margin:2px 0 8px}
+.ans{font-size:15px}
+.ans b{color:var(--red)}
+.yt{font-size:15px;border-left:3px solid var(--red);padding-left:10px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.chip{font-size:14px;padding:5px 10px;border-radius:16px;border:1.5px solid var(--ink);white-space:nowrap}
+.chip.out{border-color:var(--grid);color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.chip.new{border-color:var(--red);color:var(--red);font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
+.chip.win{background:var(--ink);color:var(--bg);font-weight:600}
+.lbl{font-size:13px;color:var(--mut);width:100%;margin-bottom:2px}
+.end{background:var(--ink);color:var(--bg)}
+.end h2{font:800 clamp(28px,4vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 10px}
+.end p{color:inherit}
+.ch{font:800 clamp(24px,3vw,32px)/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 16px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.case{background:var(--bg);border-top:6px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.case:first-child{border-color:var(--red)}
+.case .ct{font-weight:600;font-size:15px}
+.case b{font:800 44px/1 Archivo,system-ui,sans-serif;font-stretch:112%}
+.case:first-child b{color:var(--red)}
+.case p{margin:0;font-size:15px}
+.case .tst{background:var(--band);padding:4px 8px;border-radius:4px;font-weight:600;font-size:14px}
+.case .one{font-weight:600}
+.case .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.alt{background:var(--band)}
+.flag{border:3px solid var(--red);padding:12px 16px;border-radius:6px;max-width:72ch}
+.flag b{color:var(--red)}
+.ph{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px dashed var(--red);color:var(--red);border-radius:4px}
+
+.modes{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.modes button{font:600 16px Archivo,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:24px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes button:focus-visible,.wk button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.wk{max-width:920px;margin:0 auto}
+.rail::before,.trail::before{display:none}
+.rail{display:flex;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.rail li{flex:1;height:8px;border-radius:4px;background:var(--grid)}
+.rail li.done{background:var(--ink)}
+.rail li.now{background:var(--red)}
+.kicker{font:600 15px Archivo,system-ui,sans-serif;color:var(--red);letter-spacing:.02em;margin:0 0 6px}
+.wq{font:800 clamp(28px,4.4vw,44px)/1.08 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 12px}
+.wexp{font-size:clamp(17px,2vw,20px);max-width:60ch;margin:0 0 18px}
+.opts{display:grid;gap:10px;margin:0 0 20px}
+.opts button{font:600 clamp(18px,2.1vw,21px)/1.25 Archivo,system-ui,sans-serif;text-align:left;min-height:60px;padding:14px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.opts button small{font:400 15px Archivo,system-ui,sans-serif;color:var(--mut)}
+.opts button:hover{background:var(--band)}
+.opts button:disabled{opacity:.35;cursor:not-allowed}
+.opts button.yt{border-color:var(--red)}
+.shelf{border-top:3px solid var(--ink);padding-top:12px;margin-top:6px}
+.shelf .lbl{font-size:14px}
+.shelf .chips{gap:8px}
+.shelf .chip{font-size:16px;padding:6px 12px}
+.chip .v{font-weight:400;color:var(--mut);margin-left:6px;font-size:14px}
+.chip.win .v{color:inherit;opacity:.8}
+.note{border-left:4px solid var(--red);padding:6px 0 6px 12px;font-size:17px;margin:0 0 18px;max-width:62ch}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav button{font:600 16px Archivo,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:24px;border:2px solid var(--grid);background:var(--bg);color:var(--ink);cursor:pointer}
+.trail{list-style:none;margin:22px 0 0;padding:0;font-size:15px;color:var(--mut)}
+.trail li{padding:6px 0;border-top:1px solid var(--grid)}
+.trail b{color:var(--ink);font-weight:600}
+.res{font:800 clamp(40px,7vw,72px)/1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:4px 0 12px}
+.resband{display:inline-block;background:var(--band);padding:6px 12px;border-radius:6px;font-weight:600;font-size:17px;margin:0 0 14px}
+.tagline{font:800 clamp(22px,3vw,30px)/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:18px 0 6px}
+</style>
+<style id="vmcss">
+/* ---- Video mode (#video) only: every rule starts with html.vm ---- */
+html.vm{color-scheme:dark;--bg:#111315;--ink:#f2f2f2;--mut:#aab1b8;--grid:#3a4047;--red:#ff4d6a;--band:#1d2024;--amber:#ffb020}
+html.vm,html.vm body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111315}
+html.vm body>*:not(#vmStage){display:none!important}
+html.vm #vmStage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse 120% 90% at 25% 0%,#1b1f23 0,#111315 65%);color:var(--ink);font:26px/1.4 Archivo,system-ui,sans-serif;border-top:8px solid var(--red)}
+html.vm .vs{position:absolute;inset:0;padding:44px 72px 300px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+html.vm .vs.on{opacity:1;visibility:visible}
+html.vm .vt{font:800 54px/1.06 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 24px;max-width:1776px;letter-spacing:-.005em}
+html.vm .vc{flex:1 1 auto;min-height:0;position:relative}
+html.vm .vf{position:absolute;left:370px;right:460px;bottom:34px;max-height:236px;display:flex;flex-direction:column;justify-content:flex-end;font-size:20px;line-height:1.35;color:var(--mut)}
+html.vm .vf p,html.vm .vf .mut{margin:0;font-size:20px;max-width:none}
+html.vm .vs p{max-width:none}
+html.vm .vs .mut{font-size:20px;color:var(--mut)}
+html.vm #vmGuide{display:none}
+html.vm.vmg #vmGuide{display:block}
+html.vm #vmGuide i{position:absolute;bottom:0;border:3px dashed #38c6ff;background:#38c6ff22;color:#38c6ff;font:600 18px Archivo,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;pointer-events:none;z-index:9}
+html.vm #vmGuide .cam{right:0;width:420px;height:300px}
+html.vm #vmGuide .hm{left:0;width:330px;height:230px}
+html.vm #vmCount{display:none;position:absolute;right:24px;top:14px;font:600 18px Archivo,system-ui,sans-serif;color:var(--mut);z-index:9}
+html.vm.vmn #vmCount{display:block}
+html.vm .cover{justify-content:center}
+html.vm .cover .vc{flex:0 0 auto}
+html.vm .cover .vt{font-size:76px;line-height:1.04;max-width:1500px;margin-bottom:40px}
+html.vm .vs .flag{font-size:32px;line-height:1.4;max-width:1500px;border-width:4px;padding:22px 28px;border-radius:10px}
+html.vm .walkS{padding-top:40px}
+html.vm #wk{max-width:none;margin:0;height:100%}
+html.vm #wk .rail{margin:0 0 26px;gap:10px}html.vm #wk .rail li{height:12px;border-radius:6px}
+html.vm #wk .wG{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:start}
+html.vm #wk .kicker{font-size:24px;margin-bottom:8px}
+html.vm #wk .wq{font-size:58px;line-height:1.06;margin-bottom:16px}
+html.vm #wk .wexp{font-size:27px;line-height:1.4;margin-bottom:24px}
+html.vm #wk .opts{gap:14px;margin:0}
+html.vm #wk .opts button{font-size:28px;min-height:76px;padding:14px 24px;border-radius:12px;background:var(--band);border-color:var(--grid);border-width:3px}
+html.vm #wk .opts button.yt{border-color:var(--red)}
+html.vm #wk .opts button:hover{background:#2a2f35}
+html.vm #wk .opts button small{font-size:21px;color:var(--mut)}
+html.vm #wk .shelf{margin:0 0 18px;padding-top:14px}
+html.vm #wk .shelf .lbl{font-size:21px;margin-bottom:8px}
+html.vm #wk .shelf .chips{gap:10px}
+html.vm #wk .shelf .chip{font-size:22px;padding:7px 14px;border-radius:22px}
+html.vm #wk .chip .v{font-size:19px}
+html.vm #wk .nav{margin-top:8px}html.vm #wk .nav button{font-size:19px;min-height:44px;padding:6px 18px;background:var(--band)}
+html.vm #wk .trail{font-size:19px;margin-top:16px}html.vm #wk .trail li{padding:5px 0}
+html.vm #wk.isRes .trail{display:none}
+html.vm #wk .res{font-size:84px;margin:4px 0 16px}
+html.vm #wk .resband{font-size:25px;padding:10px 16px}
+html.vm #wk .tagline{font-size:38px}
+html.vm #wk .mut{font-size:19px}
+html.vm .vs .cases{gap:30px}
+html.vm .vs .case{background:var(--band);padding:20px 24px 24px;gap:10px;border-top-width:8px;border-radius:0 0 10px 10px}
+html.vm .vs .case .ct{font-size:24px}
+html.vm .vs .case b{font-size:72px}
+html.vm .vs .case p{font-size:21px;line-height:1.35}
+html.vm .vs .case .tst{font-size:20px;background:#2a2f35}
+html.vm .vs .case .one{font-size:24px}
+html.vm .vs .case .sub{font-size:18px}
+html.vm .vs .case .chip{font-size:19px;padding:5px 12px}
+html.vm ol.vmsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;margin:0;padding:0}
+html.vm ol.vmsteps::before{display:none}
+html.vm ol.vmsteps li.step{display:flex;flex-direction:column;gap:12px;margin:0}
+html.vm ol.vmsteps .dot{width:58px;height:58px;font-size:28px}
+html.vm ol.vmsteps .body{display:flex;flex-direction:column;gap:12px;border-top-width:4px;padding-top:12px}
+html.vm ol.vmsteps .q{font-size:32px;line-height:1.12;margin:0 0 8px}
+html.vm ol.vmsteps .rule{font-size:21px;padding:5px 12px;background:#2a2f35}
+html.vm ol.vmsteps .ans{font-size:21px;line-height:1.38;margin:8px 0 0}
+html.vm ol.vmsteps .chips{gap:7px}
+html.vm ol.vmsteps .chip{font-size:16px;padding:3px 10px}
+html.vm ol.vmsteps .lbl{font-size:16px}
+html.vm ol.vmsteps .yt{font-size:20px;line-height:1.35;margin-top:8px;padding-left:14px}
+html.vm .endS{justify-content:center;background:radial-gradient(ellipse 120% 90% at 25% 0%,#22262b 0,#15181b 65%)}
+html.vm .endS .vc{border-left:12px solid var(--red);padding-left:40px}
+html.vm .endS .vc{flex:0 0 auto}
+html.vm .endS h2{font:800 60px/1.08 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 30px;max-width:1700px}
+html.vm .endS p{font-size:28px;line-height:1.42;max-width:1600px;margin:0}
+html.vm ol.vmsteps li.step{gap:8px}
+html.vm ol.vmsteps .dot{width:50px;height:50px;font-size:24px}
+html.vm ol.vmsteps .body{gap:8px}
+html.vm ol.vmsteps .q{margin:0 0 4px}
+html.vm ol.vmsteps .ans{font-size:20px}
+html.vm ol.vmsteps .yt{font-size:19px}
+</style>
+</head>
+<body>
+<a class="lgsw" href="flowchart-fr.html" lang="fr" style="position:absolute;top:14px;right:16px;z-index:5;font:700 13px Archivo,system-ui,sans-serif;padding:5px 12px;border:1.5px solid #c5cad0;border-radius:999px;color:inherit;text-decoration:none;background:rgba(255,255,255,.85)">FR</a><script>document.querySelector(".lgsw").onclick=()=>{try{localStorage.setItem("50ml-lang","fr")}catch(e){}};if(/^#video/.test(location.hash))document.querySelector(".lgsw").remove()</script>
+<header class="band"><div class="wrap">
+<h1>Nine questions, three cold cases: how to pick the auger gearbox oil</h1>
+<p>Start with every oil on the shelf. Each question knocks some off. Whatever survives them all is safe, and the maker's spec breaks the tie. The note with the red line under each question is the YT624 answer.</p>
+<p class="flag"><b>Plan for −40°C.</b> It's rare, but it's real. In Kapuskasing, 35 % of winters have a night at −40°C or colder, and 82 % have a morning at −30°C or colder right after a 5 cm snowfall. The record morning after a snowfall was −42°C, on 16 January 1982. So the flowchart works through three cases. The notes under each step give the Case 1 answer.</p>
+<p class="mut">Running temperature: the box runs at outdoor to outdoor + 10°C (thermal-camera test, 23 Dec 2026). Weather data: NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
+<div class="modes" role="group" aria-label="View"><button id="mWalk" aria-pressed="true">Click through it</button><button id="mFull" aria-pressed="false">See the full chart</button></div>
+</div></header>
+
+<section class="band" id="walk" aria-live="polite"><div class="wk" id="wk"></div></section>
+
+<div id="full" hidden>
+
+<section class="band alt"><div class="wrap">
+<h2 class="ch">Pick your case</h2>
+<div class="cases">
+<div class="case"><span class="ct">Case 1: real extreme</span><b>−40°C</b><p>Anyone who could ever blow at −40. In Kapuskasing, 35 % of winters have a −40 night; the worst post-snowfall morning was −42°C.</p><p class="tst">Rated to −40; nothing passes the channel test, so least bad by wear</p><div class="chips"><span class="chip win">0W-30 syn</span></div><p class="sub">Also channel at the start, more wear running:</p><div class="chips"><span class="chip ">0W-20 syn</span><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="sub">Channel deeply:</p><div class="chips"><span class="chip ">75W-90 syn</span><span class="chip ">75W-140 syn</span></div><p class="one">0W-30. It channels for the first minutes at −40°C, like every oil, and wears least once running.</p></div>
+<div class="case"><span class="ct">Case 2: Kapuskasing typical</span><b>−30°C</b><p>82 % of Kapuskasing winters have a −30 morning right after a 5 cm snowfall. Extremes stay above −35.</p><p class="tst">Rated to −30; no channel at −30; least wear wins</p><div class="chips"><span class="chip win">5W-30 min</span><span class="chip win">5W-30 syn</span></div><p class="sub">Pass, but more wear (2–5×):</p><div class="chips"><span class="chip ">0W-30 syn</span><span class="chip ">5W-20 syn</span><span class="chip ">0W-20 syn</span><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="sub">Channel at −30°C:</p><div class="chips"><span class="chip ">10W-30 min</span><span class="chip ">10W-30 syn</span><span class="chip ">75W-90 syn</span><span class="chip ">75W-140 syn</span></div><p class="one">5W-30 mineral: least wear, and it just passes (9,900 cSt). Yamaha's 10W-30 channels at −30°C.</p></div>
+<div class="case"><span class="ct">Case 3: Montreal typical</span><b>−20°C</b><p>80 % of Montreal winters have a −20 morning after a snowfall; 39 % reach −25 and only 1 in 85 reached −30. The record post-snowfall morning was −33.9°C.</p><p class="tst">Rated to −30; no channel at −20; maker's spec if it's in the wear band</p><div class="chips"><span class="chip win">10W-30 min</span><span class="chip ">75W-140 syn</span><span class="chip ">5W-30 min</span><span class="chip ">75W-90 syn</span></div><p class="sub">More wear (2–5×):</p><div class="chips"><span class="chip ">10W-30 syn</span><span class="chip ">5W-30 syn</span><span class="chip ">0W-30 syn</span><span class="chip ">5W-20 syn</span><span class="chip ">0W-20 syn</span></div><p class="sub">Clear losers (5× or more):</p><div class="chips"><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="one">Yamaha's 10W-30, 1.2×. Band of winners: 75W-140, 5W-30 mineral, 75W-90. 10W-30 synthetic vs mineral: roughly tied, mineral slightly ahead.</p></div>
+</div>
+<p class="mut" style="margin-top:14px">Weather data: NOAA GHCN-Daily, Kapuskasing A 1937–2026 and Montreal Trudeau 1941–2026. Each snowfall of 5 cm or more is paired with the coldest low on that day or the next. 80W-90 doesn't make any list: its 80W rating only covers −26°C, and it channels below about −12°C. SAE 30 has no cold rating at all. Wear multipliers come from the <a href="gear-wear.html">wear ranking</a>. Left out to keep it readable: 75W-90 mineral and 80W-90 synthetic (both rare) and 75W-85 (it sits between the transmission fluid and 75W-90). The box runs only 0–10°C above the outdoor temperature, regardless of where it's stored. Snow and cold air cool the gearbox so heavily that the outdoor temperature dominates.</p>
+</div></section>
+
+
+<section class="band" style="padding-top:8px"><div class="wrap"><ol id="flow"></ol></div></section>
+
+<section class="band end"><div class="wrap">
+<h2>Case 1 (−40°C): 0W-30 synthetic, the least bad. Case 2 (−30°C): 5W-30 mineral. Case 3 (−20°C): Yamaha's 10W-30. Pick for the cold outside, not for the garage.</h2>
+<p>An oil must not channel at the cold start. Of the ones that pass, a thicker oil builds a thicker film and wears the gears less, so the pick is the least wear, or the maker's oil if it's within 2× of that. At −40°C nothing truly passes: every oil is over 10,000 cSt for the first minutes, and 0W-30 synthetic is the least bad. Thin gear oils and transmission fluids don't win: their extreme-pressure additives need hot contacts, and this box runs cold. Mineral 80W-90 is the one to avoid anywhere it freezes hard. And no oil stops the small, early wear from the first hard jams. That wear is bedding-in, and it slows down on its own.</p>
+</div></section>
+</div>
+
+<script>
+{
+const oils=["10W-30 min","10W-30 syn","5W-30 min","5W-30 syn","5W-20 syn","0W-30 syn","0W-20 syn","SAE 30","80W-90 min","75W-90 syn","75W-140 syn","MTF syn","70W-75 syn","ATF","00 grease"];
+const steps=[
+ {q:"Does the maker name an oil?",rule:"Write it down. It's your tie-breaker.",
+  ans:"Yes: use it, unless a later question rules it out. No: go on, and every oil stays in.",
+  yt:"Yamaha says SAE 10W-30, 50 mL.",out:[]},
+ {q:"Will it splash when warm? Is it a liquid at all?",rule:"Has to be an oil, not a grease",
+  ans:"Grease doesn't flow back into the track the wheel cuts, so the teeth run dry. Packing the box full stops the channel, but in the cold it eats roughly 15–40 % of the engine's torque at −30°C and loads the seals (see the FAQ on the oil map). <b>Drop greases.</b>",
+  yt:"50 mL of oil is splash-fed by the wheel dipping into it.",out:["00 grease"]},
+ {q:"What's the coldest it will EVER start at, even once?",rule:"Its W number has to cover it",
+  ans:"The W number is the oil's cold rating. It's still guaranteed to flow at: 0W −40°C, 5W −35, 10W −30 (engine oils), 75W −40, 80W −26 (gear oils). If your rare worst morning is colder than an oil's rating, <b>drop it.</b>",
+  yt:"Case 1, extreme: −40°C. That drops both 10W-30s, both 5W-30s, the 5W-20, SAE 30 (no cold rating; small-engine makers stop at about +4°C) and 80W-90. Case 3, Montreal (−30°C or colder in 1 winter in 85): only SAE 30 and 80W-90 drop.",out:["10W-30 min","10W-30 syn","5W-30 min","5W-30 syn","5W-20 syn","SAE 30","80W-90 min"]},
+ {q:"How cold is a normal bad morning after a snowfall?",rule:"Must not channel at the start: under 10,000 cSt",
+  ans:"Look up that temperature on the oil map. Under 1,000 cSt the wheel flings the oil; from 1,000 to 10,000 it drags a film. Over 10,000 it cuts a channel and the mesh runs dry. <b>Channelling at the start is not acceptable: drop it.</b>",
+  yt:"Case 1 at −40°C: every oil left is over 10,000 cSt, so none truly passes. The 75Ws (65,000–81,000) channel deeply and drop; the five within 1.5× of the thinnest (ATF 11,000 to 0W-20 15,000) go on as \"least bad\". Case 2 at −30°C: both 10W-30s channel and drop; 5W-30 mineral just passes (9,900). Case 3 at −20°C: everything rated passes.",out:["75W-90 syn","75W-140 syn"]},
+ {q:"What's the hottest it will RUN at?",rule:"Thicker than 8 cSt at that temperature",
+  ans:"Check the same map at your worst running temperature. If an oil's line is below 8 cSt, <b>drop it.</b>",
+  yt:"Hot check at 40°C, a conservative ceiling: the box runs at outdoor + 0–10°C. The thinnest, ATF, is about 30 cSt there. Every oil passes with room to spare.",out:[]},
+ {q:"What are the gears made of?",rule:"Bronze or brass wheel: no GL-5",
+  ans:"GL-5's extreme-pressure additives attack bronze and brass. On a <b>bronze wheel, use a GL-4 version of any gear oil</b>. Steel on steel, GL-4, GL-5 and engine oil are all fine at this load.",
+  yt:"Hardened steel worm on a steel wheel, about 20–25 HRC. Nothing to drop. The engine oil's anti-wear additive is enough.",out:[]},
+ {q:"Does the box leak?",rule:"Fix the seal, don't thicken the oil",
+  ans:"A thin oil finds a worn seal first. If it weeps, replace the seal (20×30×7 and 20×42×8 double-lip). Never use thick oil to hide a leak.",
+  yt:"Resealed with HondaBond 4 and the seals are good. The 5 psi leak test is still to do. Nothing to drop.",out:[]},
+ {q:"Which survivor do I pick?",rule:"Least wear wins (k); the maker's spec wins if it's in the band",
+  ans:"Rank the survivors by wear (Archard's k, from the oil film at running temperature: see the <a href=\"gear-wear.html\">wear ranking</a>). Anything within 2× of the least wear is in the band of winners; 5× or more is a clear loser. If the maker's oil is in the band, take it. If not, take the least wear.",
+  yt:"Case 1: nothing passed the channel test, so take the least bad: 0W-30 synthetic, the least wear of the five once running. Case 2: 5W-30 mineral (1.0×); 5W-30 synthetic 2.0×, 0W-30 2.4×. Case 3: Yamaha's 10W-30, in the band at 1.2×.",out:[],win:["0W-30 syn"]},
+ {q:"How warm will the box get?",rule:"Outdoor to outdoor + 10°C, regardless of where it's stored",
+  ans:"Not much. The box heats itself by only 4–5°C, and packed snow pulls it back down. A garage start only helps for the first few minutes, and a minute or two off-load adds about 1°C. So the oil works at close to the outdoor temperature the whole time.",
+  yt:"Thermal-camera test, 23 Dec 2026 at −7°C: no load gave 4–5°C of self-heating; in deep snow the case stayed near 0°C. This machine is kept in a garage, and its old gear oil still wasn't good at −30°C.",out:[],win:["0W-30 syn"]}
+];
+let gone=new Set();
+document.getElementById('flow').innerHTML=steps.map((s,i)=>{
+ const nw=new Set(s.out);
+ const chips=oils.map(o=>{const c=s.win&&s.win.includes(o)?'win':nw.has(o)?'new':gone.has(o)?'out':'';return `<span class="chip ${c}">${o}</span>`}).join('');
+ s.out.forEach(o=>gone.add(o));
+ return `<li class="step"><div class="dot">${i+1}</div><div class="body"><div><p class="q">${s.q}</p><span class="rule">${s.rule}</span><p class="ans">${s.ans}</p></div><div class="chips"><span class="lbl">Still in the running</span>${chips}<div class="yt" style="width:100%">${s.yt}</div></div></div></li>`}).join('');
+}
+</script>
+
+<script>
+{
+// ---- click-through mode ----
+const OILS=[
+ {n:"10W-30 min",k40:70,k100:10.5,pour:-36,r:-30,al:22,ep:0,gl5:false},
+ {n:"10W-30 syn",k40:63,k100:9.9,pour:-39,r:-30,al:16,ep:0,gl5:false},
+ {n:"5W-30 min",k40:62,k100:10.1,pour:-36,r:-35,al:22,ep:0,gl5:false},
+ {n:"5W-30 syn",k40:58,k100:9.9,pour:-45,r:-35,al:16,ep:0,gl5:false},
+ {n:"5W-20 syn",k40:46.3,k100:8.42,pour:-45,r:-35,al:16,ep:0,gl5:false},
+ {n:"0W-30 syn",k40:55,k100:10.3,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"0W-20 syn",k40:45.5,k100:8.5,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"SAE 30",k40:82.4,k100:10.2,pour:-18,r:4,al:22,ep:0,gl5:false},
+ {n:"80W-90 min",k40:140,k100:14.5,pour:-27,r:-26,al:22,ep:1,gl5:true},
+ {n:"75W-90 syn",k40:105,k100:15.5,pour:-45,r:-40,al:15,ep:1,gl5:false},
+ {n:"75W-140 syn",k40:175,k100:25,pour:-42,r:-40,al:15,ep:1,gl5:false},
+ {n:"MTF syn",k40:39,k100:7.5,pour:-51,r:-40,al:15,ep:1,gl5:false},
+ {n:"70W-75 syn",k40:30.8,k100:5.9,pour:-60,r:-55,al:15,ep:1,gl5:false},
+ {n:"ATF",k40:29.5,k100:5.83,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"00 grease",grease:true}];
+const walther=o=>{const f=v=>Math.log10(Math.log10(v+0.7)),T1=313.15,T2=373.15;const B=(f(o.k40)-f(o.k100))/(Math.log10(T2)-Math.log10(T1)),A=f(o.k40)+B*Math.log10(T1);return t=>Math.pow(10,Math.pow(10,A-B*Math.log10(t+273.15)))-0.7};
+OILS.forEach(o=>{if(!o.grease)o.v=walther(o)});
+const visc=(o,t)=>o.grease?null:(t<o.pour?Infinity:o.v(t));
+const r3=v=>v>=1000?Math.round(v/100)*100:Math.round(v);
+const fmt=v=>v===Infinity?'solid':r3(v).toLocaleString('en-US')+' cSt';
+const T=t=>String(t).replace('-','−');
+const band=v=>v===Infinity?'solid':v>10000?'channels':v>1000?'drags':'flings';
+
+const Q=[
+ {id:'maker',k:'Question 1 of 9',q:'Does the maker name an oil?',e:"If they do, write it down. It's your tie-breaker at the end.",
+  o:[{l:'Yes: Yamaha says SAE 10W-30',s:'The YT624 answer (a mineral 10W-30 is the baseline)',v:'10W-30 min',yt:1},{l:'No, or I can’t find it',s:'Every oil stays in',v:null}]},
+ {id:'liquid',k:'Question 2 of 9',q:'Does it have to be a liquid?',e:"Yes. The wheel cuts a track through the oil, and a grease doesn't flow back in, so the teeth run dry. Packing the box full stops that, but at −30°C a full pack eats roughly 15–40 % of the engine's torque, against about 1 % for 50 mL of 0W-30.",
+  o:[{l:'Got it: drop the grease',s:'00 semi-fluid grease is out',v:1,yt:1}]},
+ {id:'ext',k:'Question 3 of 9',q:"What's the coldest it will EVER start at, even once?",e:"The W number is the oil's cold rating, the coldest it's guaranteed to flow: 0W −40°C, 5W −35, 10W −30, 75W −40, 80W −26. Colder than that, drop it.",
+  o:[{l:'−40°C',s:'Case 1: real extreme. 35 % of Kapuskasing winters have a −40 night',v:-40,yt:1},{l:'About −35°C',s:'In between: 10W-30 drops too',v:-35},{l:'About −30°C',s:'Cases 2 and 3: Kapuskasing typical, or Montreal (−30°C after a snowfall in 1 winter in 85)',v:-30}]},
+ {id:'typ',k:'Question 4 of 9',q:'How cold is a normal bad morning after a snowfall?',e:'Under 1,000 cSt the wheel flings the oil. From 1,000 to 10,000 it drags a film. Over 10,000 it cuts a channel and the teeth run dry: that’s not acceptable, so any oil over 10,000 cSt at this temperature drops.',
+  o:[{l:'−40°C',s:'Case 1',v:-40},{l:'−30°C',s:'Case 2: 82 % of Kapuskasing winters',v:-30},{l:'−20°C',s:'Case 3: 80 % of Montreal winters',v:-20}]},
+ {id:'hot',k:'Question 5 of 9',q:"What's the hottest it will RUN at?",e:'Every oil has to stay thicker than 8 cSt there. At a 40°C check (a conservative ceiling: the box runs at outdoor + 0–10°C) the thinnest, ATF, is about 30 cSt.',
+  o:[{l:'Got it: nothing drops',s:'All pass with room to spare',v:1,yt:1}]},
+ {id:'gear',k:'Question 6 of 9',q:'What are the gears made of?',e:"GL-5's extreme-pressure additives attack bronze and brass. On steel, GL-4, GL-5 and engine oil are all fine at this load.",
+  o:[{l:'Steel worm on a steel wheel',s:'The YT624: about 20–25 HRC. Nothing drops',v:'steel',yt:1},{l:'Bronze or brass wheel',s:'Buy the GL-4 version of any gear oil. Nothing else drops',v:'bronze'}]},
+ {id:'leak',k:'Question 7 of 9',q:'Does the box leak?',e:"A thin oil finds a worn seal first. Fix the seal, don't thicken the oil.",
+  o:[{l:'No, the seals are good',s:'The YT624: resealed with HondaBond 4',v:'no',yt:1},{l:'It weeps a little',s:'Replace the seals (20×30×7 and 20×42×8 double-lip) first',v:'yes'}]},
+ {id:'warm',k:'Question 8 of 9',q:'How warm will the box get?',e:'Not much. It heats itself only 4–5°C and snow pulls it back down. A garage start helps for the first few minutes only. If it’s x°C outside, the box runs at x°C to about x + 10°C.',
+  o:[{l:'So pick for the cold outside',s:'Thermal-camera test, 23 Dec 2026',v:1,yt:1}]},
+ {id:'pick',k:'Question 9 of 9',q:'Which survivor do I pick?',e:"Least wear wins. Wear (Archard's k) comes from the oil film at running temperature: a thicker oil that doesn't channel builds more film and wears less. Within 2× of the least wear is a tie, and the maker's oil wins a tie.",
+  o:[{l:'Show me my oil',s:'',v:1,yt:1}]}
+];
+let A=[];
+const wk=document.getElementById('wk');
+function state(){
+ let shelf=OILS.map(o=>({o,out:false,why:''}));
+ const get=id=>{const i=Q.findIndex(q=>q.id==id);return i<A.length?A[i]:undefined};
+ const drop=(f,why)=>shelf.forEach(x=>{if(!x.out&&f(x.o)){x.out=true;x.why=why;x.fresh=A.length}});
+ if(get('liquid')!==undefined)drop(o=>o.grease,'grease');
+ const ext=get('ext');if(ext!==undefined)drop(o=>!o.grease&&o.r>ext,'rating');
+ const typ=get('typ');if(typ!==undefined)drop(o=>!o.grease&&visc(o,typ)>10000,'channels');
+ if(get('gear')==='bronze')drop(o=>o.gl5,'GL-5');
+ return {shelf,typ:get('typ'),maker:get('maker'),ext};
+}
+function chips(st,justDropped){
+ return st.shelf.map(x=>{const v=st.typ!==undefined&&!x.o.grease?visc(x.o,st.typ):null;
+  const c=x.out?(justDropped.includes(x.o.n)?'new':'out'):'';
+  return `<span class="chip ${c}">${x.o.n}${v!==null&&!x.out?`<span class="v">${fmt(v)}</span>`:''}</span>`}).join('');
+}
+function trail(){return A.length?`<ol class="trail">${A.map((a,i)=>{const o=Q[i].o.find(o=>o.v===a);return `<li>${Q[i].q} <b>${o.l}</b></li>`}).join('')}</ol>`:''}
+function rail(){return `<ol class="rail" aria-hidden="true">${Q.map((q,i)=>`<li class="${i<A.length?'done':i==A.length?'now':''}"></li>`).join('')}</ol>`}
+function render(){
+ const prev=state();const before=new Set(prev.shelf.filter(x=>x.out).map(x=>x.o.n));
+ if(A.length>=Q.length)return result();
+ const q=Q[A.length];
+ const prevA=A.slice(0,-1);
+ // what dropped on the last answer
+ let just=[];if(A.length){const keep=A;A=prevA;const s0=state();A=keep;const was=new Set(s0.shelf.filter(x=>x.out).map(x=>x.o.n));just=[...before].filter(n=>!was.has(n))}
+ const st=prev;
+ const opts=q.o.map((o,i)=>{const dis=q.id=='typ'&&st.ext!==undefined&&o.v<st.ext;return `<button data-i="${i}" class="${o.yt?'yt':''}" ${dis?'disabled title="Colder than your coldest-ever start"':''}>${o.l}${o.s?`<small>${o.s}</small>`:''}</button>`}).join('');
+ wk.innerHTML=`${rail()}<p class="kicker">${q.k}</p><h2 class="wq">${q.q}</h2><p class="wexp">${q.e}</p><div class="opts">${opts}</div>
+ <div class="shelf"><span class="lbl">Still in the running${st.typ!==undefined?` · thickness at ${T(st.typ)}°C`:''}</span><div class="chips">${chips(st,just)}</div></div>
+ <div class="nav">${A.length?'<button id="wBack">← Back</button><button id="wRe">Restart</button>':''}</div>${trail()}`;
+ wk.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{A.push(q.o[+b.dataset.i].v);render();focusTop()});
+ bindNav();
+}
+const WEAR=(o,t)=>{const Ep=2.26e11,u=1.4,R=0.012,w=87e3,sig=1.5e-6,nu=o.v(t),eta=nu*1e-6*860,beta=-(Math.log(o.v(t+.5))-Math.log(o.v(t-.5))),U=eta*u/(Ep*R),G=o.al*1e-9*Ep,W=w/(Ep*R),h=1.714*R*U**0.694*G**0.568*W**-0.128,Lt=beta*eta*u*u/0.13,phi=1/(1+0.213*(1+2.23*2**0.83)*Lt**0.64);return Math.min(h*phi/sig,3)**-3.4*(o.ep?0.85:1)};
+function result(){
+ const st=state();const t=st.typ;
+ let alive=st.shelf.filter(x=>!x.out).map(x=>({o:x.o,v:visc(x.o,t)}));let none=false;
+ if(!alive.length){none=true;const ch=st.shelf.filter(x=>x.why==='channels').map(x=>({o:x.o,v:visc(x.o,t)})).sort((a,b)=>a.v-b.v);alive=ch.filter(x=>x.v<=1.5*ch[0].v)}
+ alive.forEach(x=>x.w=WEAR(x.o,t+7.5));const b=Math.min(...alive.map(x=>x.w));alive.forEach(x=>x.m=x.w/b);alive.sort((a,b)=>a.m-b.m);
+ const bandW=alive.filter(x=>x.m<2.05),mk=st.maker?bandW.find(x=>x.o.n===st.maker):null,pick=mk||alive[0];
+ const nm=x=>x.o.n.replace(' syn',' synthetic').replace(' min',' mineral');
+ const mko=st.maker?st.shelf.find(x=>x.o.n===st.maker):null;
+ const why=none?`At ${T(t)}°C every oil left is over 10,000 cSt, so none truly passes: they all channel for the first minutes. Of the ones within 1.5× of the thinnest at the start, this one wears least once running.`:mk?`It's the maker's spec, and it's in the band of winners (${pick.m.toFixed(1)}× the least wear).`:mko&&mko.out?`The maker's ${st.maker.replace(' min','')} dropped out (${mko.why=='channels'?`it channels at ${T(t)}°C`:mko.why}), so take the least wear.`:mko?`The maker's ${st.maker.replace(' min','')} is outside the band, so take the least wear.`:`It's the least wear.`;
+ const X=m=>m.toFixed(1)+'×',chipW=x=>`<span class="chip">${x.o.n}<span class="v">${X(x.m)}</span></span>`;
+ const band2=alive.filter(x=>x!==pick&&x.m<2.05),more=alive.filter(x=>x.m>=2.05&&x.m<5),lose=alive.filter(x=>x.m>=5);
+ wk.innerHTML=`${rail()}<p class="kicker">${none?'Least bad oil':'Your oil'}</p><p class="res">${nm(pick)}</p>
+ <p class="resband">At ${T(t)}°C: ${fmt(pick.v)} at the start · wear ${X(pick.m)}</p>
+ <p class="wexp">${why}</p>
+ ${band2.length?`<div class="shelf"><span class="lbl">Band of winners: within 2× of the least wear</span><div class="chips">${band2.map(chipW).join('')}</div></div>`:''}
+ ${more.length?`<div class="shelf"><span class="lbl">More wear (2–5×)</span><div class="chips">${more.map(chipW).join('')}</div></div>`:''}
+ ${lose.length?`<div class="shelf"><span class="lbl">Clear losers (5× or more)</span><div class="chips">${lose.map(chipW).join('')}</div></div>`:''}
+ <div class="shelf"><span class="lbl">Dropped</span><div class="chips">${st.shelf.filter(x=>x.out&&!alive.some(a=>a.o===x.o)).map(x=>`<span class="chip out">${x.o.n}</span>`).join('')}</div></div>
+ <p class="tagline">Pick for the cold outside, not for the garage.</p>
+ <p class="wexp">0W-30 is insurance: more wear on mild days, but safe on the worst morning. Season-by-season numbers on the <a href="gear-wear.html#season">wear ranking</a>.</p>
+ <p class="mut">Viscosities are typical values extended with the Walther equation (ASTM D341), about ±30 % when cold. Wear from the <a href="gear-wear.html">wear ranking</a>.</p>
+ <div class="nav"><button id="wBack">← Back</button><button id="wRe">Start again</button></div>${trail()}`;
+ bindNav();
+}
+function bindNav(){const b=document.getElementById('wBack'),r=document.getElementById('wRe');if(b)b.onclick=()=>{A.pop();render();focusTop()};if(r)r.onclick=()=>{A=[];render();focusTop()}}
+function focusTop(){const h=wk.querySelector('.wq,.res');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}const r=document.getElementById('walk').getBoundingClientRect();if(r.top<0)document.getElementById('walk').scrollIntoView({behavior:'smooth'})}
+render();
+const mW=document.getElementById('mWalk'),mF=document.getElementById('mFull'),walk=document.getElementById('walk'),full=document.getElementById('full');
+const mode=w=>{walk.hidden=!w;full.hidden=w;mW.setAttribute('aria-pressed',w);mF.setAttribute('aria-pressed',!w)};
+mW.onclick=()=>mode(true);mF.onclick=()=>mode(false);
+if(location.hash==='#full')mode(false);
+}
+</script>
+<script>
+{
+const VM_SLIDES=()=>{
+const D=document,q=s=>D.querySelector(s),casesNote=q('#full .cases + p.mut');
+// split the full chart's nine steps into three slides of three, side by side
+const steps=n=>box=>{const ol=D.createElement('ol');ol.className='vmsteps';[...D.querySelectorAll('#flow>li.step')].slice(0,3).forEach(li=>ol.appendChild(li));box.appendChild(ol);};
+// click-through: after each render, put the question on the left and the shelf on the right
+const wrapWk=()=>{const wk=D.getElementById('wk');const go=()=>{if(wk.querySelector(':scope>.wG'))return;
+ const L=D.createElement('div'),Rt=D.createElement('div'),G=D.createElement('div');L.className='wL';Rt.className='wR';G.className='wG';
+ [...wk.children].forEach(c=>{if(c.classList.contains('rail'))return;(c.matches('.shelf,.nav,.trail')?Rt:L).appendChild(c);});
+ G.append(L,Rt);wk.appendChild(G);wk.classList.toggle('isRes',!!wk.querySelector('.res'));};
+ new MutationObserver(go).observe(wk,{childList:true});go();};
+return [
+ {cls:'cover',t:'Pick your gearbox oil: start with your coldest morning',b:['<p class="flag" style="border-color:var(--ink)">Nine questions knock oils off the shelf. Three example cases: Kapuskasing at its worst (−40°C), a typical Kapuskasing morning (−30°C) and a typical Montreal morning (−20°C).</p>']},
+ {cls:'walkS',inter:1,b:['#wk'],init:wrapWk},
+ {t:'#full .ch',b:['#full .cases'],f:[casesNote]},
+ {t:'The full chart: questions 1 to 3',b:[steps(0)]},
+ {t:'Questions 4 to 6',b:[steps(3)]},
+ {t:'Questions 7 to 9',b:[steps(6)]},
+ {cls:'endS',b:['.end h2','.end p']}
+];};
+
+/* ---- Video mode. Open the page with #video (or #video-3 for slide 3). It builds 1920×1080 slides for OBS out of the page's own parts; without the hash nothing here runs and the page is unchanged.
+ Keys: → / Space / PageDown / right side click = next, ← / PageUp / right-click = back, 1–9 and 0 = slide 1–10, Home / End.
+ Shift+G shows the webcam (bottom-right 420×300) and hour-meter (bottom-left 330×230) zones. Shift+N shows the slide number. ---- */
+(()=>{
+const M=/^#video(?:-(\d+))?$/.exec(location.hash);if(!M)return;
+const D=document,R=D.documentElement;
+R.classList.add('vm');R.dataset.theme='dark';window.VMF=1.6;
+const S=VM_SLIDES();
+if(!D.querySelector('link[href*="Archivo"]')){const l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap';D.head.appendChild(l);}
+const $=s=>typeof s==='string'?D.querySelector(s):s;
+const st=D.createElement('div');st.id='vmStage';D.body.appendChild(st);
+const put=(box,it)=>{if(typeof it==='function')it(box);else if(typeof it==='string'&&it.trim()[0]==='<')box.insertAdjacentHTML('beforeend',it);else{const n=$(it);if(n)box.appendChild(n);}};
+const els=S.map(s=>{const d=D.createElement('section');d.className='vs '+(s.cls||'');
+ if(s.t){const h=D.createElement('h2');h.className='vt';let n=null;try{n=D.querySelector(s.t);}catch(e){}h.innerHTML=n?n.innerHTML:s.t;d.appendChild(h);}
+ const c=D.createElement('div');c.className='vc';d.appendChild(c);(s.b||[]).forEach(it=>put(c,it));
+ if(s.f){const f=D.createElement('div');f.className='vf';d.appendChild(f);s.f.forEach(it=>put(f,it));}
+ st.appendChild(d);return d;});
+st.insertAdjacentHTML('beforeend','<div id="vmGuide"><i class="cam">webcam 420 × 300</i><i class="hm">hour meter 330 × 230</i></div><div id="vmCount"></div>');
+S.forEach((s,i)=>s.init&&s.init(els[i]));
+const ct=D.getElementById('vmCount');
+let cur=-1,step=0;
+function show(i,stp){i=Math.max(0,Math.min(S.length-1,i));const s=S[i];
+ if(i!==cur){els.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;s.show&&s.show(els[i]);dispatchEvent(new Event('resize'));}
+ step=stp==null?0:Math.max(0,Math.min(s.steps||0,stp));if(s.steps)s.step(els[i],step);
+ ct.textContent=(i+1)+' / '+S.length+(s.steps?' · '+step+'/'+s.steps:'');
+ try{history.replaceState(null,'','#video-'+(i+1));}catch(e){}}
+const next=()=>{const s=S[cur];if(s.steps&&step<s.steps)show(cur,step+1);else if(cur<S.length-1)show(cur+1);};
+const prev=()=>{const s=S[cur];if(s.steps&&step>0)show(cur,step-1);else if(cur>0)show(cur-1,S[cur-1].steps||0);};
+addEventListener('keydown',e=>{const t=e.target,tag=t.tagName||'';
+ if(e.shiftKey&&e.key==='G'){R.classList.toggle('vmg');return;}
+ if(e.shiftKey&&e.key==='N'){R.classList.toggle('vmn');return;}
+ if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.ctrlKey||e.altKey||e.metaKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k==='ArrowDown'||(k===' '&&tag!=='BUTTON')){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev();}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(/^[0-9]$/.test(k)&&S.length>1)show(k==='0'?9:+k-1);
+ else if(typeof VM_KEYS==='function')VM_KEYS(e);});
+st.addEventListener('click',e=>{if(S[cur].inter||e.target.closest('a,button,input,select,label,svg,#vmCount'))return;next();});
+st.addEventListener('contextmenu',e=>{if(S[cur].inter)return;e.preventDefault();prev();});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=Math.abs(k-1)>.002?'scale('+k+')':'';};
+addEventListener('resize',fit);fit();
+show((+M[1]||1)-1);
+})();
+}
+</script>
+</body>
+</html>

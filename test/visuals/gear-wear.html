@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT624 gear wear ranking</title>
+<meta name="claude:search" content="Which oil wears a small snowblower worm gear least: Archard wear coefficient k estimated from oil film thickness for fourteen oils (engine oils, gear oils, transmission fluids, ATF) in three cold cases (−40, −30, −20°C). Three gates: cold rating, no channelling at the start, then least wear. Also called a wear ranking or lubricant wear comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#5c5c5c,#a3a3a3);--grid:light-dark(#e4e4e4,#2b2b2b);--red:light-dark(#e4002b,#ff4d6a);--cold:light-dark(#f6c6c0,#4f1d19);--drag:light-dark(#fff8ea,#211a0c);--hot:light-dark(#fde3d6,#3a1d12);--band:light-dark(#f1f1f1,#1c1c1c);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font:800 clamp(30px,4.6vw,50px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 12px;max-width:22ch}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+p{max-width:68ch;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 28px;margin-top:22px}
+.fig b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,system-ui,sans-serif;font-stretch:112%}
+.fig b.r{color:var(--red)}
+.fig span{font-size:14px;color:var(--mut)}
+#legend{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px;padding:0;list-style:none}
+#legend button{font:inherit;font-size:14px;min-height:44px;padding:6px 12px;border:1px solid var(--grid);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+#legend button[aria-pressed=false]{opacity:.45}
+#legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+#legend button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.feel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:12px 0 4px;padding:0;list-style:none}.feel li{border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:14px}.feel b{display:block;font-size:15px}.feel li.c{border-color:var(--cold)}.feel li.d{border-color:light-dark(#f3d9a4,#5a4518)}
+.chartbox{position:relative}
+svg#map text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg#map{display:block;width:100%;height:clamp(380px,62vh,640px);font-size:13px;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 18px #0002;display:none;min-width:200px}
+#tip td{padding:0 4px}#tip td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mut);font-weight:600;vertical-align:bottom;white-space:normal}
+td.bad{color:var(--red);font-weight:600}
+.alt{background:var(--band)}
+dl{margin:0}dt{font-weight:600}dd{margin:0 0 10px}
+.hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:220px;margin:14px 0 0}
+.hist div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px}
+.hist i{display:block;background:var(--s1);border-radius:3px 3px 0 0}
+.hist i.c{background:var(--red)}
+.hist span{color:var(--mut);margin-top:4px;white-space:nowrap}
+.hist span b{font-weight:400}.hist .sm{display:none}#histnote{display:none}
+@media(max-width:700px){.hist .lg{display:none}.hist .sm{display:inline}#histnote{display:block}}
+.hist em{font-style:normal;font-weight:600}
+.faq{border:3px solid var(--ink);border-radius:8px;padding:16px 18px;margin-top:22px;background:var(--bg)}.faq h3{margin:0 0 8px;font-size:20px}.faq table td,.faq table th{white-space:normal}.faq td:first-child,.faq th:first-child{text-align:left}.faq ul{margin:8px 0 0;padding-left:20px}.faq li{margin:4px 0}
+.vbars{display:grid;gap:6px;margin-top:10px}.vbars .br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14px}
+.vbars .tk{position:relative;height:26px;background:var(--band);border-radius:4px}.vbars .bb{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px}
+.vbars .bv{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
+.vbars .ln{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--mut)}.vbars .ax{position:relative;height:20px;font-size:12px;color:var(--mut)}.vbars .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ph{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px dashed var(--red);color:var(--red);border-radius:4px;vertical-align:1px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.gate{background:var(--bg);border-top:5px solid var(--ink);border-radius:0 0 8px 8px;padding:14px 16px;position:relative}
+.gate:nth-child(2){border-color:var(--red)}
+.gate h3{margin:0 0 6px;font-size:18px;line-height:1.25}.gate p{font-size:15px;margin:0}
+.gn{font:800 30px/1 Archivo,system-ui,sans-serif;font-stretch:112%;display:block;margin-bottom:6px}
+.case{border-top:3px solid var(--ink);padding-top:12px;margin-top:26px}
+.case h3{margin:0 0 2px;font-size:20px}.case .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.case .pick{font-weight:600;margin:0 0 10px;max-width:80ch}
+.wb{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:5px 14px;align-items:center;font-size:14px}
+.wb .tk{position:relative;height:26px;background:var(--band);border-radius:4px}
+.wb .bb{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px}
+.wb .bv{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
+.wb .ln{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--mut)}
+.wb .ax{position:relative;height:18px;font-size:12px;color:var(--mut)}.wb .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.wb .nm b{font-weight:600}.wb .nm small{color:var(--mut)}
+.outs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.outs span{font-size:13px;border:1px solid var(--grid);border-radius:14px;padding:3px 10px;color:var(--mut)}
+.outs span b{color:var(--red);font-weight:600}
+.key{white-space:nowrap;font-size:14px;margin-right:10px;color:var(--mut)}.kb{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+.kb.g,.bb.g{background:var(--s6)}.kb.a,.bb.a{background:var(--s4)}.kb.r,.bb.r{background:var(--red)}
+.steps{margin:8px 0 10px;padding-left:22px;max-width:80ch}.steps li{margin:0 0 8px}
+.lb{display:grid;grid-template-columns:minmax(0,17em) repeat(2,minmax(0,9em));gap:4px 14px;font-size:14px;font-variant-numeric:tabular-nums;max-width:640px}
+.lb div:nth-child(-n+3){color:var(--mut);font-size:13px;font-weight:600}
+.lb .r{color:var(--red);font-weight:600}
+a{color:inherit}
+#sens td,#sens th{white-space:normal;text-align:left;vertical-align:top}
+#badmorning .big{font-size:1.6em;margin:6px 0}
+sup{font-size:.6em;line-height:0}
+.fig b sup{font-size:.38em;font-weight:500;vertical-align:1.1em;margin-left:.05em}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:800px){.fgrid{grid-template-columns:1fr}}
+.fcol{border:1px solid var(--line,#ccc);border-radius:10px;padding:12px 14px}.fcol h3{margin:0}.fcol .sub{margin:2px 0 8px;font-size:.9em;color:var(--mut)}
+.fl{margin:0;padding-left:1.3em}.fl li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.fl li b{font-weight:600;white-space:nowrap}
+.fl .win{font-weight:700}.fl .meh b{color:var(--amber,#b7791f)}.fl .bad b{color:var(--red)}ul.fl{list-style:none;padding-left:0}.fl .no{color:var(--mut)}.fl .no b{font-weight:400;font-size:.88em;color:var(--red)}
+.dn{margin:10px 0 2px;font-weight:700;color:var(--red)}
+html.vm .finS .fl li{font-size:21px;padding:1px 0}html.vm .finS .fcol h3{font-size:34px}html.vm .finS .sub,html.vm .finS .dn{font-size:20px}
+
+/* phone: stacked tables */
+html,body{overflow-x:clip}
+@media(max-width:600px){table.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #d6d9dd}.stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#5f646c;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table'),h=t.tHead?t.tHead.rows[0]:t.rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="vmcss">
+/* ---- Video mode (#video) only: every rule starts with html.vm ---- */
+html.vm{color-scheme:dark;--bg:#111315;--ink:#f2f2f2;--mut:#aab1b8;--grid:#3a4047;--red:#ff4d6a;--band:#1d2024;--amber:#ffb020}
+html.vm,html.vm body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111315}
+html.vm body>*:not(#vmStage){display:none!important}
+html.vm #vmStage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse 120% 90% at 25% 0%,#1b1f23 0,#111315 65%);color:var(--ink);font:26px/1.4 Archivo,system-ui,sans-serif;border-top:8px solid var(--red)}
+html.vm .vs{position:absolute;inset:0;padding:44px 72px 300px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+html.vm .vs.on{opacity:1;visibility:visible}
+html.vm .vt{font:800 54px/1.06 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 24px;max-width:1776px;letter-spacing:-.005em}
+html.vm .vc{flex:1 1 auto;min-height:0;position:relative}
+html.vm .vf{position:absolute;left:370px;right:460px;bottom:34px;max-height:236px;display:flex;flex-direction:column;justify-content:flex-end;font-size:20px;line-height:1.35;color:var(--mut)}
+html.vm .vf p,html.vm .vf .mut{margin:0;font-size:20px;max-width:none}
+html.vm .vs p{max-width:none}
+html.vm .vs .mut{font-size:20px;color:var(--mut)}
+html.vm #vmGuide{display:none}
+html.vm.vmg #vmGuide{display:block}
+html.vm #vmGuide i{position:absolute;bottom:0;border:3px dashed #38c6ff;background:#38c6ff22;color:#38c6ff;font:600 18px Archivo,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;pointer-events:none;z-index:9}
+html.vm #vmGuide .cam{right:0;width:420px;height:300px}
+html.vm #vmGuide .hm{left:0;width:330px;height:230px}
+html.vm #vmCount{display:none;position:absolute;right:24px;top:14px;font:600 18px Archivo,system-ui,sans-serif;color:var(--mut);z-index:9}
+html.vm.vmn #vmCount{display:block}
+html.vm .cover{justify-content:center;padding-bottom:300px}
+html.vm .cover .vt{font-size:72px;line-height:1.04;max-width:1640px}
+html.vm .vs .figs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 44px;margin:28px 0 0}
+html.vm .vs .fig b{font-size:88px}
+html.vm .vs .fig span{font-size:24px;line-height:1.3;display:block;margin-top:8px}
+html.vm .hgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;height:100%}
+html.vm .hgrid p{font-size:24px;margin:0 0 6px}
+html.vm .hgrid .figs{grid-template-columns:1fr 1fr;gap:18px 28px;margin:0 0 22px}
+html.vm .hgrid .fig b{font-size:60px}
+html.vm .hgrid .fig span{font-size:20px}
+html.vm .hgrid #histnote{display:block!important;font-size:19px}
+html.vm .hgrid p[style]{margin:0!important;font-size:24px}
+html.vm .hist{height:520px;gap:10px;margin-top:10px}
+html.vm .hist div{font-size:22px}
+html.vm .hist em{font-size:24px}
+html.vm .hist .lg{display:none}html.vm .hist .sm{display:inline}
+html.vm .vs table{font-size:28px}
+html.vm .vs th,html.vm .vs td{padding:12px 18px}
+html.vm .vs thead th{font-size:22px}
+html.vm .tblS table{font-size:24px}
+html.vm .tblS th,html.vm .tblS td{padding:9px 10px}
+html.vm .tblS thead th{font-size:18px}
+html.vm .vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;height:100%}
+html.vm .vcards.four{grid-template-columns:1fr 1fr;gap:24px 32px}
+html.vm .vcard{background:var(--band);border-top:6px solid var(--ink);padding:22px 28px;border-radius:0 0 10px 10px}
+html.vm .vcard.hot{border-color:var(--red)}
+html.vm .vcard dt{font:800 34px/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 14px}
+html.vm .vcard.hot dt{color:var(--red)}
+html.vm .vcard dd{margin:0;font-size:25px;line-height:1.42}
+html.vm .vcards.four .vcard{padding:16px 24px}
+html.vm .vcards.four dt{font-size:28px;margin-bottom:8px}
+html.vm .vcards.four dd{font-size:20px;line-height:1.36}
+html.vm .vs>.vc>p,html.vm #warmup p{font-size:26px}
+html.vm .vc>p{margin:0 0 18px}
+html.vm .ggrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px}
+html.vm .ggrid p{font-size:24px;margin:0 0 18px}
+html.vm .ggrid table{font-size:23px}html.vm .ggrid th,html.vm .ggrid td{padding:10px 12px;white-space:normal}
+html.vm .ggrid thead th{font-size:19px}
+html.vm .ggrid ul{margin:0;padding-left:26px;font-size:23px;line-height:1.4}html.vm .ggrid li{margin:0 0 14px}
+html.vm .mgrid{display:grid;grid-template-columns:1fr 380px;gap:28px;height:100%}
+html.vm svg#map{height:650px;font-size:21px}
+html.vm svg#map text[font-size]{font-size:19px}
+html.vm svg#map text{stroke-width:6px}
+html.vm #legend{flex-direction:column;flex-wrap:nowrap;gap:8px;margin:0}
+html.vm #legend button{font-size:21px;min-height:54px;width:100%;padding:6px 16px;background:var(--band);border-color:var(--grid)}
+html.vm #legend i{width:34px;height:5px}
+html.vm #tip{font-size:21px;min-width:330px;background:#15181b;border-color:var(--grid)}
+html.vm #feel>p{font-size:24px!important;margin:0 0 28px!important;max-width:1500px}
+html.vm .feel{grid-template-columns:repeat(3,1fr);gap:24px}
+html.vm .feel li{font-size:24px;padding:20px 24px;border-width:2px;border-radius:12px;background:var(--band)}
+html.vm .feel b{font:800 46px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin-bottom:8px}
+html.vm .ph{font-size:16px}
+html.vm .tight .vt{font-size:46px}
+html.vm .tight table{font-size:25px}html.vm .tight th,html.vm .tight td{padding:9px 16px}
+html.vm .vcards{align-items:start}
+html.vm .vcard dt{font-size:42px}
+html.vm .vcard dd{font-size:30px;line-height:1.4}
+html.vm .vcards.four dt{font-size:30px}
+html.vm .vcards.four dd{font-size:23px}
+html.vm .ggrid td:first-child{width:36%}
+html.vm .ggrid td{text-align:left}
+html.vm #feel>p>b:first-child{display:none}
+html.vm .feel li{font-size:28px;padding:24px 28px}
+html.vm .feel b{font-size:58px}
+html.vm .hist{height:470px}
+html.vm .mgrid>div:first-child,html.vm .mgrid .chartbox{height:100%}
+html.vm svg#map{height:100%}
+html.vm .mgrid{position:absolute;inset:0;grid-template-rows:minmax(0,1fr)}
+html.vm .cover .vc{flex:0 0 auto}
+html.vm .barS .vbars{gap:14px;margin:0}html.vm .barS .vbars .br{grid-template-columns:440px minmax(0,1fr);font-size:24px;gap:6px 24px}
+html.vm .barS .vbars .tk{height:42px}html.vm .barS .vbars .bv{font-size:22px}html.vm .barS .vbars .ax{height:30px;font-size:20px}
+html.vm .vs .gates{grid-template-columns:repeat(3,1fr);gap:36px}
+html.vm .vs .gate{background:var(--band);padding:24px 30px}
+html.vm .vs .gate h3{font:800 34px/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 14px}
+html.vm .vs .gate p{font-size:26px;line-height:1.4}
+html.vm .vs .gn{font-size:64px;margin-bottom:12px}
+html.vm .vs .case{border:0;margin:0;padding:0}
+html.vm .vs .case h3{display:none}
+html.vm .vs .case .sub{font-size:22px;margin:0 0 12px}
+html.vm .vs .case .pick{font-size:28px;margin:0 0 20px;max-width:1700px}
+html.vm .vs .wb{grid-template-columns:520px minmax(0,1fr);gap:10px 26px;font-size:24px}
+html.vm .vs .wb .tk{height:40px}html.vm .vs .wb .bv{font-size:23px}html.vm .vs .wb .ax{height:30px;font-size:19px}
+html.vm .vs .outs{gap:10px;margin-top:18px}html.vm .vs .outs span{font-size:20px;padding:6px 14px;border-radius:20px}
+html.vm .vs .lb{grid-template-columns:520px 260px 260px;font-size:26px;gap:12px 26px;max-width:none}
+html.vm .vs .lb div:nth-child(-n+3){font-size:20px}
+html.vm .vs .steps{font-size:25px;line-height:1.4;max-width:1720px;padding-left:34px}html.vm .vs .steps li{margin:0 0 14px}
+html.vm .vs .grid2{grid-template-columns:1fr 1fr;gap:60px}html.vm .vs .grid2 p{font-size:28px;line-height:1.45}
+html.vm .vs #sens{font-size:24px}html.vm .vs #sens th,html.vm .vs #sens td{padding:10px 14px;white-space:normal}
+html.vm .seasS #seastbl small,html.vm .seasS .chw{display:none}html.vm .seasS #seastbl td,html.vm .seasS #seastbl th{padding:6px 14px;font-size:22px}html.vm .seasS #seastbl thead th{font-size:17px}html.vm .vf .pick{font-size:22px;color:var(--ink);margin:0 0 6px}
+html.vm .vs .keyrow{font-size:22px;margin:0 0 16px}html.vm .vs .key{font-size:22px}html.vm .vs .kb{width:24px;height:16px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Which oil wears the worm gear least? Wear factor k, case by case</h1>
+<p>The oil map says which oils flow. This page asks the next question: of the oils that flow, which one wears the gears least? Archard's wear law gives the answer through one number, the wear coefficient k. Every oil goes through three gates, and the last one is k.</p>
+<div class="figs">
+<div class="fig"><b class="r">10,000</b><span>cSt at the cold start: thicker than this, the wheel cuts a channel and the oil is out</span></div>
+<div class="fig"><b>1/film<sup>3.4</sup></b><span>how wear grows as the oil film between the teeth thins (NASA gear tests)</span></div>
+<div class="fig"><b>2×</b><span>band of winners: anything within 2× of the least wear is a tie</span></div>
+<div class="fig"><b class="r">5×+</b><span>a clear loser: five times the wear, or more</span></div>
+</div>
+</div></header>
+
+<section class="band alt" id="gates"><div class="wrap">
+<h2>Three gates, in order</h2>
+<div class="gates">
+<div class="gate"><span class="gn">1</span><h3>Rated for the coldest-ever start</h3><p>The oil's W number has to cover the coldest morning it will ever start at: 0W to −40°C, 5W to −35, 10W to −30, 75W to −40, 80W to −26. A straight SAE 30 has no cold rating; small-engine makers only use it above about +4°C.</p></div>
+<div class="gate"><span class="gn">2</span><h3>No channel at the cold start: a must</h3><p>At the case temperature (−40, −30 or −20°C) the oil has to be under 10,000 cSt. Thicker than that, the wheel cuts a groove through it and the mesh runs dry. That's not acceptable, even for a few minutes.</p></div>
+<div class="gate"><span class="gn">3</span><h3>Least wear wins (k)</h3><p>Among the oils still in, the one with the lowest k wins. Anything within 2× of it is in the band of winners, and if the maker's oil is in the band, it's the pick. 5× or more is a clear loser.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<h2>The result, case by case</h2>
+<p>Wear multiplier: 1.0× is the least wear among the oils that pass gates 1 and 2. Bars are on a log scale. <span class="key"><i class="kb g"></i>band of winners (within 2×)</span> <span class="key"><i class="kb a"></i>more wear (2–5×)</span> <span class="key"><i class="kb r"></i>clear loser (5× or more)</span></p>
+<div class="case" id="c1"></div>
+<div class="case" id="c2"></div>
+<div class="case" id="c3"></div>
+</div></section>
+
+<section class="band alt" id="season"><div class="wrap">
+<h2>Over a whole season: 0W-30 is insurance</h2>
+<p>The case picks are for the worst morning. But most snowfalls aren't that cold. This weighs every real snowfall day: Kapuskasing (1,678 snowfalls, 1937–2026) for Cases 1 and 2, Montreal (1,220 snowfalls, 1941–2026) for Case 3. On each one, the oil starts at that morning's low and runs at about 7.5°C above it. If it's over 10,000 cSt at the start, the first 2 minutes of a roughly 50-minute job run starved. 1.0× is the least season wear in each case.</p>
+<div class="scroll"><table id="seastbl" class="stack"></table></div>
+<p class="mut" id="seaskey" style="margin-top:8px"><b>1.0× = least wear in this column.</b> <b style="color:var(--red)">Red</b>: still in the running on its W rating, but it channels at the case's start temperature (the worst morning); the small line shows how often it channels across all snowfall mornings. <b style="color:var(--mut)">Grey, "not rated"</b>: out at the first gate. Its W number doesn't cover that case's coldest-ever start, so below its tested limit it may gel rather than just thicken, and it isn't ranked at all.</p>
+<p class="pick" id="seasnote"></p>
+<p class="mut">"Channels on the worst morning" means it's over 10,000 cSt at the case temperature, the hard gate in the flowchart. Season wear is the average day, so a thicker oil that channels a few mornings a year can still come out ahead on wear. That's the trade: 0W-30 is insurance. It costs more wear on mild days (about 2–4× over a season in this model), but it's the safe oil on the worst morning. 10W-30 synthetic against mineral: roughly tied, mineral slightly ahead; the mineral film bonus is the least certain step of the model.</p>
+</div></section>
+<section class="band" id="badmorning"><div class="wrap">
+<h2>One bad morning: what the insurance buys</h2>
+<p>The question everyone asks: I run 10W-30, and once a year it's −40°C when I have to clear the driveway. How much does that one morning cost? 10W-30 is rated to −30°C, so at −40°C it's past its limit and may be close to a gel. The box only warms itself 4–5°C in 20 minutes (our thermal-camera run), so the oil stays channelled for most of a roughly 50-minute job. The teeth run on what's left on their faces: no fresh film.</p>
+<div class="grid2">
+<div><h3>One −40°C morning on 10W-30</h3>
+<p>Starved, k is about 1e-6 to 1e-5, which is 30–300× the normal rate. Over 50 minutes (about 8 km of sliding at normal blowing load):</p>
+<p class="big"><b>6–65 mm³</b> of steel</p>
+<p>That's <b>0.01–0.08 mm</b> off the scars across all 27 teeth, or <b>about 2–17 normal seasons</b> of wear in one morning. Plus a risk the averages don't show: scuffing or galling, where the faces weld and tear.</p></div>
+<div><h3>The insurance premium: 0W-30 every day</h3>
+<p>Where −40°C never comes (Montreal), 0W-30's thinner film costs about 3.5× the season wear of 10W-30. That's about 2.5 extra normal seasons each winter:</p>
+<p class="big"><b>about 10 mm³</b> a year</p>
+<p>That's <b>about 0.01 mm</b> a year, spread evenly, with no scuffing risk.</p></div>
+</div>
+<p class="pick">One bad morning costs roughly 1 to 7 years of the premium. If a −40°C start comes along more often than every few years, as in Kapuskasing (a −40°C night in 35% of winters), the insurance pays for itself. Where it almost never comes, 10W-30 wears less, and the gamble is the scuffing risk, not the millimetres.</p>
+<p class="mut">For scale, the 0.2 mm of wear measured on this box equals 13–130 normal seasons. A few cold starts on thick oil explain it far better than normal running. The big unknown is k when starved: it isn't measured for this gearbox, and a factor of 10 either way is possible. Normal k is 1e-8 to 1e-7, central 3e-8; normal season ≈ 3.8 mm³ at 55 N·m; scars ≈ 810 mm².</p>
+</div></section>
+<section class="band" id="how"><div class="wrap">
+<h2>How k is estimated</h2>
+<p>Archard: wear volume = k × load × sliding distance ÷ hardness. Load, sliding and hardness are the same whatever the oil, so the oil only changes k. And k depends mostly on the oil film between the teeth compared with their roughness, the film ratio λ.</p>
+<ol class="steps">
+<li><b>Viscosity at running temperature.</b> The box runs at outdoor + 5 to 10°C (thermal-camera test, 23 Dec 2026), so the film is worked out at outdoor + 7.5°C, from each oil's 40 and 100°C datasheet values (Walther, ASTM D341).</li>
+<li><b>Film thickness.</b> Hamrock–Dowson line-contact film for the worm mesh: about 1.4 m/s entrainment, 90 N/mm of load, a 12 mm radius. Cold, thick oil heats itself in the inlet, which cuts the film by 50–80 %, so a thermal correction is applied. Thicker oil still builds more film, just not in proportion.</li>
+<li><b>Base oil.</b> Mineral oils stiffen more under contact pressure (pressure-viscosity about 22 GPa⁻¹, against 15–16 for synthetics), so at the same viscosity they build about 20 % more film. This is the least certain step.</li>
+<li><b>Film to wear.</b> NASA spur-gear tests (Krantz and Kahraman, 2004) measured about 24× less wear for 2.6× more film: wear ∝ 1/λ<sup>3.4</sup>. Above λ ≈ 3 the teeth are fully separated and the wear stops dropping.</li>
+<li><b>Additives.</b> Gear oils (GL-4, GL-5) and the transmission fluid get a 15 % cut in k for their extreme-pressure package; engine oils and ATF carry an anti-wear additive (ZDDP or similar) and get none.</li>
+</ol>
+<p class="mut">The absolute k isn't known without a wear test on this gearbox, so the page only compares oils with each other. That's all the choice needs.</p>
+</div></section>
+
+<section class="band alt" id="additives"><div class="wrap">
+<h2>Why the gear-oil additives don't win here</h2>
+<div class="grid2">
+<p>GL-4 and GL-5 extreme-pressure additives (sulphur–phosphorus) protect gears by reacting with the steel at hot spots in the contact, well over 100°C. They stop scuffing in heavily loaded, hot gearboxes. This box runs at −40 to 0°C, lightly loaded, and the flash temperature at the teeth stays far below where those additives switch on. Engine oils carry ZDDP, an anti-wear additive that does its job at milder conditions.</p>
+<p>In the NASA tests, the full extreme-pressure package cut wear by at most about 30 % against a plain base oil, and only in hot, hard-working gears. Here they get credit for 15 %. That isn't enough to beat a thicker film: in this range, 15 % more film cuts wear by about 40 %. So a light gear oil or transmission fluid, which is thin when cold, ends up with more wear, not less.</p>
+</div>
+</div></section>
+
+<section class="band" id="final"><div class="wrap">
+<h2>Final ranking: which oil at −40, −30 and −20°C</h2>
+<p>Every rule in one place. Gate 1: the W rating must cover the coldest-ever start. Gate 2: no channelling at the start (under 10,000 cSt). Then the least wear wins; oils within 2× of the best are a band of winners, and the maker's 10W-30 wins if it's in the band. Anything that fails a gate is listed as <b>do not use</b>, with the reason.</p>
+<div class="fgrid" id="fgrid"></div>
+<p class="mut" id="fnote" style="margin-top:12px"></p>
+</div></section>
+<section class="band alt" id="sure"><div class="wrap">
+<h2>How sure is this?</h2>
+<p>The exponent, the running temperature and the additive credit are the soft spots. Changing each one moves the multipliers, and only one change moves a pick: if mineral oils get no film bonus, Yamaha's 10W-30 drops just out of the Case 3 band and 75W-140 leads. That bonus is the least certain step, so a Case 3 wear test would settle it.</p>
+<div class="scroll"><table id="sens"></table></div>
+<p class="mut" style="margin-top:10px">Viscosities are Walther estimates from typical datasheet values, about ±30 % when cold. Measured cold points show the synthetic lines read 1.3–1.5× thin at −35 to −40°C, so the synthetics are, if anything, a little worse at the start than shown. Same oil list as the oil map. Left out: 75W-90 mineral (rare, and the values were only an estimate), 80W-90 synthetic (rare, and its 80W rating only covers −26°C, so it fails every case), and 75W-85 (it would sit between the transmission fluid and 75W-90, so it adds nothing new).</p>
+<p class="mut">Sources: Archard, J. Appl. Phys. 24 (1953); Hamrock and Dowson, Ball Bearing Lubrication (1981) and Pan and Hamrock (1989) for the film formula; Gupta et al. (1992) for the thermal correction; Krantz and Kahraman, NASA TM-2004-212883 (2004) for film versus wear and the additive effect; viscosity datasheets as listed on the oil map's references. Links: <a href="oil-map.html">oil map</a>, <a href="flowchart.html">flowchart</a>.</p>
+</div></section>
+
+<script>
+{
+const OILS=[
+ {s:"10W-30 min",n:"10W-30 mineral (Yamaha spec)",k40:70,k100:10.5,pour:-36,r:-30,al:22,ep:0,maker:1},
+ {s:"10W-30 syn",n:"10W-30 synthetic",k40:63,k100:9.9,pour:-39,r:-30,al:16,ep:0},
+ {s:"5W-30 min",n:"5W-30 mineral",k40:62,k100:10.1,pour:-36,r:-35,al:22,ep:0},
+ {s:"5W-30 syn",n:"5W-30 synthetic",k40:58,k100:9.9,pour:-45,r:-35,al:16,ep:0},
+ {s:"5W-20 syn",n:"5W-20 synthetic",k40:46.3,k100:8.42,pour:-45,r:-35,al:16,ep:0},
+ {s:"0W-30 syn",n:"0W-30 synthetic",k40:55,k100:10.3,pour:-48,r:-40,al:16,ep:0},
+ {s:"0W-20 syn",n:"0W-20 synthetic",k40:45.5,k100:8.5,pour:-48,r:-40,al:16,ep:0},
+ {s:"SAE 30",n:"SAE 30 mineral (straight grade)",k40:82.4,k100:10.2,pour:-18,r:4,al:22,ep:0},
+ {s:"80W-90 min",n:"80W-90 mineral",k40:140,k100:14.5,pour:-27,r:-26,al:22,ep:1},
+ {s:"75W-90 syn",n:"75W-90 synthetic",k40:105,k100:15.5,pour:-45,r:-40,al:15,ep:1},
+ {s:"75W-140 syn",n:"75W-140 synthetic",k40:175,k100:25,pour:-42,r:-40,al:15,ep:1},
+ {s:"MTF syn",n:"MTF synthetic (manual-transmission fluid)",k40:39,k100:7.5,pour:-51,r:-40,al:15,ep:1},
+ {s:"70W-75 syn",n:"70W-75 GL-4 synthetic",k40:30.8,k100:5.9,pour:-60,r:-55,al:15,ep:1},
+ {s:"ATF",n:"ATF (multi-vehicle synthetic)",k40:29.5,k100:5.83,pour:-48,r:-40,al:16,ep:0}];
+const L=Math.log10;
+for(const o of OILS){const y1=L(L(o.k40+.7)),y2=L(L(o.k100+.7)),B=(y1-y2)/(L(373.15)-L(313.15)),A=y1+B*L(313.15);o.f=t=>10**(10**(A-B*L(t+273.15)))-.7}
+const CASES=[{id:'c1',n:1,l:"Case 1: real extreme",t:-40,x:-40},{id:'c2',n:2,l:"Case 2: Kapuskasing typical",t:-30,x:-30},{id:'c3',n:3,l:"Case 3: Montreal typical",t:-20,x:-30}];
+const BASE={n:3.4,run:7.5,ep:0.85,alMin:null};
+function lam(o,t,P){const Ep=2.26e11,u=1.4,R=0.012,w=87e3,sig=1.5e-6,nu=o.f(t),eta=nu*1e-6*860,beta=-(Math.log(o.f(t+.5))-Math.log(o.f(t-.5)));
+ const al=P.alMin&&o.al==22?P.alMin:o.al,U=eta*u/(Ep*R),G=al*1e-9*Ep,W=w/(Ep*R),h=1.714*R*U**0.694*G**0.568*W**-0.128,Lt=beta*eta*u*u/0.13,phi=1/(1+0.213*(1+2.23*2**0.83)*Lt**0.64);return h*phi/sig}
+const wear=(o,t,P)=>Math.min(lam(o,t+P.run,P),3)**-P.n*(o.ep?P.ep:1);
+function solve(c,P=BASE){
+ const rows=OILS.map(o=>{const v0=o.f(c.t);let why=null;if(o.r>c.x)why='rating';else if(c.t<o.pour)why='solid';else if(v0>10000)why='channels';return {o,v0,why}});
+ const ok=rows.filter(r=>!r.why);
+ if(ok.length){ok.forEach(r=>r.w=wear(r.o,c.t,P));const b=Math.min(...ok.map(r=>r.w));ok.forEach(r=>r.m=r.w/b);ok.sort((a,b)=>a.m-b.m);
+  const band=ok.filter(r=>r.m<2.05),mk=band.find(r=>r.o.maker),pick=mk||ok[0];return {rows,ok,band,pick,mk,none:false}}
+ // nothing passes gate 2: least bad among rated oils within 1.5x of the thinnest at the start
+ const rated=rows.filter(r=>r.why==='channels').sort((a,b)=>a.v0-b.v0),th=rated[0].v0,near=rated.filter(r=>r.v0<=1.5*th);
+ near.forEach(r=>r.w=wear(r.o,c.t,P));const b=Math.min(...near.map(r=>r.w));near.forEach(r=>r.m=r.w/b);near.sort((a,b)=>a.m-b.m);
+ return {rows,ok:[],rated,near,pick:near[0],none:true}}
+const f0=v=>Math.round(v).toLocaleString('en-US'),T=t=>(t<0?'−':t>0?'+':'')+Math.abs(t)+'°C',X=m=>m.toFixed(1)+'×';
+const LO=0,HI=Math.log10(30),P=m=>Math.max(2,Math.min(100,(Math.log10(m)-LO)/(HI-LO)*100));
+function bars(rows){return `<div class="wb">${rows.map(r=>{const c=r.m<2.05?'g':r.m<5?'a':'r',w=P(r.m);return `<div class="nm">${r.o.n}${r.o.maker?' <small>maker\'s spec</small>':''}</div><div class="tk"><div class="ln" style="left:${P(2)}%"></div><div class="ln" style="left:${P(5)}%"></div><div class="bb ${c}" style="width:${w}%"></div><span class="bv" style="${w>82?`right:${100-w}%;color:#fff`:`left:${w}%`}">${X(r.m)}</span></div>`}).join('')}<div></div><div class="ax">${[1,2,5,10,20].map(v=>`<span style="left:${P(v)}%">${v}×</span>`).join('')}</div></div>`}
+function outs(rows){return `<div class="outs">${rows.filter(r=>r.why).map(r=>`<span>${r.o.n}: <b>${r.why=='rating'?`rated only to ${T(r.o.r)}${r.o.s=='SAE 30'?' (no W rating)':''}`:r.why=='solid'?'solid':`channels, ${f0(r.v0)} cSt`}</b></span>`).join('')}</div>`}
+const names=a=>a.map(r=>r.o.n.replace(' (Yamaha spec)','')).join(', ');
+for(const c of CASES){const R=solve(c),el=document.getElementById(c.id);
+ let h=`<h3>${c.l}, ${T(c.t)}</h3><p class="sub">Gate 1: rated for a ${T(c.x)} start. Gate 2: under 10,000 cSt at ${T(c.t)}. Gate 3: wear at outdoor + 7.5°C (${T(c.t+7.5)}).</p>`;
+ if(c.n===3)h+='';
+ if(R.none){h+=`<p class="pick">No oil passes gate 2: at ${T(c.t)} every oil is over 10,000 cSt at the start, so for the first minutes they all channel. Least bad: ${R.pick.o.n}. It's among the thinnest at the start, and of those it wears least once running.</p>
+  <div class="lb"><div>Rated for −40°C</div><div>At the −40°C start</div><div>Wear once running</div>${R.rated.map(r=>{const nr=R.near.includes(r);return `<div>${r.o.n}</div><div class="r">${f0(r.v0)} cSt</div><div>${nr?X(r.m):'deep channel'}</div>`}).join('')}</div>
+  <p class="mut" style="margin-top:10px">Wear is compared among the oils within 1.5× of the thinnest at the start (about the ±30 % viscosity error). The 75Ws are 5–7× thicker at −40°C and channel deeply.</p>`+outs(R.rows.filter(r=>r.why!='channels'))}
+ else{const s=R.pick.v0>9000?` It passes gate 2 by a hair (${f0(R.pick.v0)} cSt at ${T(c.t)}).`:'';
+  const mk=OILS.find(o=>o.maker),mr=R.rows.find(r=>r.o===mk);
+  h+=`<p class="pick">Pick: ${R.pick.o.n}${R.mk?`, the maker's spec, in the band of winners at ${X(R.pick.m)}.`:mr.why?`, the least wear. The maker's 10W-30 is out: it ${mr.why=='channels'?`channels at ${T(c.t)} (${f0(mr.v0)} cSt)`:'fails its rating'}.`:'.'}${s} Band of winners: ${names(R.band)}.</p>`+bars(R.ok)+outs(R.rows)}
+ if(c.n===3)h+=`<p class="mut" style="margin-top:8px">10W-30 synthetic against mineral: roughly tied, mineral slightly ahead. The mineral film bonus is the least certain step of the model.</p>`;
+ el.innerHTML=h}
+
+// final ranking
+{const why=r=>r.why=='rating'?`not rated (${r.o.s=='SAE 30'?'no W rating':'only to '+T(r.o.r)})`:r.why=='solid'?'solid':`channels (${f0(r.v0)} cSt)`;
+ const sn=o=>o.n.replace(' (Yamaha spec)','').replace(' (manual-transmission fluid)','').replace(' (straight grade)','').replace(' (multi-vehicle synthetic)','');
+ const li=(cls,a,b)=>`<li class="${cls}"><span>${a}</span><b>${b}</b></li>`;
+ let foot=[];
+ document.getElementById('fgrid').innerHTML=CASES.map(c=>{const R=solve(c);let use=[],no=[];
+  if(R.none){R.near.forEach(r=>{const best=r===R.pick;(r.m<2.05?use:no).push(r.m<2.05?li(best?'win':'ok',sn(r.o)+(best?' ★ use this':' (contender)'),X(r.m)):li('no',sn(r.o),`channels deeper, ${X(r.m)} wear`))});
+   R.rated.filter(r=>!R.near.includes(r)).forEach(r=>no.push(li('no',sn(r.o),`channels deeply (${f0(r.v0)} cSt)`)));
+   R.rows.filter(r=>r.why&&r.why!='channels').forEach(r=>no.push(li('no',sn(r.o),why(r))));}
+  else{R.ok.forEach(r=>{const best=r===R.pick,c=r.m<2.05?(best?'win':'ok'):r.m<5?'meh':'bad';use.push(li(c,sn(r.o)+(best?' ★ pick':r.m<2.05?' (band)':r.m>=5?' (not advised)':''),X(r.m)))});
+   R.rows.filter(r=>r.why).forEach(r=>no.push(li('no',sn(r.o),why(r))));
+   if(R.mk&&R.ok[0]!==R.pick)foot.push(`At ${T(c.t)}, 10W-30 mineral is the pick because it's the maker's spec and sits in the band (${X(R.pick.m)}). The least wear is ${sn(R.ok[0].o)} at 1.0×.`);}
+  return `<div class="fcol"><h3>${T(c.t)}</h3><p class="sub">${c.l.replace(/^Case \d: /,'')}${R.none?': nothing truly flows, least bad':''}</p><ol class="fl">${use.join('')}</ol><p class="dn">Do not use</p><ul class="fl">${no.join('')}</ul></div>`}).join('');
+ document.getElementById('fnote').innerHTML=foot.join(' ')+' At −40°C every oil channels for the first minutes; contenders are rated for −40°C, within 1.5× of the thinnest at the start and within 2× of the least wear. ★ = the oil to use. Multipliers: 1.0× = least wear in that column; under 2× band, 2–5× more wear, 5× or more clear loser.';}
+// sensitivity
+const SC=[["As shown: exponent 3.4, outdoor + 7.5°C, 15 % additive credit",{}],["Exponent 2.5",{n:2.5}],["Exponent 4.3",{n:4.3}],["Running at outdoor + 5°C",{run:5}],["Running at outdoor + 10°C",{run:10}],["No additive credit",{ep:1}],["Mineral oils get no film bonus",{alMin:16}]];
+const cell=R=>R.none?`${R.pick.o.s} (least bad)`:`<b>${R.pick.o.s}</b>; band: ${R.band.map(r=>r.o.s).join(', ')}`;
+document.getElementById('sens').innerHTML=`<thead><tr><th>Change</th>${CASES.map(c=>`<th>Case ${c.n}, ${T(c.t)}</th>`).join('')}</tr></thead><tbody>${SC.map(([l,p])=>`<tr><td>${l}</td>${CASES.map(c=>`<td>${cell(solve(c,{...BASE,...p}))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+window.KSOLVE={OILS,CASES,solve,BASE};
+}
+
+// ---- season-weighted wear ----
+{const HK=[[-42, 1], [-40, 1], [-39, 5], [-38, 4], [-37, 7], [-36, 14], [-35, 8], [-34, 19], [-33, 32], [-32, 23], [-31, 24], [-30, 38], [-29, 31], [-28, 52], [-27, 60], [-26, 58], [-25, 45], [-24, 65], [-23, 44], [-22, 58], [-21, 68], [-20, 56], [-19, 52], [-18, 61], [-17, 58], [-16, 56], [-15, 34], [-14, 50], [-13, 64], [-12, 56], [-11, 47], [-10, 47], [-9, 52], [-8, 64], [-7, 48], [-6, 64], [-5, 32], [-4, 59], [-3, 53], [-2, 32], [-1, 25], [0, 11]],HM=[[-34, 1], [-29, 4], [-28, 8], [-27, 6], [-26, 19], [-25, 7], [-24, 26], [-23, 14], [-22, 41], [-21, 31], [-20, 32], [-19, 51], [-18, 50], [-17, 53], [-16, 70], [-15, 38], [-14, 71], [-13, 63], [-12, 78], [-11, 47], [-10, 48], [-9, 62], [-8, 63], [-7, 70], [-6, 40], [-5, 42], [-4, 48], [-3, 44], [-2, 32], [-1, 25], [0, 29], [1, 6], [2, 1]];const K=window.KSOLVE,P=K.BASE;
+ const Ep=2.26e11,u=1.4,R=0.012,w=87e3,sig=1.5e-6;
+ const lamF=(o,t)=>{const nu=o.f(t),eta=nu*1e-6*860,beta=-(Math.log(o.f(t+.5))-Math.log(o.f(t-.5))),U=eta*u/(Ep*R),G=o.al*1e-9*Ep,W=w/(Ep*R),h=1.714*R*U**0.694*G**0.568*W**-0.128,Lt=beta*eta*u*u/0.13,phi=1/(1+0.213*(1+2.23*2**0.83)*Lt**0.64);return h*phi/sig};
+ const day=(o,T)=>{const add=o.ep?P.ep:1,starv=0.3**-P.n*add,tr=T+P.run;const run=(tr<o.pour||o.f(tr)>10000)?starv:Math.min(lamF(o,tr),3)**-P.n*add;const ch=T<o.pour||o.f(T)>10000;return ch?(2/50)*starv+(48/50)*run:run};
+ const CS=[{n:1,l:'Case 1, Kapuskasing, rated to −40°C',h:HK,t:-40,x:-40},{n:2,l:'Case 2, Kapuskasing, rated to −30°C',h:HK,t:-30,x:-30},{n:3,l:'Case 3, Montreal, rated to −30°C',h:HM,t:-20,x:-30}];
+ const res=CS.map(c=>{const N=c.h.reduce((a,[t,k])=>a+k,0);const r=K.OILS.filter(o=>o.r<=c.x).map(o=>({o,e:c.h.reduce((a,[t,k])=>a+k*day(o,t),0)/N,ch:o.f(c.t)>10000||c.t<o.pour,cd:c.h.reduce((a,[t,k])=>a+((t<o.pour||o.f(t)>10000)?k:0),0)/N}));const b=Math.min(...r.map(x=>x.e));r.forEach(x=>x.m=x.e/b);return r});
+ const all=K.OILS.filter(o=>o.r<=-30);
+ const X=m=>m.toFixed(1)+'×';
+ document.getElementById('seastbl').innerHTML=`<thead><tr><th>Oil</th>${CS.map(c=>`<th>${c.l}: season wear</th>`).join('')}</tr></thead><tbody>${all.map(o=>`<tr><td>${o.n}</td>${res.map((r,i)=>{const x=r.find(x=>x.o===o);if(!x)return `<td class="mut">not rated for ${CS[i].x<0?'−'+(-CS[i].x):CS[i].x}°C</td>`;return `<td class="${x.ch?'bad':''}">${x.m<2.05?'<b>':''}${X(x.m)}${x.m<2.05?'</b>':''}${x.ch?'<span class="chw"> · channels on the worst morning</span>':''}<br><small class="mut">${Math.round(x.cd*100)}% of days channel</small></td>`}).join('')}</tr>`).join('')}</tbody>`;
+ const g=(i,s)=>res[i].find(x=>x.o.s===s);
+ document.getElementById('seasnote').textContent=`Montreal season: 0W-30 does ${X(g(2,'0W-30 syn').m/g(2,'10W-30 min').m)} the wear of Yamaha's 10W-30. Kapuskasing season (Case 2): 0W-30 does ${X(g(1,'0W-30 syn').m/g(1,'5W-30 min').m)} the wear of 5W-30 mineral, and ${X(g(1,'0W-30 syn').m/g(1,'10W-30 min').m)} that of 10W-30 mineral, which channels on ${Math.round(g(1,'10W-30 min').cd*100)}% of Kapuskasing snowfall mornings.`;
+ window.SEAS=res;}
+
+
+</script>
+<script>
+{
+const VM_SLIDES=()=>{const D=document,q=s=>D.querySelector(s);
+const key='<p class="keyrow"><span class="key"><i class="kb g"></i>band of winners (within 2×)</span> <span class="key"><i class="kb a"></i>more wear (2–5×)</span> <span class="key"><i class="kb r"></i>clear loser (5× or more)</span></p>';
+return [
+ {cls:'cover',t:'header h1',b:['header .figs']},
+ {t:'#gates h2',b:['#gates .gates']},
+ {t:'Case 1, real extreme: −40°C',b:['#c1']},
+ {t:'Case 2, Kapuskasing typical: −30°C',b:[key,'#c2']},
+ {t:'Case 3, Montreal typical: −20°C',b:[key,'#c3']},
+ {t:'#season h2',cls:'tblS seasS',b:['#season .scroll'],f:['#seasnote','<p>1.0× = least wear in this column. Red: rated, but channels on the worst morning. Grey: not rated for that cold, out at the first gate.</p>']},
+ {t:'#badmorning h2',b:['#badmorning .grid2'],f:['#badmorning p.pick']},
+ {t:'#how h2',b:['#how ol.steps']},
+ {t:'#additives h2',b:['#additives .grid2']},
+ {t:'#final h2',cls:'finS',b:['#fgrid'],f:['#fnote']},
+ {t:'#sure h2',cls:'tblS',b:['#sure .scroll'],f:['#sure p.mut']}
+];};
+/* ---- Video mode. Open the page with #video (or #video-3 for slide 3). It builds 1920×1080 slides for OBS out of the page's own parts; without the hash nothing here runs and the page is unchanged.
+ Keys: → / Space / PageDown / right side click = next, ← / PageUp / right-click = back, 1–9 and 0 = slide 1–10, Home / End.
+ Shift+G shows the webcam (bottom-right 420×300) and hour-meter (bottom-left 330×230) zones. Shift+N shows the slide number. ---- */
+(()=>{
+const M=/^#video(?:-(\d+))?$/.exec(location.hash);if(!M)return;
+const D=document,R=D.documentElement;
+R.classList.add('vm');R.dataset.theme='dark';window.VMF=1.6;
+const S=VM_SLIDES();
+if(!D.querySelector('link[href*="Archivo"]')){const l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap';D.head.appendChild(l);}
+const $=s=>typeof s==='string'?D.querySelector(s):s;
+const st=D.createElement('div');st.id='vmStage';D.body.appendChild(st);
+const put=(box,it)=>{if(typeof it==='function')it(box);else if(typeof it==='string'&&it.trim()[0]==='<')box.insertAdjacentHTML('beforeend',it);else{const n=$(it);if(n)box.appendChild(n);}};
+const els=S.map(s=>{const d=D.createElement('section');d.className='vs '+(s.cls||'');
+ if(s.t){const h=D.createElement('h2');h.className='vt';let n=null;try{n=D.querySelector(s.t);}catch(e){}h.innerHTML=n?n.innerHTML:s.t;d.appendChild(h);}
+ const c=D.createElement('div');c.className='vc';d.appendChild(c);(s.b||[]).forEach(it=>put(c,it));
+ if(s.f){const f=D.createElement('div');f.className='vf';d.appendChild(f);s.f.forEach(it=>put(f,it));}
+ st.appendChild(d);return d;});
+st.insertAdjacentHTML('beforeend','<div id="vmGuide"><i class="cam">webcam 420 × 300</i><i class="hm">hour meter 330 × 230</i></div><div id="vmCount"></div>');
+S.forEach((s,i)=>s.init&&s.init(els[i]));
+const ct=D.getElementById('vmCount');
+let cur=-1,step=0;
+function show(i,stp){i=Math.max(0,Math.min(S.length-1,i));const s=S[i];
+ if(i!==cur){els.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;s.show&&s.show(els[i]);dispatchEvent(new Event('resize'));}
+ step=stp==null?0:Math.max(0,Math.min(s.steps||0,stp));if(s.steps)s.step(els[i],step);
+ ct.textContent=(i+1)+' / '+S.length+(s.steps?' · '+step+'/'+s.steps:'');
+ try{history.replaceState(null,'','#video-'+(i+1));}catch(e){}}
+const next=()=>{const s=S[cur];if(s.steps&&step<s.steps)show(cur,step+1);else if(cur<S.length-1)show(cur+1);};
+const prev=()=>{const s=S[cur];if(s.steps&&step>0)show(cur,step-1);else if(cur>0)show(cur-1,S[cur-1].steps||0);};
+addEventListener('keydown',e=>{const t=e.target,tag=t.tagName||'';
+ if(e.shiftKey&&e.key==='G'){R.classList.toggle('vmg');return;}
+ if(e.shiftKey&&e.key==='N'){R.classList.toggle('vmn');return;}
+ if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.ctrlKey||e.altKey||e.metaKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k==='ArrowDown'||(k===' '&&tag!=='BUTTON')){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev();}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(/^[0-9]$/.test(k)&&S.length>1)show(k==='0'?9:+k-1);
+ else if(typeof VM_KEYS==='function')VM_KEYS(e);});
+st.addEventListener('click',e=>{if(S[cur].inter||e.target.closest('a,button,input,select,label,svg,#vmCount'))return;next();});
+st.addEventListener('contextmenu',e=>{if(S[cur].inter)return;e.preventDefault();prev();});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=Math.abs(k-1)>.002?'scale('+k+')':'';};
+addEventListener('resize',fit);fit();
+show((+M[1]||1)-1);
+})();
+}
+</script>
+</body>
+</html>

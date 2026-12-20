@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamaha YT624 auger drive - 3D cutaway</title>
+<meta name="claude:search" content="Interactive 3D cutaway of a two-stage snowblower auger drive: worm gearbox, serrated ribbon auger, three-blade impeller, belt drive with idler and engine. Rotate, zoom, toggle the case, oil and wheel section, and jump between parts with view buttons. Engineering model in three.js with grey metal parts on a neutral background.">
+<style>
+/* Theme: follows the viewer's light/dark setting (data-theme) or the system. The old dark rule lost to the later white button rule: white text on white buttons. */
+:root{color-scheme:light dark;--page:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f24,#e8eaed);--bg-neutral:light-dark(#eef0f2,#1e2125);
+ --text-secondary:light-dark(#5f6670,#a6adb5);--text-danger:light-dark(#b3261e,#ff8a80);--btn:light-dark(#ffffff,#2a2e33);--btn-ink:light-dark(#1b1f24,#e8eaed);--btn-line:light-dark(#c5cad0,#4a5058);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:16px;background:var(--page);color:var(--ink);}
+h1{font-size:18px;font-weight:600;margin:0 0 10px;}
+button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--btn-line);border-radius:8px;background:var(--btn);color:var(--btn-ink);cursor:pointer;}
+button:hover{filter:brightness(0.95);}
+button[aria-pressed=true]{background:light-dark(#1f6fd1,#3d8bfd);color:#fff;border-color:transparent;}
+button:focus-visible{outline:2px solid #378add;outline-offset:2px;}
+/* phone: buttons in one sideways-scrolling strip so the model shows sooner */
+@media(max-width:600px){html:not(.vm) body{margin:12px}html:not(.vm) body>div:first-of-type{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}html:not(.vm) body>div:first-of-type button{flex:none}html:not(.vm) #v{height:72vh!important;min-height:360px!important}}
+</style><style id="vmcss">
+/* ---- Video mode (#video) only: every rule starts with html.vm ---- */
+html.vm{color-scheme:dark;--bg:#111315;--ink:#f2f2f2;--mut:#aab1b8;--grid:#3a4047;--red:#ff4d6a;--band:#1d2024;--amber:#ffb020}
+html.vm,html.vm body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111315}
+html.vm body>*:not(#vmStage){display:none!important}
+html.vm #vmStage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse 120% 90% at 25% 0%,#1b1f23 0,#111315 65%);color:var(--ink);font:26px/1.4 Archivo,system-ui,sans-serif;border-top:8px solid var(--red)}
+html.vm .vs{position:absolute;inset:0;padding:44px 72px 300px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+html.vm .vs.on{opacity:1;visibility:visible}
+html.vm .vt{font:800 54px/1.06 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 24px;max-width:1776px;letter-spacing:-.005em}
+html.vm .vc{flex:1 1 auto;min-height:0;position:relative}
+html.vm .vf{position:absolute;left:370px;right:460px;bottom:34px;max-height:236px;display:flex;flex-direction:column;justify-content:flex-end;font-size:20px;line-height:1.35;color:var(--mut)}
+html.vm .vf p,html.vm .vf .mut{margin:0;font-size:20px;max-width:none}
+html.vm .vs p{max-width:none}
+html.vm .vs .mut{font-size:20px;color:var(--mut)}
+html.vm #vmGuide{display:none}
+html.vm.vmg #vmGuide{display:block}
+html.vm #vmGuide i{position:absolute;bottom:0;border:3px dashed #38c6ff;background:#38c6ff22;color:#38c6ff;font:600 18px Archivo,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;pointer-events:none;z-index:9}
+html.vm #vmGuide .cam{right:0;width:420px;height:300px}
+html.vm #vmGuide .hm{left:0;width:330px;height:230px}
+html.vm #vmCount{display:none;position:absolute;right:24px;top:14px;font:600 18px Archivo,system-ui,sans-serif;color:var(--mut);z-index:9}
+html.vm.vmn #vmCount{display:block}
+html.vm{--page:#111315;--bg-neutral:#16191c;--text-secondary:#aab1b8;--text-danger:#ff8a80;--btn:#22262b;--btn-ink:#f2f2f2;--btn-line:#3a4047}
+html.vm .v3d{padding:0}
+html.vm #v{position:absolute!important;inset:0!important;width:1920px!important;height:1080px!important;min-height:0!important;border-radius:0!important;background:radial-gradient(ellipse 90% 80% at 50% 40%,#2b3138 0,#131517 78%)!important}
+html.vm #v .vmCap{left:370px!important;right:auto!important;bottom:36px!important;max-width:1080px!important;font-size:27px!important;line-height:1.38!important;padding:16px 24px!important;border-radius:12px!important;font-family:Archivo,system-ui,sans-serif!important}
+html.vm #v .vmLab{font-size:24px!important;padding:8px 14px!important;font-family:Archivo,system-ui,sans-serif!important}
+html.vm #vmPanel{position:absolute;left:0;right:0;top:0;padding:16px 28px 12px;background:rgba(17,19,21,.92);border-bottom:1px solid #3a4047;transform:translateY(-100%);transition:transform .2s;z-index:5;font-family:Archivo,system-ui,sans-serif}
+html.vm #vmPanel.open{transform:none}
+html.vm #vmPanel>div{margin:0 0 10px!important;font-size:18px!important}
+html.vm #vmPanel button{font-size:18px;padding:8px 14px;border-radius:10px}
+html.vm #vmPanel select{font-size:18px!important}
+html.vm #vmPanel .vmKeys{margin:4px 0 0;font-size:15px;color:#aab1b8}
+</style>
+</head><body>
+<h1>Yamaha YT624: auger gearbox and drive, 3D cutaway</h1>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;">
+<button id="bCut">Cut view: on</button>
+<button id="bCase">Case: shown</button>
+<button id="bOil">Oil: shown</button>
+<button id="bSpin">Spin: on</button>
+<button id="bCol">Thread colours: off</button>
+<button id="bDep">Scar depth: ×8 (exaggerated)</button>
+<button id="bSec">Wheel section: off</button>
+<button id="bAug">Auger: shown</button>
+<button id="bFocG">View: gearbox</button>
+<button id="bFocA">View: auger</button>
+<button id="bFocI">View: impeller</button>
+<button id="bFocB">View: belt</button>
+<button id="bFocE">View: engine</button>
+<button id="bFocH">View: auger hub</button>
+<button id="bFocW">View: whole drive</button>
+<button id="bJam">Jam: puck drop</button>
+<button id="bJamC">Jam: extension cord</button>
+<button id="bJamX" style="display:none">Clear jam</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-size:13px;">
+<label for="spd" style="white-space:nowrap;">Engine speed <b id="spdV">3600</b> rpm</label>
+<button id="bMode">Playback: slow motion (1/120)</button>
+<input id="spd" type="range" min="0" max="100" step="0.5" value="100" style="flex:1 1 220px;max-width:420px;min-height:32px;" aria-describedby="spdOut">
+<span style="color:var(--text-secondary);">(log scale, 10 to 3600 rpm full throttle)</span>
+<div id="spdOut" style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 16px;"></div>
+<div id="spdWarnSlot" style="display:none"></div>
+<div id="spdWarn" style="flex:1 1 100%;color:var(--text-danger);display:none;">Real time above about 300 engine rpm is faster than the screen can show: at 60 frames a second the parts strobe and may look still or turn backwards. Switch to slow motion to watch the mesh; the readings stay true either way.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-size:13px;">
+<label for="oilSel">Oil at temperature</label>
+<select id="oilSel" style="font:inherit;font-size:16px;padding:4px 6px;border-radius:8px;border:1px solid var(--btn-line);background:var(--btn);color:var(--btn-ink);min-height:36px;"></select>
+<label for="oilT" style="white-space:nowrap;"><b id="oilTV">5</b>°C</label>
+<input id="oilT" type="range" min="-40" max="110" step="1" value="5" style="flex:1 1 200px;max-width:360px;min-height:32px;">
+<span id="oilPre" style="display:flex;flex-wrap:wrap;gap:6px;"></span>
+<div id="oilOut" style="flex:1 1 100%;" aria-live="polite"></div>
+</div>
+<div id="v" style="position:relative;width:100%;height:calc(100vh - 170px);min-height:420px;border-radius:12px;background:var(--bg-neutral);overflow:hidden;"></div>
+<p style="font-size:12px;color:var(--text-secondary);margin:8px 0 0;">Drag to rotate · scroll or pinch to zoom · right-drag to pan · View buttons jump to each part. “Oil at temperature” picks an oil and a temperature: the oil darkens and thickens, drags a film and opens a channel around the wheel as it thickens (drag zone, then channelling), and flings freely when thin. “Jam: puck drop” and “Jam: extension cord” replay a jam for the video (the cord winds tight round the auger tube over about 1.5 turns before it locks): the auger and gears stop dead, the belt slips, and the camera ends on a side view of the mesh, where the rock (puck holding the wheel) and the hard place (engine torque on the worm) collide on the loaded flanks (182 N·m, ≈ 6.7 kN). “View: auger hub” shows where the auger's free play lives: shaft → zinc cup → pins → rubber dampers → inner disc → shear bolts → auger bar. The play is in the rubber and the bolt slop, not the gears (cup wall shown translucent on one side).</p>
+<p style="font-size:12px;color:var(--text-secondary);margin:4px 0 0;"><b>Measured:</b> worm, wheel, case and oil level; auger OD 303 mm, flight pitch 128 mm, 2 serrated ribbon flights per side (260 mm wide, 12 teeth ~15 mm tall, band 45–55 mm), tube Ø25.25, 6203 end bearings; drive hub: cup with 2 pins into rubber dampers, inner disc, 2 axial M6 shear bolts at 30 mm radius to the auger bar; impeller Ø250 in a 27 cm housing, 3 blades 80 mm deep flaring to 90 mm at the tips, triangular back plate, hub 6.25" behind the gearbox; pulley rims 8.25" / 3", engine directly above at 10.25", Ø2" idler on the right on the back of the belt, belt 50 mm behind the impeller housing; belt ratio 2.6:1 (46.5–47 engine turns per 2 auger turns). Engine: Yamaha MZ175E, 171 cc, bore 66 × stroke 50, 11 N·m at 2500 rpm.<br><b>Estimated from photos:</b> cup, pin, damper, disc and bar sizes; ribbon support arms; engine crankcase, tank, muffler and starter shapes (cylinder on the left seen from behind, spark plug pointing up and out at about 45°).<br><b>Speeds at 3600 rpm engine:</b> impeller and worm ≈ 1385 rpm, auger ≈ 154 rpm, worm sliding speed ≈ 2.7 m/s. The speed slider sets the real engine speed (10 to 3600 rpm) and the readings show the real speed of each stage; Playback shows it in slow motion (1/120) or real time. Translucent: gearbox right half, impeller housing and chute, side plates.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const el=document.getElementById('v');
+const fail=m=>{el.innerHTML='<p style="padding:1rem;font-size:13px;color:var(--text-danger)">'+m+'</p>';};
+if(typeof THREE==='undefined'){fail('3D library did not load (three.js blocked?)');return;}
+try{
+const pr=(b,on)=>b.setAttribute('aria-pressed',on?'true':'false');
+const H0=()=>Math.max(el.clientHeight||0,420);
+const W=()=>Math.max(el.clientWidth||0,300);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,W()/H0(),1,8000);
+cam.position.set(1100,750,600);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.localClippingEnabled=true;ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setSize(W(),H0());el.appendChild(ren.domElement);
+let ctl;if(THREE.OrbitControls){ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,120,-250);ctl.enableDamping=true;ctl.update();}else{const tg=new THREE.Vector3(0,120,-250);let dn=false,px=0,py=0;const sph=new THREE.Spherical().setFromVector3(cam.position.clone().sub(tg));const ap=()=>{cam.position.setFromSpherical(sph).add(tg);cam.lookAt(tg);};ap();ren.domElement.addEventListener('pointerdown',e=>{dn=true;px=e.clientX;py=e.clientY;});window.addEventListener('pointerup',()=>dn=false);window.addEventListener('pointermove',e=>{if(!dn)return;sph.theta-=(e.clientX-px)*0.01;sph.phi=Math.min(3,Math.max(0.1,sph.phi-(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;ap();});ren.domElement.addEventListener('wheel',e=>{e.preventDefault();sph.radius=Math.min(4000,Math.max(80,sph.radius*(1+e.deltaY*0.001)));ap();},{passive:false});ctl={update(){}};}
+scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.9));
+const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(200,300,250);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(-250,100,-150);scene.add(dl2);
+const M=(c,m,r,o)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:THREE.DoubleSide,transparent:o<1,opacity:o});
+const mCase=M(0xb9bcc0,0.15,0.72,1), mCaseT=M(0xb9bcc0,0.15,0.72,0.16), mWorm=M(0x6d7078,0.35,0.35,1), mWheel=M(0xd2d6db,0.35,0.3,1),
+ mShaft=M(0x8a8e94,0.35,0.4,1), mBrg=M(0xe3e5e7,0.4,0.3,1), mSeal=M(0x2a2a2a,0.1,0.8,1), mOil=M(0xd99a35,0.1,0.25,0.45), mBlack=M(0x3a3a3a,0.2,0.6,1), mBolt=M(0xb0b3b8,0.4,0.35,1);
+const tanG=Math.tan(9.24*Math.PI/180), lead=18.85, p=lead/3, CD=46.7;
+// IMPELLER (mm): Ø250 (27 cm housing, ~10 mm clearance), 3 blades 3 mm thick, triangular back plate.
+// Blades 80 deep (w), bending forward to 90 deep (wTip) at the tips (Luc); the bend radius (rBend) is an estimate.
+// z = blade centre: hub front is 6.25" (159 mm) behind the case rear face (z=-56); hub is w+20 long, so z=-56-159-(w+20)/2
+const IMP={od:250,w:80,wTip:90,rBend:20,t:3,blades:3,z:-265};
+// BELT (mm): pulley rim ODs 8.25" / 3", belt stands ~4 mm proud of the rims (LB36, 9.3 mm thick), engine directly above, centre distance 10.25",
+// belt plane z (~50 mm behind the impeller housing back wall, confirmed by Luc), idler Ø2" on the right seen from behind, on the back of the belt.
+// ratio: measured 2.6 (46.5-47 engine turns per 2 auger turns = 18 worm turns, auger lever held)
+const BELT={odImp:209.6,odEng:76.2,proud:4,cd:260.4,z:-380,dIdl:50.8,ratio:2.6};
+// ENGINE: Yamaha MZ175E, 171 cc, OHV, bore 66 x stroke 50 (spec sheet); crankcase width x height x length estimated from photos
+const ENG={w:230,h:170,l:230,bore:66,stroke:50};
+const cyl=(r,l,mat,axis)=>{const g=new THREE.CylinderGeometry(r,r,l,48);if(axis==='x')g.rotateZ(Math.PI/2);if(axis==='z')g.rotateX(Math.PI/2);return new THREE.Mesh(g,mat);};
+const ring=(ro,ri,l,mat,axis)=>{const s=new THREE.Shape();s.absarc(0,0,ro,0,Math.PI*2,false);const h=new THREE.Path();h.absarc(0,0,ri,0,Math.PI*2,true);s.holes.push(h);
+ const g=new THREE.ExtrudeGeometry(s,{depth:l,bevelEnabled:false,curveSegments:40});g.translate(0,0,-l/2);if(axis==='x')g.rotateY(Math.PI/2);return new THREE.Mesh(g,mat);};
+const auger=new THREE.Group();scene.add(auger);
+const rR=25.85,rP=27,rT=30.25,hr=0.085,hp=0.0754,ht=0.026,D=2*Math.PI/27,FW=21;
+const lerp=(a,b,n)=>{const o=[];for(let i=1;i<=n;i++){const t=i/(n+1);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}return o;};
+const prof=[];
+for(let k=0;k<27;k++){const c=Math.PI/2+k*D;const A=[c-hr,rR],B=[c-hp,rP],C=[c-ht,rT],C2=[c+ht,rT],B2=[c+hp,rP],A2=[c+hr,rR];
+ const fl=[A,...lerp(A,B,5),B,...lerp(B,C,9),C];
+ fl.forEach((p,q)=>prof.push([p[0],p[1],q>0?1:0,k]));
+ [C2,...lerp(C2,B2,3),B2,...lerp(B2,A2,2),A2,[c+D/2,rR]].forEach(p=>prof.push([p[0],p[1],0,k]));}
+const NP=prof.length,NS=64,SL=9.13/2,RC=28.3,HH=2.3,DEP=0.20;
+// scars per tooth, matched to Luc's close-up: dark scoops 10–14 mm long (about half to two-thirds of the 21 mm face), off-centre a little, a few teeth lighter
+const sR=k=>{const s=Math.sin(k*12.9898+1.7)*43758.5453;return s-Math.floor(s);};
+const SLk=[],XCk=[];for(let k=0;k<27;k++){let L=FW*(0.25+0.09*sR(k));if(sR(k+99)<0.12)L*=0.6;SLk.push(L);XCk.push(Math.max(-FW/2+L,Math.min(FW/2-L,(sR(k+50)-0.5)*3)));}
+const xs=[];for(let i=0;i<=NS;i++)xs.push(-FW/2+FW*i/NS);
+const tw=(xl,yl,xf)=>{const a=xf*tanG/27,ca=Math.cos(a),sa=Math.sin(a);return [xf,xl*sa+yl*ca,-(xl*ca-yl*sa)];};
+const wpos=new Float32Array(xs.length*NP*3),wcol=new Float32Array(xs.length*NP*3),wdep=new Float32Array(xs.length*NP);
+const cMach=new THREE.Color(0xa9afb6),cScar=new THREE.Color(0x45494f),cEdge=new THREE.Color(0xdde1e5);
+for(let a=0;a<xs.length;a++)for(let b=0;b<NP;b++){const [ang,r,f,k]=prof[b];const id=a*NP+b;let c=cMach;
+ if(f){const m=((xs[a]-XCk[k])/SLk[k])**2+((r-RC)/HH)**2;if(m<1){wdep[id]=DEP*Math.pow(1-m,0.6);c=cScar.clone().lerp(cEdge,Math.max(0,(m-0.85)/0.15));}else if(m<1.12)c=cEdge;}
+ wcol[id*3]=c.r;wcol[id*3+1]=c.g;wcol[id*3+2]=c.b;}
+const widx=[];for(let a=0;a<xs.length-1;a++)for(let b=0;b<NP;b++){const b2=(b+1)%NP,p0=a*NP+b,p1=a*NP+b2,p2=(a+1)*NP+b2,p3=(a+1)*NP+b;widx.push(p0,p1,p2,p0,p2,p3);}
+const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wpos,3));wg.setAttribute('color',new THREE.BufferAttribute(wcol,3));wg.setIndex(widx);
+let scarK=8;
+function buildWheel(){for(let a=0;a<xs.length;a++)for(let b=0;b<NP;b++){const id=a*NP+b;let [ang,r]=prof[b];ang+=wdep[id]*scarK/r;
+  const v=tw(r*Math.cos(ang),r*Math.sin(ang),xs[a]);wpos[id*3]=v[0];wpos[id*3+1]=v[1];wpos[id*3+2]=v[2];}
+ wg.attributes.position.needsUpdate=true;wg.computeVertexNormals();}
+buildWheel();
+const wheel=new THREE.Group();auger.add(wheel);
+const clipP=new THREE.Plane(new THREE.Vector3(1,0,0),0);const mWh=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0.35,roughness:0.3,side:THREE.DoubleSide});wheel.add(new THREE.Mesh(wg,mWh));
+const capShape=new THREE.Shape();prof.forEach(([ang,r],q)=>{const x=r*Math.cos(ang),y=r*Math.sin(ang);q?capShape.lineTo(x,y):capShape.moveTo(x,y);});
+const bh=new THREE.Path();bh.absarc(0,0,10,0,Math.PI*2,true);capShape.holes.push(bh);
+const mCap=M(0xb3b9bf,0.35,0.35,1);const secMats=[mWh,mCap];
+[-FW/2,FW/2].forEach(xf=>{const cg=new THREE.ShapeGeometry(capShape,24);const cp=cg.attributes.position;for(let i=0;i<cp.count;i++){const v=tw(cp.getX(i),cp.getY(i),xf);cp.setXYZ(i,v[0],v[1],v[2]);}cg.computeVertexNormals();wheel.add(new THREE.Mesh(cg,mCap));});
+const bore=new THREE.Mesh(new THREE.CylinderGeometry(10,10,FW,40,1,true),mCap);bore.geometry.rotateZ(Math.PI/2);wheel.add(bore);
+[-16,16].forEach(x=>{const b=ring(21,10,10,mBrg,'x');b.position.x=x;scene.add(b);});
+[-30,30].forEach(x=>{const s=ring(19,10,4,mSeal,'x');s.position.x=x;scene.add(s);});
+const worm=new THREE.Group();worm.position.y=CD;scene.add(worm);
+worm.add(cyl(16.05,60,mWorm,'z'));
+{const zEnd=BELT.z-15,len=40-zEnd;const shaft=cyl(9,len,mShaft,'z');shaft.position.z=40-len/2;worm.add(shaft);}
+const mImp=M(0x3d4045,0.3,0.5,1),mHousT=M(0xc4c7cb,0.15,0.7,0.14),mBelt=M(0x1d1d1f,0.05,0.9,1),mPul=M(0x9aa0a6,0.4,0.35,1),mEng=M(0x2c2e31,0.2,0.6,1),mEngL=M(0x5a5e63,0.25,0.5,1),mTank=M(0x24262a,0.2,0.45,1);
+const impG=new THREE.Group();worm.add(impG);
+(function(){const R=IMP.od/2,z=IMP.z;
+ const hubI=cyl(22,IMP.w+20,mImp,'z');hubI.position.z=z;impG.add(hubI);
+ {const ts=new THREE.Shape();for(let k=0;k<IMP.blades;k++){const a=k*2*Math.PI/IMP.blades+Math.PI/2,am=a+Math.PI/IMP.blades,an=a+2*Math.PI/IMP.blades;
+   const v=[0.93*R*Math.cos(a),0.93*R*Math.sin(a)],m=[0.42*R*Math.cos(am),0.42*R*Math.sin(am)],w=[0.93*R*Math.cos(an),0.93*R*Math.sin(an)];
+   if(!k)ts.moveTo(v[0],v[1]);ts.quadraticCurveTo(m[0],m[1],w[0],w[1]);}
+  const tg=new THREE.ExtrudeGeometry(ts,{depth:3,bevelEnabled:false,curveSegments:24});const back=new THREE.Mesh(tg,mImp);back.position.z=z-IMP.w/2-3;impG.add(back);}
+ for(let k=0;k<IMP.blades;k++){const a=k*2*Math.PI/IMP.blades,sa=-Math.sin(a),ca=Math.cos(a);
+  // blade as a side profile in (radius, z): 80 deep from the hub, flaring forward to 90 deep over the last rBend mm
+  const r0=22,r1=R-IMP.rBend,zb=z-IMP.w/2,bs=new THREE.Shape();
+  bs.moveTo(r0,zb);bs.lineTo(R,zb);bs.lineTo(R,zb+IMP.wTip);bs.lineTo(r1,zb+IMP.w);bs.lineTo(r0,zb+IMP.w);bs.lineTo(r0,zb);
+  const bg=new THREE.ExtrudeGeometry(bs,{depth:IMP.t,bevelEnabled:false});bg.translate(0,0,-IMP.t/2);
+  const bp=bg.attributes.position;for(let i=0;i<bp.count;i++){const r=bp.getX(i),zz=bp.getY(i),tt=bp.getZ(i);bp.setXYZ(i,r*sa+tt*ca,r*ca-tt*sa,zz);}
+  bg.computeVertexNormals();impG.add(new THREE.Mesh(bg,mImp));}
+ const pz=BELT.z,rp=BELT.odImp/2;const pu=cyl(rp,22,mPul,'z');pu.position.z=pz;impG.add(pu);
+ const gr=ring(rp+BELT.proud,rp+BELT.proud-9.3,12,mBelt,'z');gr.position.z=pz;impG.add(gr);
+ const bz=ring(22,9,12,mBrg,'z');bz.position.z=IMP.z-IMP.w/2-40;impG.add(bz);})();
+const fixG=new THREE.Group();scene.add(fixG);
+(function(){const R=IMP.od/2,z=IMP.z;
+ const shell=ring(R+13,R+10,IMP.w+24,mHousT,'z');shell.position.set(0,CD,z);fixG.add(shell);
+ // front left open, as on the machine: snow comes straight in from the auger housing
+ const bw=cyl(R+13,3,mHousT,'z');bw.position.set(0,CD,z-IMP.w/2-13);fixG.add(bw);
+ const ch=new THREE.Mesh(new THREE.CylinderGeometry(60,70,180,32,1,true),mHousT);ch.position.set(-30,CD+R+70,z);fixG.add(ch);
+ const brg=ring(30,12,14,mBrg,'z');brg.position.set(0,CD,IMP.z-IMP.w/2-40);fixG.add(brg);})();
+const Ye=CD+BELT.cd;
+const engG=new THREE.Group();engG.position.set(0,Ye,0);scene.add(engG);
+const engPul=new THREE.Group();engG.add(engPul);
+(function(){const rp=BELT.odEng/2;const pu=cyl(rp,22,mPul,'z');pu.position.z=BELT.z;engPul.add(pu);
+ const gr=ring(rp+BELT.proud,rp+BELT.proud-9.3,12,mBelt,'z');gr.position.z=BELT.z;engPul.add(gr);
+ for(let k=0;k<4;k++){const sp=new THREE.Mesh(new THREE.BoxGeometry(5,rp*1.6,6),mEngL);sp.rotation.z=k*Math.PI/4;sp.position.z=BELT.z+12;engPul.add(sp);}
+ const cr=cyl(11,60,mShaft,'z');cr.position.z=BELT.z-20;engG.add(cr);
+ // crankcase (shape estimated from photos 3-4): rounded section, wider sump at the bottom
+ const z0=BELT.z-30;{const w=ENG.w/2,h=ENG.h/2,r=28,cs=new THREE.Shape();
+  cs.moveTo(-w+r,-h);cs.lineTo(w-r,-h);cs.quadraticCurveTo(w,-h,w,-h+r);cs.lineTo(w-12,h-r);cs.quadraticCurveTo(w-12,h,w-12-r,h);
+  cs.lineTo(-w+12+r,h);cs.quadraticCurveTo(-w+12,h,-w+12,h-r);cs.lineTo(-w,-h+r);cs.quadraticCurveTo(-w,-h,-w+r,-h);
+  const cg=new THREE.ExtrudeGeometry(cs,{depth:ENG.l,bevelEnabled:true,bevelSize:6,bevelThickness:6,bevelSegments:3,curveSegments:12});
+  const cc=new THREE.Mesh(cg,mEng);cc.position.z=z0-ENG.l;engG.add(cc);
+  // fan shroud over the flywheel at the rear (recoil sits on it)
+  const sh=new THREE.Mesh(new THREE.BoxGeometry(ENG.w+20,ENG.h+30,36),mEngL);sh.position.set(0,10,z0-ENG.l-8);engG.add(sh);}
+ const cylG=new THREE.Group();cylG.position.set(ENG.w/2,ENG.h*0.25,z0-ENG.l*0.45);cylG.rotation.z=-0.45;engG.add(cylG);
+ // barrel: bore + 6 mm wall; fin stack about 2x stroke long, fins bore + 50 square
+ const nF=Math.round(2*ENG.stroke/14),fS=ENG.bore+50;
+ const bore=cyl(ENG.bore/2+6,130,mEngL,'x');bore.position.x=55;cylG.add(bore);
+ for(let k=0;k<nF;k++){const f=new THREE.Mesh(new THREE.BoxGeometry(4,fS,fS),mEng);f.position.x=15+k*14;cylG.add(f);}
+ const head=new THREE.Mesh(new THREE.BoxGeometry(30,110,110),mEng);head.position.x=128;cylG.add(head);
+ // spark plug cap: points up and outward at about 45 deg in the world (Luc); cylG is tilted -0.45 rad, so add it back
+ {const pa=Math.PI/4+0.45,plug=cyl(9,34,mBelt,'x');plug.rotation.z=pa;plug.position.set(140+17*Math.cos(pa),50+17*Math.sin(pa),0);cylG.add(plug);}
+ const rock=new THREE.Mesh(new THREE.BoxGeometry(18,80,90),mEngL);rock.position.set(152,15,0);cylG.add(rock);
+ const rec=cyl(ENG.h*0.42,30,mEngL,'z');rec.position.set(0,0,z0-ENG.l-40);engG.add(rec);
+ const handle=new THREE.Mesh(new THREE.BoxGeometry(40,12,14),mBelt);handle.position.set(-ENG.h*0.3,ENG.h*0.25,z0-ENG.l-62);engG.add(handle);
+ const tank=new THREE.Mesh(new THREE.BoxGeometry(ENG.w*0.7,70,ENG.l*0.7),mTank);tank.position.set(-20,ENG.h/2+45,z0-ENG.l*0.5);engG.add(tank);
+ const cap=cyl(18,14,mEngL);cap.position.set(-20,ENG.h/2+87,z0-ENG.l*0.5);engG.add(cap);
+ // photos 3-4: cylinder, plug and muffler on the LEFT seen from behind (+x); electric starter on the RIGHT (-x); recoil faces the operator
+ const muf=cyl(38,200,mEngL,'z');muf.position.set(ENG.w/2+40,ENG.h/2+35,z0-ENG.l*0.45);engG.add(muf);
+ const st=cyl(30,90,mEngL,'z');st.position.set(-ENG.w/2-28,-ENG.h*0.2,z0-ENG.l*0.35);engG.add(st);})();
+const beltG=new THREE.Group();scene.add(beltG);
+(function(){const R1=BELT.odImp/2+BELT.proud-3,R2=BELT.odEng/2+BELT.proud-3,C=BELT.cd,b=Math.asin((R1-R2)/C);const pts=[];
+ const c1=[0,CD],c2=[0,Ye];
+ // big pulley: wrap angle pi+2b, centred on downward direction
+ const n=60;for(let i=0;i<=n;i++){const a=(Math.PI-b)+(i/n)*(Math.PI+2*b);pts.push(new THREE.Vector3(c1[0]+R1*Math.cos(a),c1[1]+R1*Math.sin(a),BELT.z));}
+ for(let i=0;i<=n;i++){const a=(b)+(i/n)*(Math.PI-2*b);pts.push(new THREE.Vector3(c2[0]+R2*Math.cos(a),c2[1]+R2*Math.sin(a),BELT.z));}
+ const curve=new THREE.CatmullRomCurve3(pts,true);const tg=new THREE.TubeGeometry(curve,300,5.5,8,true);beltG.add(new THREE.Mesh(tg,mBelt));
+ const rI=BELT.dIdl/2+5.5,mx=(R1+R2)/2*Math.cos(b),my=CD+C/2+(R1+R2)/2*Math.sin(b),yI=my+rI*Math.sin(b);const idl=cyl(BELT.dIdl/2,18,mPul,'z');idl.position.set(-(mx+rI*Math.cos(b)),yI,BELT.z);beltG.add(idl);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(80,12,8),mEngL);arm.position.set(idl.position.x-40,yI,BELT.z-14);beltG.add(arm);})();
+const thMats=[];const thCols=[0xf2c230,0x378add,0xe24b4a];
+for(let s=0;s<3;s++){const pos=[],idx=[];const rr=16.05,rt=20.45,wr=2.15,wt=1.0,Z0=0.25*p,N=170;
+ const f0=(-28-s*p-Z0)*2*Math.PI/lead,f1=(28-s*p-Z0)*2*Math.PI/lead;
+ for(let i=0;i<=N;i++){const f=f0+(f1-f0)*i/N,zc=lead*f/(2*Math.PI)+s*p+Z0,c=Math.cos(f),sn=Math.sin(f);
+  [[rr,zc-wr],[rt,zc-wt],[rt,zc+wt],[rr,zc+wr]].forEach(([r,z])=>pos.push(r*c,r*sn,z));
+  if(i<N){const b=i*4;for(const [q0,q1] of [[0,1],[1,2],[2,3]]){const a=b+q0,bb=b+q1,cc=b+4+q1,d=b+4+q0;idx.push(a,bb,cc,a,cc,d);}}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ const mt=mWorm.clone();thMats.push(mt);worm.add(new THREE.Mesh(g,mt));}
+[-36,36].forEach(z=>{const b=ring(17,9,9,mBrg,'z');b.position.set(0,CD,z);scene.add(b);});
+function body(o){const s=new THREE.Shape();const R=38-o,Z=46-o,y0=30,y1=72-o,cr=10-o*0.5;
+ const P=(z,y)=>[-z,y];
+ const a0=-25*Math.PI/180,a1=205*Math.PI/180;
+ let st=P(R*Math.cos(a0),R*Math.sin(a0));s.moveTo(st[0],st[1]);
+ for(let i=1;i<=40;i++){const a=a0-(i/40)*(2*Math.PI-(a1-a0));const q=P(R*Math.cos(a),R*Math.sin(a));s.lineTo(q[0],q[1]);}
+ [[-Z,y0],[-Z,y1-cr]].forEach(v=>{const q=P(v[0],v[1]);s.lineTo(q[0],q[1]);});
+ let q1=P(-Z,y1),q2=P(-Z+cr,y1);s.quadraticCurveTo(q1[0],q1[1],q2[0],q2[1]);
+ q2=P(Z-cr,y1);s.lineTo(q2[0],q2[1]);q1=P(Z,y1);q2=P(Z,y1-cr);s.quadraticCurveTo(q1[0],q1[1],q2[0],q2[1]);
+ q2=P(Z,y0);s.lineTo(q2[0],q2[1]);s.lineTo(st[0],st[1]);return s;}
+function finShape(){const s=new THREE.Shape();const P=(z,y)=>[-z,y];
+ const pts=[[19,-32.9],[40,-46],[66,-62],[62,-40],[52,-12],[46,14],[44,2],[40,-12],[34.4,-16.1],[27.3,-26.4]];
+ let q=P(pts[0][0],pts[0][1]);s.moveTo(q[0],q[1]);pts.slice(1).forEach(v=>{q=P(v[0],v[1]);s.lineTo(q[0],q[1]);});
+ q=P(19,-32.9);s.lineTo(q[0],q[1]);return s;}
+const ext=(shape,d,x0,mat,bev)=>{const o={depth:d,bevelEnabled:!!bev,curveSegments:30};if(bev){o.bevelSize=bev;o.bevelThickness=bev;o.bevelSegments=3;}
+ const g=new THREE.ExtrudeGeometry(shape,o);g.rotateY(Math.PI/2);g.translate(x0,0,0);return new THREE.Mesh(g,mat);};
+const outlinePts=body(0).getPoints(120).map(v=>[v.x,v.y]);
+const inside=(x,y)=>{let c=false;for(let i=0,j=outlinePts.length-1;i<outlinePts.length;j=i++){const [xi,yi]=outlinePts[i],[xj,yj]=outlinePts[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
+const BOSS=[[44,70],[-44,70],[48,34],[-48,34],[34,-30],[-34,-30]];
+function half(sign,mat){const g=new THREE.Group();const x0=sign<0?-28:0;
+ const sh=body(0);sh.holes.push(new THREE.Path(body(4).getPoints(80).reverse()));g.add(ext(sh,26,sign<0?-27:1,mat,1));
+ const fl=body(-5);fl.holes.push(new THREE.Path(body(0).getPoints(80).reverse()));g.add(ext(fl,5,sign<0?-6:1,mat,1));
+ const pl=body(0);const h=new THREE.Path();h.absarc(0,0,12,0,Math.PI*2,true);pl.holes.push(h);g.add(ext(pl,2,sign<0?-30:28,mat,1));
+ g.add(ext(finShape(),3,sign<0?-4:1,mat,1));
+ const bb=ring(24,12,6,mat,'x');bb.position.x=sign*34;g.add(bb);
+ const sl=ring(15,10.5,3,mSeal,'x');sl.position.x=sign*37.5;g.add(sl);
+ for(let k=0;k<9;k++){const a=(20+k*17.5)*Math.PI/180;const dx=Math.cos(a),dy=Math.sin(a);let L=24;while(inside(-(L*dx),L*dy)&&L<90)L+=1;L-=3;
+  if(L>28){const rib=new THREE.Mesh(new THREE.BoxGeometry(4,L-24,3),mat);rib.position.set(sign*32.5,((24+L)/2)*dy,((24+L)/2)*dx);rib.rotation.x=-(Math.PI/2-a);g.add(rib);}}
+ BOSS.forEach(([z,y])=>{const b=ring(6.5,3.2,12,mat,'x');b.position.set(sign*4.5,y,z);g.add(b);
+  const hg=new THREE.CylinderGeometry(5.5,5.5,4,6);hg.rotateZ(Math.PI/2);const hx=new THREE.Mesh(hg,mBolt);hx.position.set(sign*12.5,y,z);g.add(hx);});
+ [-1,1].forEach(e=>{const hs=new THREE.Shape();hs.absarc(0,0,22,sign<0?Math.PI/2:-Math.PI/2,sign<0?3*Math.PI/2:Math.PI/2,false);
+  const hh=new THREE.Path();hh.absarc(0,0,10,sign<0?3*Math.PI/2:Math.PI/2,sign<0?Math.PI/2:-Math.PI/2,true);hs.holes.push(hh);
+  const hg2=new THREE.ExtrudeGeometry(hs,{depth:10,bevelEnabled:true,bevelSize:0.8,bevelThickness:0.8,bevelSegments:2,curveSegments:30});
+  const m=new THREE.Mesh(hg2,mat);m.position.set(0,CD,e>0?46:-56);g.add(m);});
+ if(sign<0){const pg=new THREE.CylinderGeometry(6,6,5,6);pg.rotateZ(Math.PI/2);const pl2=new THREE.Mesh(pg,mBolt);pl2.position.set(-33,4,26);g.add(pl2);
+  const pb=cyl(8,4,mat,'x');pb.position.set(-30.5,4,26);g.add(pb);}
+ return g;}
+const caseL=half(-1,mCase), caseR=half(1,mCaseT);scene.add(caseL);scene.add(caseR);
+// OIL BODY (50 mL, level 4 mm above the wheel axis). Three slices along the axle; the middle one, under the wheel's face width,
+// opens a channel around the teeth when the oil is too thick to flow back (see OIL AT TEMPERATURE below).
+const ro=33.6,lv=4,aL=Math.asin(lv/ro),OILW=FW/2+1.5;
+function oilShape(rI){const s=new THREE.Shape();s.moveTo(ro*Math.cos(aL),lv);s.absarc(0,0,ro,aL,Math.PI-aL-2*Math.PI,true);
+ if(rI>lv+0.5){const aI=Math.asin(lv/rI);s.lineTo(-rI*Math.cos(aI),lv);s.absarc(0,0,rI,Math.PI-aI,2*Math.PI+aI,false);}
+ s.lineTo(ro*Math.cos(aL),lv);return s;}
+function oilSlice(rI,x0,len){const g=new THREE.ExtrudeGeometry(oilShape(rI),{depth:len,bevelEnabled:false,curveSegments:40});g.rotateY(Math.PI/2);g.translate(x0,0,0);return new THREE.Mesh(g,mOil);}
+const oil=new THREE.Group();scene.add(oil);
+oil.add(oilSlice(0,-24,24-OILW));oil.add(oilSlice(0,OILW,24-OILW));
+let oilMid=oilSlice(0,-OILW,2*OILW);oil.add(oilMid);
+function setChannel(g){oil.remove(oilMid);oilMid.geometry.dispose();oilMid=oilSlice(g>0?rT+g*(ro-rT-0.4):0,-OILW,2*OILW);oil.add(oilMid);}
+// AUGER DIMENSIONS (mm), measured: OD 303 (to tooth tips), flight pitch 128 (between neighbouring flights, so lead = 2×128),
+// flights 260 wide, ending 250 from the gearbox side face, tube Ø25.25, 3.3 mm serrated ribbon, 2 flights per side, end bearing 6203 (Ø40).
+// Ribbon band 45-55 mm (inner edge to tooth tip, 50 used), 12 teeth per flight jutting ~15 mm (Luc).
+const P={od:303,pitch:128,flW:260,flEnd:250,tube:25.25,flT:3.3,starts:2,band:50,teeth:12,toothH:15,hubR:30,brg:40};
+const augG=new THREE.Group();auger.add(augG);
+const X0=40;
+function strip(rIn,rOut,t,x0,len,pitch,hand,phase){const pos=[],idx=[];const turns=len/pitch,N=Math.max(24,Math.ceil(turns*(typeof rOut==='function'?400:72)));
+ for(let i=0;i<=N;i++){const u=i/N,x=x0+u*len*Math.sign(x0||1),f=hand*(u*turns*2*Math.PI)+phase,c=Math.cos(f),sn=Math.sin(f);
+  const ro=typeof rOut==='function'?rOut(u*turns*2*Math.PI):rOut;
+  [[rIn,-t/2],[ro,-t/2],[ro,t/2],[rIn,t/2]].forEach(([r,dx])=>pos.push(x+dx,r*sn,r*c));
+  if(i<N){const b=i*4;for(const [q0,q1] of [[0,1],[1,2],[2,3],[3,0]]){const a=b+q0,bb=b+q1,cc=b+4+q1,d=b+4+q0;idx.push(a,bb,cc,a,cc,d);}}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+const mFlight=M(0x2b2d30,0.25,0.55,1),mTube=M(0x3a3c40,0.25,0.5,1),mHub=M(0xc9cdd2,0.55,0.3,1),mHubT=M(0xc9cdd2,0.55,0.3,0.25);
+function buildAuger(){while(augG.children.length){const c=augG.children.pop();c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ const R=P.od/2,rt=P.tube/2,end=X0+P.flEnd,L=end-X0,rIn=R-P.band,lead=P.pitch*P.starts;
+ const saw=f=>{const q=(f*P.teeth*lead/(2*Math.PI*P.flW))%1;return R-P.toothH*q;};
+ const sh=cyl(10,2*(end+30),mShaft,'x');augG.add(sh);
+ [-1,1].forEach(sd=>{
+  // Drive hub (Luc's photos and description, Dec 2026; sizes estimated from the photos). Torque path:
+  // gearbox shaft -> zinc cup (welded to a collar) -> 2 pins riveted through the cup back -> rubber dampers -> silver inner disc ("donut")
+  // -> 2 axial M6 shear bolts at 30 mm radius -> black auger bar (welded to the tube). Pins sit 90 deg from the bolts.
+  // Most of the free play at the flight tips (~21-22 mm) is in these rubber dampers and the bolt slop, not the gears.
+  // The +x cup wall is translucent (cutaway convention, like the gearbox right half) so the dampers show.
+  const cR=38,cD=16,cx=X0+4,pinR=24;
+  const col=ring(15,10,10,mHub,'x');col.position.x=sd*(X0-1);augG.add(col);
+  const cb=ring(cR,15,3,mHub,'x');cb.position.x=sd*(cx+1.5);augG.add(cb);
+  const cw=ring(cR,cR-3,cD,sd>0?mHubT:mHub,'x');cw.position.x=sd*(cx+cD/2);augG.add(cw);
+  // rubber dampers: one block around each pin (shape estimated)
+  [1,-1].forEach(e=>{const rb=new THREE.Mesh(new THREE.BoxGeometry(cD-5,22,20),mSeal);rb.position.set(sd*(cx+3+(cD-5)/2),0,e*pinR);augG.add(rb);
+   const pin=cyl(3.5,cD-2,mHub,'x');pin.position.set(sd*(cx+(cD-2)/2),0,e*pinR);augG.add(pin);
+   const ph=new THREE.Mesh(new THREE.SphereGeometry(5,16,8,0,Math.PI*2,0,Math.PI/2),mHub);ph.rotation.z=sd*Math.PI/2;ph.position.set(sd*cx,0,e*pinR);augG.add(ph);});
+  // silver inner disc in the cup mouth, free on the shaft, carries the shear bolts
+  const dx=cx+cD+0.5;const dn=ring(cR-5,11,3,mHub,'x');dn.position.x=sd*dx;augG.add(dn);
+  const px=dx+4;
+  const dp=new THREE.Mesh(new THREE.BoxGeometry(3,2*P.hubR+40,34),mFlight);dp.position.x=sd*px; // black auger bar: long axis along y, through both bolts (bolts at y=+-hubR)
+  augG.add(dp);
+  const tube=ring(rt,10,end-px,mTube,'x');tube.position.x=sd*(px+(end-px)/2);augG.add(tube);
+  [0,Math.PI].forEach(a=>{const y=P.hubR*Math.sin(a+Math.PI/2),z=P.hubR*Math.cos(a+Math.PI/2);
+   const b=cyl(3,13,mBolt,'x');b.position.set(sd*(dx+2),y,z);augG.add(b);
+   const hd=new THREE.CylinderGeometry(5,5,3,6);hd.rotateZ(Math.PI/2);const bh=new THREE.Mesh(hd,mBolt);bh.position.set(sd*(dx-3),y,z);augG.add(bh);
+   const hg=new THREE.CylinderGeometry(5,5,5,6);hg.rotateZ(Math.PI/2);const hx=new THREE.Mesh(hg,mBolt);hx.position.set(sd*(px+4),y,z);augG.add(hx);
+   const wsh=ring(7,3,1.5,mBolt,'x');wsh.position.set(sd*(px+2.2),y,z);augG.add(wsh);});
+  const fx0=end-P.flW,flen=P.flW,turns=flen/lead;
+  for(let k=0;k<P.starts;k++){const ph=k*2*Math.PI/P.starts;const g=strip(rIn,saw,P.flT,sd*fx0,flen,lead,sd,ph);augG.add(new THREE.Mesh(g,mFlight));
+   // support arms from tube to ribbon (estimate: 3 per flight)
+   [0.12,0.5,0.88].forEach(u=>{const f=sd*(u*turns*2*Math.PI)+ph,x=sd*(fx0+u*flen);
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(5,rIn-rt+4,22),mFlight);const rm=(rIn+rt)/2;arm.position.set(x,rm*Math.sin(f),rm*Math.cos(f));arm.rotation.x=Math.PI/2-f;augG.add(arm);});}
+  const br=ring(P.brg/2,10,14,mBrg,'x');br.position.x=sd*(end+14);augG.add(br);
+  const plate=new THREE.Mesh(new THREE.BoxGeometry(3,P.brg+40,P.brg+40),mCaseT);plate.position.x=sd*(end+24);augG.add(plate);});
+}
+buildAuger();
+const focus=(pos,tg)=>{cam.position.set(...pos);if(ctl.target){ctl.target.set(...tg);ctl.update();}else cam.lookAt(...tg);};
+document.getElementById('bFocG').onclick=()=>focus([165,105,215],[8,22,0]);
+document.getElementById('bFocA').onclick=()=>focus([520,330,700],[0,0,0]);
+document.getElementById('bFocI').onclick=()=>focus([560,320,60],[0,CD,IMP.z]);
+document.getElementById('bFocB').onclick=()=>focus([700,400,-40],[0,CD+BELT.cd/2,BELT.z]);
+document.getElementById('bFocE').onclick=()=>focus([520,520,-200],[0,CD+BELT.cd,BELT.z-120]);
+document.getElementById('bFocH').onclick=()=>focus([X0+150,95,170],[X0+14,0,0]);
+document.getElementById('bFocW').onclick=()=>focus([1100,750,600],[0,120,-250]);
+let secOn=false;const mSec=new THREE.MeshStandardMaterial({color:0xc9d4df,metalness:0.1,roughness:0.6,side:THREE.DoubleSide});let secMesh=null;
+function buildSec(){if(secMesh){wheel.remove(secMesh);secMesh.geometry.dispose();secMesh=null;}if(!secOn)return;const mid=NS/2;const sh=new THREE.Shape();
+ for(let b=0;b<NP;b++){const [ang,r]=prof[b];const a2=ang+wdep[mid*NP+b]*scarK/r;const x=r*Math.cos(a2),y=r*Math.sin(a2);b?sh.lineTo(x,y):sh.moveTo(x,y);}
+ const hh=new THREE.Path();hh.absarc(0,0,10,0,Math.PI*2,true);sh.holes.push(hh);const g=new THREE.ShapeGeometry(sh,24);const cp=g.attributes.position;
+ for(let i=0;i<cp.count;i++){const v=tw(cp.getX(i),cp.getY(i),0.02);cp.setXYZ(i,v[0],v[1],v[2]);}g.computeVertexNormals();secMesh=new THREE.Mesh(g,mSec);wheel.add(secMesh);}
+const bSec=document.getElementById('bSec');bSec.onclick=()=>{secOn=!secOn;secMats.forEach(m=>{m.clippingPlanes=secOn?[clipP]:[];m.needsUpdate=true;});buildSec();bSec.textContent='Wheel section: '+(secOn?'cut at mid-face':'off');pr(bSec,secOn);};pr(bSec,secOn);
+const bAug=document.getElementById('bAug');bAug.onclick=()=>{augG.visible=!augG.visible;bAug.textContent='Auger: '+(augG.visible?'shown':'hidden');pr(bAug,augG.visible);};pr(bAug,true);
+const bDep=document.getElementById('bDep');const DEPS=[1,8];bDep.onclick=()=>{scarK=DEPS[(DEPS.indexOf(scarK)+1)%DEPS.length];buildWheel();buildSec();bDep.textContent='Scar depth: '+(scarK===1?'true scale (×1)':'×'+scarK+' (exaggerated)');pr(bDep,scarK>1);};pr(bDep,scarK>1);
+let colOn=false;const bCol=document.getElementById('bCol');bCol.onclick=()=>{colOn=!colOn;thMats.forEach((m,i)=>m.color.setHex(colOn?thCols[i]:0x6d7078));bCol.textContent='Thread colours: '+(colOn?'on':'off');pr(bCol,colOn);};pr(bCol,colOn);
+const bCut=document.getElementById('bCut'),bCase=document.getElementById('bCase'),bOil=document.getElementById('bOil'),bSpin=document.getElementById('bSpin');
+let cut=true,showCase=true,showOil=true,spin=true;
+function upd(){caseL.visible=showCase;caseR.visible=showCase&&!cut;oil.visible=showOil;
+ bCut.textContent='Cut view: '+(cut?'on':'off');bCase.textContent='Case: '+(showCase?'shown':'hidden');bOil.textContent='Oil: '+(showOil?'shown':'hidden');bSpin.textContent='Spin: '+(spin?'on':'off');pr(bCut,cut);pr(bCase,showCase);pr(bOil,showOil);pr(bSpin,spin);}
+bCut.onclick=()=>{cut=!cut;upd();};bCase.onclick=()=>{showCase=!showCase;upd();};bOil.onclick=()=>{showOil=!showOil;upd();};bSpin.onclick=()=>{spin=!spin;upd();};upd();
+const fit=()=>{const w=W();const h=H0();cam.aspect=w/h;cam.updateProjectionMatrix();ren.setSize(w,h);};
+if(window.ResizeObserver)new ResizeObserver(fit).observe(el);
+// SPEED: slider sets engine rpm (log scale 10..3600); t is the worm angle in radians
+const spd=document.getElementById('spd'),spdV=document.getElementById('spdV'),spdOut=document.getElementById('spdOut'),spdWarn=document.getElementById('spdWarn');
+let engRpm=3600,slow=true;const SLOW=120;const bMode=document.getElementById('bMode');
+function updSpeed(){engRpm=Math.round(10*Math.pow(360,spd.value/100));spdV.textContent=engRpm;
+ const nW=engRpm/BELT.ratio,nA=nW/9,vW=Math.PI*0.037*nW/60,vS=vW/Math.cos(9.24*Math.PI/180),vP=Math.PI*0.054*nA/60,vT=Math.PI*P.od/1000*nA/60,vI=Math.PI*IMP.od/1000*nW/60;
+ const f=(v,d)=>v.toFixed(v<0.1?d+2:v<10?d+1:d);
+ spdOut.innerHTML=[['Engine pulley',engRpm+' rpm'],['Impeller and worm',f(nW,0)+' rpm'],['Auger',f(nA,0)+' rpm'],['Worm sliding speed',f(vS,2)+' m/s'],['Wheel pitch line',f(vP,2)+' m/s'],['Impeller tip',f(vI,1)+' m/s'],['Auger flight tip',f(vT,2)+' m/s']]
+  .map(([k,v])=>'<span>'+k+' <b>'+v+'</b></span>').join('');
+ spdWarn.style.display=(!slow&&engRpm>300)?'block':'none';
+ bMode.textContent='Playback: '+(slow?'slow motion (1/'+SLOW+')':'real time');pr(bMode,!slow);}
+bMode.onclick=()=>{slow=!slow;updSpeed();};
+spd.addEventListener('input',updSpeed);updSpeed();
+// OIL AT TEMPERATURE: same seven oils and Walther (ASTM D341) fit as the oil map (typical 40/100 C values, about +-30 % when cold).
+// Behaviour steps (rough guides, not pass/fail): under ~1,000 cSt flings freely; 1,000-10,000 warm-up, drags a film, little fling; over 10,000 channels until warm; under 8 cSt too thin when hot.
+// The channel and the splash are illustrations driven by the viscosity, not a flow simulation.
+const OILS=[
+ {n:"10W-30 mineral (Yamaha spec)",k40:70,k100:10.5,pour:-36},{n:"5W-30 synthetic",k40:62,k100:10.8,pour:-45},
+ {n:"0W-30 synthetic",k40:55,k100:10.3,pour:-48},{n:"80W-90 GL-4 mineral",k40:140,k100:14.5,pour:-27},
+ {n:"80W-90 GL-5 mineral",k40:145,k100:14.8,pour:-27},{n:"75W-90 synthetic GL-4/GL-5",k40:105,k100:15.5,pour:-45},
+ {n:"75W-140 synthetic",k40:175,k100:25,pour:-42}];
+{const L=Math.log10;for(const o of OILS){const y1=L(L(o.k40+.7)),y2=L(L(o.k100+.7)),B=(y1-y2)/(L(373.15)-L(313.15)),A=y1+B*L(313.15);o.f=T=>10**(10**(A-B*L(T+273.15)))-.7;}}
+const oilSel=document.getElementById('oilSel'),oilT=document.getElementById('oilT'),oilTV=document.getElementById('oilTV'),oilOut=document.getElementById('oilOut'),oilPre=document.getElementById('oilPre');
+oilSel.innerHTML=OILS.map((o,i)=>'<option value="'+i+'">'+o.n+'</option>').join('');
+const PRE=[[-40,'−40'],[-30,'−30'],[-20,'−20'],[5,'Garage +5'],[40,'Hot check 40']];
+oilPre.innerHTML=PRE.map(([v,l])=>'<button data-t="'+v+'">'+l+'</button>').join('');
+oilPre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;oilT.value=b.dataset.t;updOil();});
+let oilThin=0;const cHot=new THREE.Color(0xe8b04a),cCold=new THREE.Color(0x6e3f0c),cSolid=new THREE.Color(0x9a7a4c);
+function updOil(){const o=OILS[+oilSel.value],T=+oilT.value;oilTV.textContent=T;
+ const solid=T<o.pour,v=o.f(T),lg=Math.log10(Math.max(v,1));
+ const g=solid?1:Math.min(1,Math.max(0,(lg-3)/1));setChannel(g);
+ const k=Math.min(1,Math.max(0,(lg-1)/4));mOil.color.copy(cHot).lerp(cCold,k);mOil.opacity=0.35+0.5*k;mOil.roughness=0.25;
+ if(solid){mOil.color.copy(cSolid);mOil.opacity=0.92;mOil.roughness=0.8;}
+ oilThin=solid||v>=1000?0:v<300?1:(1000-v)/700;
+ const fmt=x=>x>=1000?Math.round(x).toLocaleString('en-US'):x>=100?Math.round(x):x.toFixed(1);
+ let verdict=solid?'Below its pour point ('+o.pour+'°C): it barely moves. The wheel sits in a dry slot and the teeth get no fresh oil.'
+  :v>=10000?'Channels until warm: the wheel cuts a groove that barely refills and flings almost nothing, so the teeth run on what film is left. A warm-up barely helps (the box gains about 1°C in a minute or two off-load), so pick an oil that is thinner in the cold.'
+  :v>=1000?'Drags: the wheel carries a film up to the mesh but flings little, and the groove refills slowly. The mesh is lubricated, thinly; on cold days the box runs here.'
+  :v>=8?'Flings freely: oil flows back behind the wheel and is thrown up to the worm.'
+  :'Too thin for the hot mesh: the oil film may break through.';
+ oilOut.innerHTML='<b>'+o.n+'</b> at '+T+'°C: '+(solid?'below pour point':'≈ '+fmt(v)+' cSt')+'. '+verdict+' <span style="color:var(--text-secondary)">(The 1,000 and 10,000 cSt steps are rough guides to how the oil behaves, not pass/fail limits. If it\'s x°C outside, the box runs at x°C to about x + 10°C: the thermal-camera test measured 4–5°C of self-heating. 40°C is a conservative thin-oil check.)</span>';}
+oilSel.addEventListener('change',updOil);oilT.addEventListener('input',updOil);updOil();
+// splash droplets (made bigger and easier to see): thrown up where the teeth leave the pool, and flung off the teeth at the mesh
+const NDROP=140,dPos=new Float32Array(NDROP*3),dVel=[],dAge=new Float32Array(NDROP).fill(9);
+const dMat=new THREE.MeshStandardMaterial({color:0xffb23e,emissive:0x5a3000,metalness:0.1,roughness:0.25});
+const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1.3,10,8),dMat,NDROP);drops.frustumCulled=false;scene.add(drops);
+const dO=new THREE.Object3D();
+for(let i=0;i<NDROP;i++){dVel.push([0,0,0]);dO.scale.set(0,0,0);dO.updateMatrix();drops.setMatrixAt(i,dO.matrix);}
+// inner wall of the case (body outline offset 4 mm in, plus 1.5 mm for the drop size): drops never leave the box
+const inPts=body(5.5).getPoints(120).map(v=>[v.x,v.y]);
+const insideIn=(z,y)=>{const x=-z;let c=false;for(let i=0,j=inPts.length-1;i<inPts.length;j=i++){const [xi,yi]=inPts[i],[xj,yj]=inPts[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
+function oilFx(dt){const live=spin&&oilThin>0&&oil.visible;drops.visible=live;if(!live)return;
+ const zx=-Math.sqrt(rT*rT-lv*lv),pace=slow?1:1.8;
+ for(let i=0;i<NDROP;i++){dAge[i]+=dt;
+  if(dAge[i]>1.1){if(jW>0&&Math.random()<oilThin*dt*40){dAge[i]=0;const top=Math.random()<0.4;
+    if(top){dPos[i*3]=(Math.random()-0.5)*FW;dPos[i*3+1]=rT;dPos[i*3+2]=2+Math.random()*4;dVel[i]=[(Math.random()-0.5)*20,(20+Math.random()*30)*pace,(60+Math.random()*50)*pace];}
+    else{dPos[i*3]=(Math.random()-0.5)*FW;dPos[i*3+1]=lv;dPos[i*3+2]=zx;dVel[i]=[(Math.random()-0.5)*14,(80+Math.random()*60)*pace,(6+Math.random()*24)*pace];}}
+   else{dO.scale.set(0,0,0);dO.updateMatrix();drops.setMatrixAt(i,dO.matrix);continue;}}
+  dVel[i][1]-=170*dt;dPos[i*3]+=dVel[i][0]*dt;dPos[i*3+1]+=dVel[i][1]*dt;dPos[i*3+2]+=dVel[i][2]*dt;
+  if(dPos[i*3+1]<lv-1||Math.abs(dPos[i*3])>24||!insideIn(dPos[i*3+2],dPos[i*3+1]))dAge[i]=9; // a drop that reaches the inner wall stops there and runs back down
+  if(dAge[i]>1.1){dO.scale.set(0,0,0);dO.updateMatrix();drops.setMatrixAt(i,dO.matrix);continue;}
+  const sc=0.7+0.6*Math.min(1,dAge[i]*4);dO.position.set(dPos[i*3],dPos[i*3+1],dPos[i*3+2]);dO.scale.set(sc,sc,sc);dO.updateMatrix();drops.setMatrixAt(i,dO.matrix);}
+ drops.instanceMatrix.needsUpdate=true;}
+// JAM MODE (for the video: "puck jams the auger, teeth press together"). One button replays the whole sequence:
+// a puck drops into the auger flights, the auger and gear train stop dead (they are geared together), the belt slips while the engine
+// runs down, then the camera moves to the worm/wheel mesh, where the loaded flanks glow. Load figures from the report's jam case:
+// 182 N·m at the auger shaft; 182 / 0.027 m wheel pitch radius = about 6.7 kN on the teeth.
+let jW=1,jE=1,jamT=-1,jamCut=null;
+const bJam=document.getElementById('bJam'),bJamX=document.getElementById('bJamX');
+const puck=new THREE.Mesh(new THREE.CylinderGeometry(38.1,38.1,25.4,40),M(0x111214,0.05,0.85,1));puck.visible=false;scene.add(puck);
+const jamGlow=new THREE.Group();jamGlow.visible=false;scene.add(jamGlow);
+const gMat=new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:0.9,depthTest:false,blending:THREE.AdditiveBlending});
+const hMat=new THREE.MeshBasicMaterial({color:0xff8a3d,transparent:true,opacity:0.35,depthTest:false,blending:THREE.AdditiveBlending});
+// contact patch where the worm meets the wheel: centred in the face width (9.13 mm long)
+{const core=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),gMat);core.scale.set(SL,2.2,4.5);core.position.set(0,rP+1.5,0);jamGlow.add(core);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),hMat);halo.scale.set(SL*2.2,6,11);halo.position.copy(core.position);jamGlow.add(halo);}
+// "rock and a hard place": the puck holds the wheel from below, engine torque drives the worm from above; they meet at the teeth
+const jamCall=new THREE.Group();jamCall.visible=false;scene.add(jamCall);
+const cTop=new THREE.Vector3(0,rP+2,0);
+const aHard=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0.12).normalize(),new THREE.Vector3(0,CD+30,-3),CD+30-cTop.y-3,0xff4d2e,8,6);
+const aRock=new THREE.ArrowHelper(new THREE.Vector3(0,1,0.12).normalize(),new THREE.Vector3(0,-8,-3),cTop.y+8-4,0x6aa8ff,8,6);
+[aHard,aRock].forEach(a=>{a.line.material.linewidth=2;a.traverse(o=>{if(o.material){o.material.depthTest=false;o.material.transparent=true;}});a.renderOrder=5;jamCall.add(a);});
+const mkLab=(html,bg)=>{const d=document.createElement('div');d.innerHTML=html;d.style.cssText='position:absolute;transform:translate(-50%,-50%);padding:6px 10px;border-radius:8px;background:'+bg+';color:#fff;font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none';el.appendChild(d);return d;};
+const LABS=[[mkLab('Hard place: engine torque drives the worm','rgba(200,55,30,.88)'),new THREE.Vector3(0,CD+33,-3)],
+ [mkLab('Rock: the puck holds the auger and wheel','rgba(40,100,190,.88)'),new THREE.Vector3(0,-14,-3)],
+ [mkLab('◀ They collide here, on the loaded flanks','rgba(10,12,14,.82)'),new THREE.Vector3(0,rP+2,-14)]];
+LABS[2][0].style.transform='translate(0,-50%)';
+const pv=new THREE.Vector3();
+function placeLabs(show){for(const [d,p] of LABS){d.style.opacity=show?1:0;if(!show)continue;pv.copy(p).project(cam);d.style.left=((pv.x+1)/2*el.clientWidth)+'px';d.style.top=((1-pv.y)/2*el.clientHeight)+'px';}}
+let augRight=null;const showRight=v=>{if(!augRight)augRight=augG.children.filter(c=>new THREE.Box3().setFromObject(c).getCenter(new THREE.Vector3()).x>5);augRight.forEach(c=>c.visible=v);};
+const jLight=new THREE.PointLight(0xff6a2a,0,90);jLight.position.set(6,rP+4,8);scene.add(jLight);
+const cap=document.createElement('div');cap.style.cssText='position:absolute;left:16px;bottom:16px;max-width:min(560px,calc(100% - 32px));padding:10px 14px;border-radius:10px;background:rgba(10,12,14,.78);color:#fff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;opacity:0;transition:opacity .5s;pointer-events:none';el.appendChild(cap);
+const P0=new THREE.Vector3(170,-112,96),P1=new THREE.Vector3(170,260,190);
+// extension cord (jam 2): lies on the floor in front, gets grabbed by the auger and winds tight around the tube (on the -x half,
+// so it stays in sight in the side view); the auger slows over about 1.5 turns, then locks. Wrap radius and pitch are illustrative.
+const bJamC=document.getElementById('bJamC');
+const mCord=M(0xff7a1a,0.05,0.55,1);let cordMesh=null;
+const CX=-140,cordR=4.2,wrapR=P.tube/2+cordR,CA0=Math.PI/2+0.55,FLOOR=-150;
+let jamMode='puck',grabA=0,wrapPhi=0;
+function cordPath(T,phi){const pts=[],tip=new THREE.Vector3(CX,wrapR*Math.cos(CA0),wrapR*Math.sin(CA0));
+ const n=Math.max(2,Math.ceil(phi/(Math.PI/10)));
+ for(let k=0;k<=n&&phi>0;k++){const s=phi*k/n,b=CA0+(phi-s);pts.push(new THREE.Vector3(CX+9*s/(2*Math.PI)-9*phi/(2*Math.PI),wrapR*Math.cos(b),wrapR*Math.sin(b)));}
+ const pull=Math.min(1,Math.max(0,T/0.9));
+ const lead=phi>0?tip:new THREE.Vector3(CX+10,FLOOR+cordR,170).lerp(tip,pull*pull);
+ if(!pts.length)pts.push(lead.clone());
+ pts.push(new THREE.Vector3(CX+14,FLOOR+cordR,175+40*(1-Math.min(1,phi/6))),new THREE.Vector3(CX+40,FLOOR+cordR,330),new THREE.Vector3(CX+30,FLOOR+cordR,520),new THREE.Vector3(CX-30,FLOOR+cordR,700));
+ return pts;}
+function setCord(T,phi){if(cordMesh){scene.remove(cordMesh);cordMesh.geometry.dispose();cordMesh=null;}if(T<0)return;
+ const c=new THREE.CatmullRomCurve3(cordPath(T,phi));cordMesh=new THREE.Mesh(new THREE.TubeGeometry(c,260,cordR,10,false),mCord);scene.add(cordMesh);}
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+let camFrom=null,tgtFrom=null,camSeg=-1;
+// per jam: impact/lock time and the first camera move; everything after the lock is shared (side view along the wheel axis)
+const JAM={puck:{stop:1.5,seg1:[430,170,560],tgt1:[110,-40,40],rock:'Rock: the puck holds the auger and wheel',
+  cap1:'Puck jams the auger: auger and gears stop dead, the belt slips.',who:'the puck holds the wheel'},
+ cord:{stop:3.5,seg1:[60,150,600],tgt1:[-150,-80,70],rock:'Rock: the cord wrapped tight holds the auger and wheel',
+  cap0:'The auger grabs the cord and winds it tight around the tube…',cap1:'…until it locks: auger and gears stop, the belt slips.',who:'the wrapped cord holds the wheel'}};
+function SEGS(){const J=JAM[jamMode];return [[0,1.3,J.seg1,J.tgt1],[J.stop+0.6,J.stop+2.9,[175,31,0],[0,31,0]]];}
+function camTween(T){const SEG=SEGS();for(let k=0;k<SEG.length;k++){const [a,b,cp,tp]=SEG[k];if(T>=a&&T<=b+0.05){
+  if(camSeg!==k){camSeg=k;camFrom=cam.position.clone();tgtFrom=ctl.target?ctl.target.clone():new THREE.Vector3(...tp);}
+  const u=ease((T-a)/(b-a));cam.position.lerpVectors(camFrom,new THREE.Vector3(...cp),u);
+  if(ctl.target){ctl.target.lerpVectors(tgtFrom,new THREE.Vector3(...tp),u);}else cam.lookAt(...tp);}}}
+function jamStart(mode){jamMode=mode;showRight(true);jamCall.visible=false;placeLabs(false);jamT=0;camSeg=-1;jW=1;jE=1;wrapPhi=0;
+ puck.visible=mode==='puck';puck.position.copy(P1);setCord(mode==='cord'?0:-1,0);
+ LABS[1][0].textContent=JAM[mode].rock;jamGlow.visible=false;jLight.intensity=0;cap.style.opacity=0;
+ if(jamCut===null)jamCut=cut;cut=true;spin=true;upd();
+ bJam.textContent=mode==='puck'?'Jam: replay puck':'Jam: puck drop';bJamC.textContent=mode==='cord'?'Jam: replay cord':'Jam: extension cord';bJamX.style.display='';}
+function jamClear(){showRight(true);jamCall.visible=false;placeLabs(false);jamT=-1;jW=1;jE=1;puck.visible=false;setCord(-1,0);jamGlow.visible=false;jLight.intensity=0;cap.style.opacity=0;
+ if(jamCut!==null){cut=jamCut;jamCut=null;upd();}bJam.textContent='Jam: puck drop';bJamC.textContent='Jam: extension cord';bJamX.style.display='none';}
+bJam.onclick=()=>jamStart('puck');bJamC.onclick=()=>jamStart('cord');bJamX.onclick=jamClear;
+function jamFx(dt){if(jamT<0)return;jamT+=dt;const T=jamT,J=JAM[jamMode],S=J.stop;camTween(T);
+ if(jamMode==='puck'){const fall=Math.min(1,Math.max(0,(T-0.35)/1.15));
+  if(T<S){puck.position.lerpVectors(P1,P0,fall*fall);puck.rotation.set(fall*2.2,0.4,fall*1.3);}
+  else{puck.position.copy(P0);if(T<S+0.12)puck.position.y+=Math.sin((T-S)*26)*3;}
+  if(T>=S)jW=Math.max(0,1-(T-S)/0.08);}
+ else{const G=0.9,TS=S-G,W0=6*Math.PI/TS; // auger winds about 1.5 turns while slowing to a stop
+  if(T>=G&&T<S){jW=0;const tau=T-G,wa=W0*Math.max(0,1-tau/TS);t+=9*wa*dt;wrapPhi+=wa*dt;}
+  if(T>=S)jW=0;
+  if(T<S+0.1)setCord(T,wrapPhi);
+  if(T>=G&&T<S){cap.textContent=J.cap0;cap.style.opacity=1;}}
+ if(T>=S)jE=Math.max(0,1-(T-S)/0.9);
+ if(T>=S+0.05&&T<S+2.4){cap.textContent=J.cap1;cap.style.opacity=1;}
+ if(T>=S+0.6&&(augRight===null||augRight[0]&&augRight[0].visible))showRight(false); // clear the near half of the auger for the side view
+ if(T>=S+2.4){cap.innerHTML='Between a rock and a hard place: '+J.who+', the engine drives the worm, and the teeth take it all: ≈ 182 N·m at the auger, ≈ 6.7 kN on the flanks.<br><span style="opacity:.75">That load seats the 5–11 mm contact patch, whatever the oil.</span>';cap.style.opacity=1;}
+ if(T>=S+2.2){jamCall.visible=true;const f=Math.min(1,(T-S-2.2)/0.5);jamCall.traverse(o=>{if(o.material)o.material.opacity=f;});placeLabs(true);}
+ if(T>=S+1.9){jamGlow.visible=true;const f=Math.min(1,(T-S-1.9)/0.6),pz=0.75+0.25*Math.sin((T-S-1.9)*5);gMat.opacity=0.9*f*pz;hMat.opacity=0.35*f*pz;jLight.intensity=2.2*f*pz;}}
+let te=0;
+let t=0,last=performance.now();
+function loop(now){const dt=Math.min((now-last)/1000,0.05);last=now;if(spin){const w=dt*engRpm/(slow?SLOW:1)/BELT.ratio*Math.PI/30;t+=w*jW;te+=w*BELT.ratio*jE;}
+ worm.rotation.z=-t;engPul.rotation.z=-te;auger.rotation.x=t/9;oilFx(dt);jamFx(dt);ctl.update();ren.render(scene,cam);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+}catch(e){fail('3D view error: '+e.message);}
+})();
+</script>
+
+<script>
+{
+const VM_SLIDES=()=>{
+const D=document;
+// one full-frame slide: the 3D view fills 1920×1080; the controls slide down from the top edge on hover (U pins them)
+const build=box=>{const v=D.getElementById('v');box.appendChild(v);
+ const p=D.createElement('div');p.id='vmPanel';[...D.querySelectorAll('body>div')].filter(d=>d!==v&&d.id!=='vmStage'&&!d.closest('#vmStage')).forEach(d=>p.appendChild(d));
+ p.insertAdjacentHTML('beforeend','<p class="vmKeys">Keys: G gearbox · A auger · I impeller · B belt · E engine · H hub · W whole drive · J puck jam · K cord jam · X clear jam · C cut · V case · O oil · S spin · D scar depth · T thread colours · Q wheel section · M playback · F auger on/off · U pin this bar</p>');
+ box.appendChild(p);
+ [...v.children].forEach(d=>{if(d.tagName!=='DIV')return;if(d.style.bottom==='16px')d.classList.add('vmCap');else if(d.style.whiteSpace==='nowrap')d.classList.add('vmLab');});
+ const show=on=>p.classList.toggle('open',on||p.classList.contains('pin'));
+ box.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect(),y=(e.clientY-r.top)*1080/r.height;show(y<70||(p.classList.contains('open')&&y<p.offsetHeight+40));});
+ box.addEventListener('mouseleave',()=>show(false));};
+return [{cls:'v3d',inter:1,b:[build]}];};
+const VM_KEYS=e=>{const m={g:'bFocG',a:'bFocA',i:'bFocI',b:'bFocB',e:'bFocE',h:'bFocH',w:'bFocW',j:'bJam',k:'bJamC',x:'bJamX',c:'bCut',v:'bCase',o:'bOil',s:'bSpin',d:'bDep',t:'bCol',q:'bSec',m:'bMode',f:'bAug'};
+ const k=e.key.toLowerCase();if(k==='u'){const p=document.getElementById('vmPanel');p.classList.toggle('pin');p.classList.toggle('open',p.classList.contains('pin'));return;}
+ const b=m[k]&&!e.shiftKey&&document.getElementById(m[k]);if(b){e.preventDefault();b.click();}};
+
+/* ---- Video mode. Open the page with #video (or #video-3 for slide 3). It builds 1920×1080 slides for OBS out of the page's own parts; without the hash nothing here runs and the page is unchanged.
+ Keys: → / Space / PageDown / right side click = next, ← / PageUp / right-click = back, 1–9 and 0 = slide 1–10, Home / End.
+ Shift+G shows the webcam (bottom-right 420×300) and hour-meter (bottom-left 330×230) zones. Shift+N shows the slide number. ---- */
+(()=>{
+const M=/^#video(?:-(\d+))?$/.exec(location.hash);if(!M)return;
+const D=document,R=D.documentElement;
+R.classList.add('vm');R.dataset.theme='dark';window.VMF=1.6;
+const S=VM_SLIDES();
+if(!D.querySelector('link[href*="Archivo"]')){const l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap';D.head.appendChild(l);}
+const $=s=>typeof s==='string'?D.querySelector(s):s;
+const st=D.createElement('div');st.id='vmStage';D.body.appendChild(st);
+const put=(box,it)=>{if(typeof it==='function')it(box);else if(typeof it==='string'&&it.trim()[0]==='<')box.insertAdjacentHTML('beforeend',it);else{const n=$(it);if(n)box.appendChild(n);}};
+const els=S.map(s=>{const d=D.createElement('section');d.className='vs '+(s.cls||'');
+ if(s.t){const h=D.createElement('h2');h.className='vt';let n=null;try{n=D.querySelector(s.t);}catch(e){}h.innerHTML=n?n.innerHTML:s.t;d.appendChild(h);}
+ const c=D.createElement('div');c.className='vc';d.appendChild(c);(s.b||[]).forEach(it=>put(c,it));
+ if(s.f){const f=D.createElement('div');f.className='vf';d.appendChild(f);s.f.forEach(it=>put(f,it));}
+ st.appendChild(d);return d;});
+st.insertAdjacentHTML('beforeend','<div id="vmGuide"><i class="cam">webcam 420 × 300</i><i class="hm">hour meter 330 × 230</i></div><div id="vmCount"></div>');
+S.forEach((s,i)=>s.init&&s.init(els[i]));
+const ct=D.getElementById('vmCount');
+let cur=-1,step=0;
+function show(i,stp){i=Math.max(0,Math.min(S.length-1,i));const s=S[i];
+ if(i!==cur){els.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;s.show&&s.show(els[i]);dispatchEvent(new Event('resize'));}
+ step=stp==null?0:Math.max(0,Math.min(s.steps||0,stp));if(s.steps)s.step(els[i],step);
+ ct.textContent=(i+1)+' / '+S.length+(s.steps?' · '+step+'/'+s.steps:'');
+ try{history.replaceState(null,'','#video-'+(i+1));}catch(e){}}
+const next=()=>{const s=S[cur];if(s.steps&&step<s.steps)show(cur,step+1);else if(cur<S.length-1)show(cur+1);};
+const prev=()=>{const s=S[cur];if(s.steps&&step>0)show(cur,step-1);else if(cur>0)show(cur-1,S[cur-1].steps||0);};
+addEventListener('keydown',e=>{const t=e.target,tag=t.tagName||'';
+ if(e.shiftKey&&e.key==='G'){R.classList.toggle('vmg');return;}
+ if(e.shiftKey&&e.key==='N'){R.classList.toggle('vmn');return;}
+ if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.ctrlKey||e.altKey||e.metaKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k==='ArrowDown'||(k===' '&&tag!=='BUTTON')){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev();}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(/^[0-9]$/.test(k)&&S.length>1)show(k==='0'?9:+k-1);
+ else if(typeof VM_KEYS==='function')VM_KEYS(e);});
+st.addEventListener('click',e=>{if(S[cur].inter||e.target.closest('a,button,input,select,label,svg,#vmCount'))return;next();});
+st.addEventListener('contextmenu',e=>{if(S[cur].inter)return;e.preventDefault();prev();});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=Math.abs(k-1)>.002?'scale('+k+')':'';};
+addEventListener('resize',fit);fit();
+show((+M[1]||1)-1);
+})();
+}
+</script>
+</body></html>

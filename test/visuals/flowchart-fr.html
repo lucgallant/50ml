@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organigramme : l'huile du boîtier</title>
+<meta name="claude:search" content="Organigramme en français, en questions oui ou non, avec trois cas de froid (−40, −30 et −20 °C), pour choisir l'huile du boîtier à vis sans fin de la tarière d'une petite souffleuse. Version cliquable et organigramme complet.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#5c5c5c,#a3a3a3);--grid:light-dark(#dcdcdc,#333);--red:light-dark(#e4002b,#ff4d6a);--band:light-dark(#f1f1f1,#1c1c1c);--ok:light-dark(#111,#eee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font:800 clamp(30px,4.6vw,50px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 12px;max-width:20ch}
+p{max-width:68ch;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol::before{content:"";position:absolute;left:21px;top:20px;bottom:40px;border-left:3px solid var(--ink)}
+li.step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;margin-bottom:26px;position:relative}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 20px Archivo,system-ui,sans-serif;font-stretch:112%;z-index:1}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 28px;border-top:3px solid var(--ink);padding-top:10px}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+.q{font:800 clamp(21px,2.4vw,27px)/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 8px}
+.rule{display:inline-block;background:var(--band);padding:4px 10px;border-radius:4px;font-weight:600;margin:2px 0 8px}
+.ans{font-size:15px}
+.ans b{color:var(--red)}
+.yt{font-size:15px;border-left:3px solid var(--red);padding-left:10px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.chip{font-size:14px;padding:5px 10px;border-radius:16px;border:1.5px solid var(--ink);white-space:nowrap}
+.chip.out{border-color:var(--grid);color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.chip.new{border-color:var(--red);color:var(--red);font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
+.chip.win{background:var(--ink);color:var(--bg);font-weight:600}
+.lbl{font-size:13px;color:var(--mut);width:100%;margin-bottom:2px}
+.end{background:var(--ink);color:var(--bg)}
+.end h2{font:800 clamp(28px,4vw,44px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 10px}
+.end p{color:inherit}
+.ch{font:800 clamp(24px,3vw,32px)/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 16px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.case{background:var(--bg);border-top:6px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.case:first-child{border-color:var(--red)}
+.case .ct{font-weight:600;font-size:15px}
+.case b{font:800 44px/1 Archivo,system-ui,sans-serif;font-stretch:112%}
+.case:first-child b{color:var(--red)}
+.case p{margin:0;font-size:15px}
+.case .tst{background:var(--band);padding:4px 8px;border-radius:4px;font-weight:600;font-size:14px}
+.case .one{font-weight:600}
+.case .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.alt{background:var(--band)}
+.flag{border:3px solid var(--red);padding:12px 16px;border-radius:6px;max-width:72ch}
+.flag b{color:var(--red)}
+.ph{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px dashed var(--red);color:var(--red);border-radius:4px}
+
+.modes{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.modes button{font:600 16px Archivo,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:24px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modes button:focus-visible,.wk button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.wk{max-width:920px;margin:0 auto}
+.rail::before,.trail::before{display:none}
+.rail{display:flex;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.rail li{flex:1;height:8px;border-radius:4px;background:var(--grid)}
+.rail li.done{background:var(--ink)}
+.rail li.now{background:var(--red)}
+.kicker{font:600 15px Archivo,system-ui,sans-serif;color:var(--red);letter-spacing:.02em;margin:0 0 6px}
+.wq{font:800 clamp(28px,4.4vw,44px)/1.08 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 12px}
+.wexp{font-size:clamp(17px,2vw,20px);max-width:60ch;margin:0 0 18px}
+.opts{display:grid;gap:10px;margin:0 0 20px}
+.opts button{font:600 clamp(18px,2.1vw,21px)/1.25 Archivo,system-ui,sans-serif;text-align:left;min-height:60px;padding:14px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.opts button small{font:400 15px Archivo,system-ui,sans-serif;color:var(--mut)}
+.opts button:hover{background:var(--band)}
+.opts button:disabled{opacity:.35;cursor:not-allowed}
+.opts button.yt{border-color:var(--red)}
+.shelf{border-top:3px solid var(--ink);padding-top:12px;margin-top:6px}
+.shelf .lbl{font-size:14px}
+.shelf .chips{gap:8px}
+.shelf .chip{font-size:16px;padding:6px 12px}
+.chip .v{font-weight:400;color:var(--mut);margin-left:6px;font-size:14px}
+.chip.win .v{color:inherit;opacity:.8}
+.note{border-left:4px solid var(--red);padding:6px 0 6px 12px;font-size:17px;margin:0 0 18px;max-width:62ch}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav button{font:600 16px Archivo,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:24px;border:2px solid var(--grid);background:var(--bg);color:var(--ink);cursor:pointer}
+.trail{list-style:none;margin:22px 0 0;padding:0;font-size:15px;color:var(--mut)}
+.trail li{padding:6px 0;border-top:1px solid var(--grid)}
+.trail b{color:var(--ink);font-weight:600}
+.res{font:800 clamp(40px,7vw,72px)/1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:4px 0 12px}
+.resband{display:inline-block;background:var(--band);padding:6px 12px;border-radius:6px;font-weight:600;font-size:17px;margin:0 0 14px}
+.tagline{font:800 clamp(22px,3vw,30px)/1.15 Archivo,system-ui,sans-serif;font-stretch:112%;margin:18px 0 6px}
+</style>
+<style id="vmcss">
+/* ---- Video mode (#video) only: every rule starts with html.vm ---- */
+html.vm{color-scheme:dark;--bg:#111315;--ink:#f2f2f2;--mut:#aab1b8;--grid:#3a4047;--red:#ff4d6a;--band:#1d2024;--amber:#ffb020}
+html.vm,html.vm body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#111315}
+html.vm body>*:not(#vmStage){display:none!important}
+html.vm #vmStage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:radial-gradient(ellipse 120% 90% at 25% 0%,#1b1f23 0,#111315 65%);color:var(--ink);font:26px/1.4 Archivo,system-ui,sans-serif;border-top:8px solid var(--red)}
+html.vm .vs{position:absolute;inset:0;padding:44px 72px 300px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+html.vm .vs.on{opacity:1;visibility:visible}
+html.vm .vt{font:800 54px/1.06 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 24px;max-width:1776px;letter-spacing:-.005em}
+html.vm .vc{flex:1 1 auto;min-height:0;position:relative}
+html.vm .vf{position:absolute;left:370px;right:460px;bottom:34px;max-height:236px;display:flex;flex-direction:column;justify-content:flex-end;font-size:20px;line-height:1.35;color:var(--mut)}
+html.vm .vf p,html.vm .vf .mut{margin:0;font-size:20px;max-width:none}
+html.vm .vs p{max-width:none}
+html.vm .vs .mut{font-size:20px;color:var(--mut)}
+html.vm #vmGuide{display:none}
+html.vm.vmg #vmGuide{display:block}
+html.vm #vmGuide i{position:absolute;bottom:0;border:3px dashed #38c6ff;background:#38c6ff22;color:#38c6ff;font:600 18px Archivo,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;pointer-events:none;z-index:9}
+html.vm #vmGuide .cam{right:0;width:420px;height:300px}
+html.vm #vmGuide .hm{left:0;width:330px;height:230px}
+html.vm #vmCount{display:none;position:absolute;right:24px;top:14px;font:600 18px Archivo,system-ui,sans-serif;color:var(--mut);z-index:9}
+html.vm.vmn #vmCount{display:block}
+html.vm .cover{justify-content:center}
+html.vm .cover .vc{flex:0 0 auto}
+html.vm .cover .vt{font-size:76px;line-height:1.04;max-width:1500px;margin-bottom:40px}
+html.vm .vs .flag{font-size:32px;line-height:1.4;max-width:1500px;border-width:4px;padding:22px 28px;border-radius:10px}
+html.vm .walkS{padding-top:40px}
+html.vm #wk{max-width:none;margin:0;height:100%}
+html.vm #wk .rail{margin:0 0 26px;gap:10px}html.vm #wk .rail li{height:12px;border-radius:6px}
+html.vm #wk .wG{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:start}
+html.vm #wk .kicker{font-size:24px;margin-bottom:8px}
+html.vm #wk .wq{font-size:58px;line-height:1.06;margin-bottom:16px}
+html.vm #wk .wexp{font-size:27px;line-height:1.4;margin-bottom:24px}
+html.vm #wk .opts{gap:14px;margin:0}
+html.vm #wk .opts button{font-size:28px;min-height:76px;padding:14px 24px;border-radius:12px;background:var(--band);border-color:var(--grid);border-width:3px}
+html.vm #wk .opts button.yt{border-color:var(--red)}
+html.vm #wk .opts button:hover{background:#2a2f35}
+html.vm #wk .opts button small{font-size:21px;color:var(--mut)}
+html.vm #wk .shelf{margin:0 0 18px;padding-top:14px}
+html.vm #wk .shelf .lbl{font-size:21px;margin-bottom:8px}
+html.vm #wk .shelf .chips{gap:10px}
+html.vm #wk .shelf .chip{font-size:22px;padding:7px 14px;border-radius:22px}
+html.vm #wk .chip .v{font-size:19px}
+html.vm #wk .nav{margin-top:8px}html.vm #wk .nav button{font-size:19px;min-height:44px;padding:6px 18px;background:var(--band)}
+html.vm #wk .trail{font-size:19px;margin-top:16px}html.vm #wk .trail li{padding:5px 0}
+html.vm #wk.isRes .trail{display:none}
+html.vm #wk .res{font-size:84px;margin:4px 0 16px}
+html.vm #wk .resband{font-size:25px;padding:10px 16px}
+html.vm #wk .tagline{font-size:38px}
+html.vm #wk .mut{font-size:19px}
+html.vm .vs .cases{gap:30px}
+html.vm .vs .case{background:var(--band);padding:20px 24px 24px;gap:10px;border-top-width:8px;border-radius:0 0 10px 10px}
+html.vm .vs .case .ct{font-size:24px}
+html.vm .vs .case b{font-size:72px}
+html.vm .vs .case p{font-size:21px;line-height:1.35}
+html.vm .vs .case .tst{font-size:20px;background:#2a2f35}
+html.vm .vs .case .one{font-size:24px}
+html.vm .vs .case .sub{font-size:18px}
+html.vm .vs .case .chip{font-size:19px;padding:5px 12px}
+html.vm ol.vmsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;margin:0;padding:0}
+html.vm ol.vmsteps::before{display:none}
+html.vm ol.vmsteps li.step{display:flex;flex-direction:column;gap:12px;margin:0}
+html.vm ol.vmsteps .dot{width:58px;height:58px;font-size:28px}
+html.vm ol.vmsteps .body{display:flex;flex-direction:column;gap:12px;border-top-width:4px;padding-top:12px}
+html.vm ol.vmsteps .q{font-size:32px;line-height:1.12;margin:0 0 8px}
+html.vm ol.vmsteps .rule{font-size:21px;padding:5px 12px;background:#2a2f35}
+html.vm ol.vmsteps .ans{font-size:21px;line-height:1.38;margin:8px 0 0}
+html.vm ol.vmsteps .chips{gap:7px}
+html.vm ol.vmsteps .chip{font-size:16px;padding:3px 10px}
+html.vm ol.vmsteps .lbl{font-size:16px}
+html.vm ol.vmsteps .yt{font-size:20px;line-height:1.35;margin-top:8px;padding-left:14px}
+html.vm .endS{justify-content:center;background:radial-gradient(ellipse 120% 90% at 25% 0%,#22262b 0,#15181b 65%)}
+html.vm .endS .vc{border-left:12px solid var(--red);padding-left:40px}
+html.vm .endS .vc{flex:0 0 auto}
+html.vm .endS h2{font:800 60px/1.08 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 30px;max-width:1700px}
+html.vm .endS p{font-size:28px;line-height:1.42;max-width:1600px;margin:0}
+html.vm ol.vmsteps li.step{gap:8px}
+html.vm ol.vmsteps .dot{width:50px;height:50px;font-size:24px}
+html.vm ol.vmsteps .body{gap:8px}
+html.vm ol.vmsteps .q{margin:0 0 4px}
+html.vm ol.vmsteps .ans{font-size:20px}
+html.vm ol.vmsteps .yt{font-size:19px}
+</style>
+</head>
+<body>
+<a class="lgsw" href="flowchart.html" lang="en" style="position:absolute;top:14px;right:16px;z-index:5;font:700 13px Archivo,system-ui,sans-serif;padding:5px 12px;border:1.5px solid #c5cad0;border-radius:999px;color:inherit;text-decoration:none;background:rgba(255,255,255,.85)">EN</a><script>document.querySelector(".lgsw").onclick=()=>{try{localStorage.setItem("50ml-lang","en")}catch(e){}};if(/^#video/.test(location.hash))document.querySelector(".lgsw").remove()</script>
+<header class="band"><div class="wrap">
+<h1>Neuf questions, trois cas de froid : choisir l'huile du boîtier de la tarière</h1>
+<p>On part de toutes les huiles sur la tablette. Chaque question en élimine quelques-unes. Celles qui survivent à tout sont sûres, et l'huile du fabricant départage les égalités. La note avec le trait rouge sous chaque question, c'est la réponse pour la YT624.</p>
+<p class="flag"><b>Prévoir −40 °C.</b> C'est rare, mais ça arrive. À Kapuskasing, 35 % des hivers ont une nuit à −40 °C ou plus froid, et 82 % ont un matin à −30 °C ou plus froid juste après une chute de neige de 5 cm. Le record pour un matin après une chute de neige : −42 °C, le 16 janvier 1982. L'organigramme passe donc par trois cas. Les notes sous chaque étape donnent la réponse du cas 1.</p>
+<p class="mut">Température de fonctionnement : le boîtier tourne entre la température extérieure et celle-ci + 10 °C (essai à la caméra thermique, 23 déc. 2026). Données météo : NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
+<div class="modes" role="group" aria-label="Affichage"><button id="mWalk" aria-pressed="true">Question par question</button><button id="mFull" aria-pressed="false">Voir l'organigramme complet</button></div>
+</div></header>
+
+<section class="band" id="walk" aria-live="polite"><div class="wk" id="wk"></div></section>
+
+<div id="full" hidden>
+
+<section class="band alt"><div class="wrap">
+<h2 class="ch">Choisissez votre cas</h2>
+<div class="cases">
+<div class="case"><span class="ct">Cas 1 : l'extrême réel</span><b>−40 °C</b><p>Quiconque pourrait souffler à −40 un jour. À Kapuskasing, 35 % des hivers ont une nuit à −40; le pire matin après une chute de neige a été −42 °C.</p><p class="tst">Homologuée pour −40; aucune ne passe l'épreuve du sillon, donc la moins pire selon l'usure</p><div class="chips"><span class="chip win">0W-30 syn</span></div><p class="sub">Creusent aussi un sillon au démarrage, plus d'usure en marche :</p><div class="chips"><span class="chip ">0W-20 syn</span><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="sub">Creusent un sillon profond :</p><div class="chips"><span class="chip ">75W-90 syn</span><span class="chip ">75W-140 syn</span></div><p class="one">0W-30. Elle creuse un sillon les premières minutes à −40 °C, comme toutes les huiles, et c'est celle qui use le moins une fois en marche.</p></div>
+<div class="case"><span class="ct">Cas 2 : Kapuskasing, matin typique</span><b>−30 °C</b><p>82 % des hivers à Kapuskasing ont un matin à −30 juste après une chute de neige de 5 cm. Les extrêmes restent au-dessus de −35.</p><p class="tst">Homologuée pour −30; pas de sillon à −30; la moins d'usure gagne</p><div class="chips"><span class="chip win">5W-30 min</span><span class="chip win">5W-30 syn</span></div><p class="sub">Passent, mais plus d'usure (2 à 5×) :</p><div class="chips"><span class="chip ">0W-30 syn</span><span class="chip ">5W-20 syn</span><span class="chip ">0W-20 syn</span><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="sub">Creusent un sillon à −30 °C :</p><div class="chips"><span class="chip ">10W-30 min</span><span class="chip ">10W-30 syn</span><span class="chip ">75W-90 syn</span><span class="chip ">75W-140 syn</span></div><p class="one">5W-30 minérale : la moins d'usure, et elle passe tout juste (9 900 cSt). La 10W-30 de Yamaha creuse un sillon à −30 °C.</p></div>
+<div class="case"><span class="ct">Cas 3 : Montréal, matin typique</span><b>−20 °C</b><p>80 % des hivers à Montréal ont un matin à −20 après une chute de neige; 39 % atteignent −25 et seulement 1 sur 85 a atteint −30. Le record pour un matin après une chute de neige : −33,9 °C.</p><p class="tst">Homologuée pour −30; pas de sillon à −20; l'huile du fabricant si elle est dans la bande d'usure</p><div class="chips"><span class="chip win">10W-30 min</span><span class="chip ">75W-140 syn</span><span class="chip ">5W-30 min</span><span class="chip ">75W-90 syn</span></div><p class="sub">Plus d'usure (2 à 5×) :</p><div class="chips"><span class="chip ">10W-30 syn</span><span class="chip ">5W-30 syn</span><span class="chip ">0W-30 syn</span><span class="chip ">5W-20 syn</span><span class="chip ">0W-20 syn</span></div><p class="sub">Nettement perdantes (5× ou plus) :</p><div class="chips"><span class="chip ">MTF syn</span><span class="chip ">70W-75 syn</span><span class="chip ">ATF</span></div><p class="one">La 10W-30 de Yamaha, 1,2×. Bande des gagnantes : 75W-140, 5W-30 minérale, 75W-90. 10W-30 synthétique contre minérale : à peu près égales, la minérale un peu devant.</p></div>
+</div>
+<p class="mut" style="margin-top:14px">Données météo : NOAA GHCN-Daily, Kapuskasing A 1937–2026 et Montréal-Trudeau 1941–2026. Chaque chute de neige de 5 cm ou plus est jumelée au minimum le plus froid du jour même ou du lendemain. La 80W-90 ne figure dans aucune liste : son homologation 80W ne couvre que −26 °C, et elle creuse un sillon sous environ −12 °C. La SAE 30 n'a aucune homologation pour le froid. Les multiplicateurs d'usure viennent du <a href="gear-wear.html">classement de l'usure</a> (en anglais). Laissées de côté pour que ça reste lisible : la 75W-90 minérale et la 80W-90 synthétique (toutes deux rares) et la 75W-85 (elle se situe entre le liquide de transmission et la 75W-90). Le boîtier ne tourne que 0 à 10 °C au-dessus de la température extérieure, peu importe où la souffleuse est entreposée. La neige et l'air froid refroidissent le boîtier si fortement que c'est la température extérieure qui domine.</p>
+</div></section>
+
+
+<section class="band" style="padding-top:8px"><div class="wrap"><ol id="flow"></ol></div></section>
+
+<section class="band end"><div class="wrap">
+<h2>Cas 1 (−40 °C) : 0W-30 synthétique, la moins pire. Cas 2 (−30 °C) : 5W-30 minérale. Cas 3 (−20 °C) : la 10W-30 de Yamaha. Choisissez pour le froid dehors, pas pour le garage.</h2>
+<p>Une huile ne doit pas creuser de sillon au démarrage à froid. Parmi celles qui passent, une huile plus épaisse forme un film plus épais et use moins les engrenages; on choisit donc la moins d'usure, ou l'huile du fabricant si elle est à moins de 2× de celle-ci. À −40 °C, rien ne passe vraiment : toutes les huiles dépassent 10 000 cSt les premières minutes, et la 0W-30 synthétique est la moins pire. Les huiles à engrenages fluides et les liquides de transmission ne gagnent pas : leurs additifs extrême pression ont besoin de contacts chauds, et ce boîtier tourne froid. La 80W-90 minérale est celle à éviter partout où il gèle dur. Et aucune huile n'empêche la petite usure du début, lors des premiers blocages francs. Cette usure, c'est le rodage, et elle ralentit d'elle-même.</p>
+</div></section>
+</div>
+
+<script>
+{
+const oils=["10W-30 min","10W-30 syn","5W-30 min","5W-30 syn","5W-20 syn","0W-30 syn","0W-20 syn","SAE 30","80W-90 min","75W-90 syn","75W-140 syn","MTF syn","70W-75 syn","ATF","graisse 00"];
+const steps=[
+ {q:"Le fabricant nomme-t-il une huile?",rule:"Notez-la. C'est votre bris d'égalité.",
+  ans:"Oui : prenez-la, sauf si une question plus loin l'élimine. Non : continuez, et toutes les huiles restent en lice.",
+  yt:"Yamaha indique SAE 10W-30, 50 mL.",out:[]},
+ {q:"Est-ce qu'elle sera projetée une fois chaude? Est-ce bien un liquide?",rule:"Il faut une huile, pas une graisse",
+  ans:"La graisse ne revient pas dans le sillon que la roue creuse, alors les dents tournent à sec. Remplir le boîtier au complet empêche le sillon, mais au froid ça gruge environ 15 à 40 % du couple du moteur à −30 °C et ça force les joints (voir la FAQ sur la carte des huiles). <b>Les graisses sont éliminées.</b>",
+  yt:"Les 50 mL d'huile sont lubrifiés par barbotage : la roue y trempe.",out:["graisse 00"]},
+ {q:"Quel est le démarrage le plus froid qu'elle verra JAMAIS, même une seule fois?",rule:"Son homologation W doit le couvrir",
+  ans:"Le chiffre W, c'est l'homologation de l'huile pour le froid. Elle est garantie de couler jusqu'à : 0W −40 °C, 5W −35, 10W −30 (huiles à moteur), 75W −40, 80W −26 (huiles à engrenages). Si votre pire matin, même rare, est plus froid que l'homologation d'une huile, <b>éliminez-la.</b>",
+  yt:"Cas 1, l'extrême : −40 °C. Ça élimine les deux 10W-30, les deux 5W-30, la 5W-20, la SAE 30 (aucune homologation pour le froid; les fabricants de petits moteurs s'arrêtent vers +4 °C) et la 80W-90. Cas 3, Montréal (−30 °C ou plus froid 1 hiver sur 85) : seules la SAE 30 et la 80W-90 sont éliminées.",out:["10W-30 min","10W-30 syn","5W-30 min","5W-30 syn","5W-20 syn","SAE 30","80W-90 min"]},
+ {q:"Quelle est la température d'un mauvais matin normal après une chute de neige?",rule:"Pas de sillon au démarrage : sous 10 000 cSt",
+  ans:"Cherchez cette température sur la carte des huiles. Sous 1 000 cSt, la roue projette l'huile; de 1 000 à 10 000, elle traîne un film. Au-dessus de 10 000, elle creuse un sillon et l'engrènement tourne à sec. <b>Un sillon au démarrage, c'est inacceptable : éliminez-la.</b>",
+  yt:"Cas 1 à −40 °C : toutes les huiles qui restent dépassent 10 000 cSt, donc aucune ne passe vraiment. Les 75W (65 000 à 81 000) creusent un sillon profond et sont éliminées; les cinq à moins de 1,5× de la plus fluide (ATF 11 000 à 0W-20 15 000) continuent comme « moins pires ». Cas 2 à −30 °C : les deux 10W-30 creusent un sillon et sont éliminées; la 5W-30 minérale passe tout juste (9 900). Cas 3 à −20 °C : tout ce qui est homologué passe.",out:["75W-90 syn","75W-140 syn"]},
+ {q:"Quelle est la température la plus CHAUDE en marche?",rule:"Plus épaisse que 8 cSt à cette température",
+  ans:"Regardez la même carte à votre pire température de fonctionnement. Si la courbe d'une huile passe sous 8 cSt, <b>éliminez-la.</b>",
+  yt:"Vérification à chaud à 40 °C, un plafond prudent : le boîtier tourne entre la température extérieure et celle-ci + 10 °C. La plus fluide, l'ATF, est à environ 30 cSt. Toutes les huiles passent avec de la marge.",out:[]},
+ {q:"En quoi sont les engrenages?",rule:"Roue en bronze ou en laiton : pas de GL-5",
+  ans:"Les additifs extrême pression de la GL-5 attaquent le bronze et le laiton. Sur une <b>roue en bronze, prenez la version GL-4 de n'importe quelle huile à engrenages</b>. Acier sur acier, la GL-4, la GL-5 et l'huile à moteur conviennent toutes à cette charge.",
+  yt:"Vis en acier trempé sur une roue en acier, environ 20 à 25 HRC. Rien à éliminer. L'additif anti-usure de l'huile à moteur suffit.",out:[]},
+ {q:"Le boîtier fuit-il?",rule:"Réparez le joint; n'épaississez pas l'huile",
+  ans:"Une huile fluide trouve un joint usé en premier. S'il suinte, remplacez le joint (20×30×7 et 20×42×8 à double lèvre). N'utilisez jamais une huile épaisse pour cacher une fuite.",
+  yt:"Joints refaits au HondaBond 4, et les joints sont bons. L'essai d'étanchéité à 5 psi reste à faire. Rien à éliminer.",out:[]},
+ {q:"Quelle survivante choisir?",rule:"La moins d'usure gagne (k); l'huile du fabricant gagne si elle est dans la bande",
+  ans:"Classez les survivantes selon l'usure (le k d'Archard, à partir du film d'huile à la température de fonctionnement : voir le <a href=\"gear-wear.html\">classement de l'usure</a>, en anglais). Tout ce qui est à moins de 2× de la moins d'usure est dans la bande des gagnantes; 5× ou plus, c'est nettement perdant. Si l'huile du fabricant est dans la bande, prenez-la. Sinon, prenez la moins d'usure.",
+  yt:"Cas 1 : rien n'a passé l'épreuve du sillon, donc on prend la moins pire : la 0W-30 synthétique, la moins d'usure des cinq une fois en marche. Cas 2 : 5W-30 minérale (1,0×); 5W-30 synthétique 2,0×, 0W-30 2,4×. Cas 3 : la 10W-30 de Yamaha, dans la bande à 1,2×.",out:[],win:["0W-30 syn"]},
+ {q:"Jusqu'à quelle température le boîtier va-t-il se réchauffer?",rule:"De la température extérieure à celle-ci + 10 °C, peu importe où la souffleuse est entreposée",
+  ans:"Pas beaucoup. Le boîtier ne se réchauffe lui-même que de 4 à 5 °C, et la neige tassée le refroidit. Un démarrage au garage n'aide que les premières minutes, et une minute ou deux sans charge ajoute environ 1 °C. L'huile travaille donc presque à la température extérieure tout le temps. La neige et l'air froid refroidissent le boîtier si fortement que c'est la température extérieure qui domine.",
+  yt:"Essai à la caméra thermique, 23 déc. 2026 à −7 °C : sans charge, 4 à 5 °C d'auto-échauffement; dans la neige profonde, le carter est resté près de 0 °C. Cette souffleuse est remisée dans un garage, et son ancienne huile à engrenages n'était quand même pas bonne à −30 °C.",out:[],win:["0W-30 syn"]}
+];
+let gone=new Set();
+document.getElementById('flow').innerHTML=steps.map((s,i)=>{
+ const nw=new Set(s.out);
+ const chips=oils.map(o=>{const c=s.win&&s.win.includes(o)?'win':nw.has(o)?'new':gone.has(o)?'out':'';return `<span class="chip ${c}">${o}</span>`}).join('');
+ s.out.forEach(o=>gone.add(o));
+ return `<li class="step"><div class="dot">${i+1}</div><div class="body"><div><p class="q">${s.q}</p><span class="rule">${s.rule}</span><p class="ans">${s.ans}</p></div><div class="chips"><span class="lbl">Encore en lice</span>${chips}<div class="yt" style="width:100%">${s.yt}</div></div></div></li>`}).join('');
+}
+</script>
+
+<script>
+{
+// ---- click-through mode ----
+const OILS=[
+ {n:"10W-30 min",k40:70,k100:10.5,pour:-36,r:-30,al:22,ep:0,gl5:false},
+ {n:"10W-30 syn",k40:63,k100:9.9,pour:-39,r:-30,al:16,ep:0,gl5:false},
+ {n:"5W-30 min",k40:62,k100:10.1,pour:-36,r:-35,al:22,ep:0,gl5:false},
+ {n:"5W-30 syn",k40:58,k100:9.9,pour:-45,r:-35,al:16,ep:0,gl5:false},
+ {n:"5W-20 syn",k40:46.3,k100:8.42,pour:-45,r:-35,al:16,ep:0,gl5:false},
+ {n:"0W-30 syn",k40:55,k100:10.3,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"0W-20 syn",k40:45.5,k100:8.5,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"SAE 30",k40:82.4,k100:10.2,pour:-18,r:4,al:22,ep:0,gl5:false},
+ {n:"80W-90 min",k40:140,k100:14.5,pour:-27,r:-26,al:22,ep:1,gl5:true},
+ {n:"75W-90 syn",k40:105,k100:15.5,pour:-45,r:-40,al:15,ep:1,gl5:false},
+ {n:"75W-140 syn",k40:175,k100:25,pour:-42,r:-40,al:15,ep:1,gl5:false},
+ {n:"MTF syn",k40:39,k100:7.5,pour:-51,r:-40,al:15,ep:1,gl5:false},
+ {n:"70W-75 syn",k40:30.8,k100:5.9,pour:-60,r:-55,al:15,ep:1,gl5:false},
+ {n:"ATF",k40:29.5,k100:5.83,pour:-48,r:-40,al:16,ep:0,gl5:false},
+ {n:"graisse 00",grease:true}];
+const walther=o=>{const f=v=>Math.log10(Math.log10(v+0.7)),T1=313.15,T2=373.15;const B=(f(o.k40)-f(o.k100))/(Math.log10(T2)-Math.log10(T1)),A=f(o.k40)+B*Math.log10(T1);return t=>Math.pow(10,Math.pow(10,A-B*Math.log10(t+273.15)))-0.7};
+OILS.forEach(o=>{if(!o.grease)o.v=walther(o)});
+const visc=(o,t)=>o.grease?null:(t<o.pour?Infinity:o.v(t));
+const r3=v=>v>=1000?Math.round(v/100)*100:Math.round(v);
+const fmt=v=>v===Infinity?'solide':r3(v).toLocaleString('fr-CA')+' cSt';
+const T=t=>String(t).replace('-','−');
+const band=v=>v===Infinity?'solid':v>10000?'channels':v>1000?'drags':'flings';
+
+const Q=[
+ {id:'maker',k:'Question 1 de 9',q:'Le fabricant nomme-t-il une huile?',e:"Si oui, notez-la. C'est votre bris d'égalité à la fin.",
+  o:[{l:'Oui : Yamaha indique SAE 10W-30',s:'La réponse pour la YT624 (une 10W-30 minérale sert de référence)',v:'10W-30 min',yt:1},{l:'Non, ou je ne la trouve pas',s:'Toutes les huiles restent en lice',v:null}]},
+ {id:'liquid',k:'Question 2 de 9',q:'Faut-il un liquide?',e:"Oui. La roue creuse un sillon dans l'huile, et une graisse n'y revient pas, alors les dents tournent à sec. Remplir le boîtier au complet règle ça, mais à −30 °C un remplissage complet gruge environ 15 à 40 % du couple du moteur, contre environ 1 % pour 50 mL de 0W-30.",
+  o:[{l:'Compris : on élimine la graisse',s:'La graisse semi-fluide 00 est éliminée',v:1,yt:1}]},
+ {id:'ext',k:'Question 3 de 9',q:"Quel est le démarrage le plus froid qu'elle verra JAMAIS, même une seule fois?",e:"Le chiffre W, c'est l'homologation de l'huile pour le froid, la température la plus froide où elle est garantie de couler : 0W −40 °C, 5W −35, 10W −30, 75W −40, 80W −26. Plus froid que ça, on l'élimine.",
+  o:[{l:'−40 °C',s:"Cas 1 : l'extrême réel. 35 % des hivers à Kapuskasing ont une nuit à −40",v:-40,yt:1},{l:'Environ −35 °C',s:'Entre les deux : la 10W-30 est éliminée aussi',v:-35},{l:'Environ −30 °C',s:'Cas 2 et 3 : Kapuskasing typique, ou Montréal (−30 °C après une chute de neige 1 hiver sur 85)',v:-30}]},
+ {id:'typ',k:'Question 4 de 9',q:"Quelle est la température d'un mauvais matin normal après une chute de neige?",e:"Sous 1 000 cSt, la roue projette l'huile. De 1 000 à 10 000, elle traîne un film. Au-dessus de 10 000, elle creuse un sillon et les dents tournent à sec : c'est inacceptable, donc toute huile au-dessus de 10 000 cSt à cette température est éliminée.",
+  o:[{l:'−40 °C',s:'Cas 1',v:-40},{l:'−30 °C',s:'Cas 2 : 82 % des hivers à Kapuskasing',v:-30},{l:'−20 °C',s:'Cas 3 : 80 % des hivers à Montréal',v:-20}]},
+ {id:'hot',k:'Question 5 de 9',q:'Quelle est la température la plus CHAUDE en marche?',e:"Toutes les huiles doivent rester plus épaisses que 8 cSt à cette température. À une vérification à 40 °C (un plafond prudent : le boîtier tourne à la température extérieure + 0 à 10 °C), la plus fluide, l'ATF, est à environ 30 cSt.",
+  o:[{l:"Compris : rien n'est éliminé",s:'Toutes passent avec de la marge',v:1,yt:1}]},
+ {id:'gear',k:'Question 6 de 9',q:'En quoi sont les engrenages?',e:"Les additifs extrême pression de la GL-5 attaquent le bronze et le laiton. Sur de l'acier, la GL-4, la GL-5 et l'huile à moteur conviennent toutes à cette charge.",
+  o:[{l:'Vis en acier sur une roue en acier',s:"La YT624 : environ 20 à 25 HRC. Rien n'est éliminé",v:'steel',yt:1},{l:'Roue en bronze ou en laiton',s:"Prenez la version GL-4 de n'importe quelle huile à engrenages. Rien d'autre n'est éliminé",v:'bronze'}]},
+ {id:'leak',k:'Question 7 de 9',q:'Le boîtier fuit-il?',e:"Une huile fluide trouve un joint usé en premier. Réparez le joint; n'épaississez pas l'huile.",
+  o:[{l:'Non, les joints sont bons',s:'La YT624 : joints refaits au HondaBond 4',v:'no',yt:1},{l:'Il suinte un peu',s:"Remplacez d'abord les joints (20×30×7 et 20×42×8 à double lèvre)",v:'yes'}]},
+ {id:'warm',k:'Question 8 de 9',q:"Jusqu'à quelle température le boîtier va-t-il se réchauffer?",e:"Pas beaucoup. Il ne se réchauffe lui-même que de 4 à 5 °C, et la neige le refroidit. Un démarrage au garage n'aide que les premières minutes. S'il fait x °C dehors, le boîtier tourne entre x °C et environ x + 10 °C, peu importe où la souffleuse est entreposée.",
+  o:[{l:'Donc on choisit pour le froid dehors',s:'Essai à la caméra thermique, 23 déc. 2026',v:1,yt:1}]},
+ {id:'pick',k:'Question 9 de 9',q:'Quelle survivante choisir?',e:"La moins d'usure gagne. L'usure (le k d'Archard) dépend du film d'huile à la température de fonctionnement : une huile plus épaisse qui ne creuse pas de sillon forme plus de film et use moins. À moins de 2× de la moins d'usure, c'est une égalité, et l'huile du fabricant gagne les égalités.",
+  o:[{l:'Montrez-moi mon huile',s:'',v:1,yt:1}]}
+];
+let A=[];
+const wk=document.getElementById('wk');
+function state(){
+ let shelf=OILS.map(o=>({o,out:false,why:''}));
+ const get=id=>{const i=Q.findIndex(q=>q.id==id);return i<A.length?A[i]:undefined};
+ const drop=(f,why)=>shelf.forEach(x=>{if(!x.out&&f(x.o)){x.out=true;x.why=why;x.fresh=A.length}});
+ if(get('liquid')!==undefined)drop(o=>o.grease,'grease');
+ const ext=get('ext');if(ext!==undefined)drop(o=>!o.grease&&o.r>ext,'rating');
+ const typ=get('typ');if(typ!==undefined)drop(o=>!o.grease&&visc(o,typ)>10000,'channels');
+ if(get('gear')==='bronze')drop(o=>o.gl5,'GL-5');
+ return {shelf,typ:get('typ'),maker:get('maker'),ext};
+}
+function chips(st,justDropped){
+ return st.shelf.map(x=>{const v=st.typ!==undefined&&!x.o.grease?visc(x.o,st.typ):null;
+  const c=x.out?(justDropped.includes(x.o.n)?'new':'out'):'';
+  return `<span class="chip ${c}">${x.o.n}${v!==null&&!x.out?`<span class="v">${fmt(v)}</span>`:''}</span>`}).join('');
+}
+function trail(){return A.length?`<ol class="trail">${A.map((a,i)=>{const o=Q[i].o.find(o=>o.v===a);return `<li>${Q[i].q} <b>${o.l}</b></li>`}).join('')}</ol>`:''}
+function rail(){return `<ol class="rail" aria-hidden="true">${Q.map((q,i)=>`<li class="${i<A.length?'done':i==A.length?'now':''}"></li>`).join('')}</ol>`}
+function render(){
+ const prev=state();const before=new Set(prev.shelf.filter(x=>x.out).map(x=>x.o.n));
+ if(A.length>=Q.length)return result();
+ const q=Q[A.length];
+ const prevA=A.slice(0,-1);
+ // what dropped on the last answer
+ let just=[];if(A.length){const keep=A;A=prevA;const s0=state();A=keep;const was=new Set(s0.shelf.filter(x=>x.out).map(x=>x.o.n));just=[...before].filter(n=>!was.has(n))}
+ const st=prev;
+ const opts=q.o.map((o,i)=>{const dis=q.id=='typ'&&st.ext!==undefined&&o.v<st.ext;return `<button data-i="${i}" class="${o.yt?'yt':''}" ${dis?'disabled title="Plus froid que votre démarrage le plus froid"':''}>${o.l}${o.s?`<small>${o.s}</small>`:''}</button>`}).join('');
+ wk.innerHTML=`${rail()}<p class="kicker">${q.k}</p><h2 class="wq">${q.q}</h2><p class="wexp">${q.e}</p><div class="opts">${opts}</div>
+ <div class="shelf"><span class="lbl">Encore en lice${st.typ!==undefined?` · épaisseur à ${T(st.typ)} °C`:''}</span><div class="chips">${chips(st,just)}</div></div>
+ <div class="nav">${A.length?'<button id="wBack">← Retour</button><button id="wRe">Recommencer</button>':''}</div>${trail()}`;
+ wk.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{A.push(q.o[+b.dataset.i].v);render();focusTop()});
+ bindNav();
+}
+const WEAR=(o,t)=>{const Ep=2.26e11,u=1.4,R=0.012,w=87e3,sig=1.5e-6,nu=o.v(t),eta=nu*1e-6*860,beta=-(Math.log(o.v(t+.5))-Math.log(o.v(t-.5))),U=eta*u/(Ep*R),G=o.al*1e-9*Ep,W=w/(Ep*R),h=1.714*R*U**0.694*G**0.568*W**-0.128,Lt=beta*eta*u*u/0.13,phi=1/(1+0.213*(1+2.23*2**0.83)*Lt**0.64);return Math.min(h*phi/sig,3)**-3.4*(o.ep?0.85:1)};
+function result(){
+ const st=state();const t=st.typ;
+ let alive=st.shelf.filter(x=>!x.out).map(x=>({o:x.o,v:visc(x.o,t)}));let none=false;
+ if(!alive.length){none=true;const ch=st.shelf.filter(x=>x.why==='channels').map(x=>({o:x.o,v:visc(x.o,t)})).sort((a,b)=>a.v-b.v);alive=ch.filter(x=>x.v<=1.5*ch[0].v)}
+ alive.forEach(x=>x.w=WEAR(x.o,t+7.5));const b=Math.min(...alive.map(x=>x.w));alive.forEach(x=>x.m=x.w/b);alive.sort((a,b)=>a.m-b.m);
+ const bandW=alive.filter(x=>x.m<2.05),mk=st.maker?bandW.find(x=>x.o.n===st.maker):null,pick=mk||alive[0];
+ const nm=x=>x.o.n.replace(' syn',' synthétique').replace(' min',' minérale');
+ const mko=st.maker?st.shelf.find(x=>x.o.n===st.maker):null;
+ const WHY={rating:'son homologation W ne couvre pas votre démarrage le plus froid',grease:'c\'est une graisse','GL-5':'c\'est une GL-5'};
+ const why=none?`À ${T(t)} °C, toutes les huiles qui restent dépassent 10 000 cSt, donc aucune ne passe vraiment : elles creusent toutes un sillon les premières minutes. Parmi celles à moins de 1,5× de la plus fluide au démarrage, c'est celle qui use le moins une fois en marche.`:mk?`C'est l'huile du fabricant, et elle est dans la bande des gagnantes (${pick.m.toFixed(1).replace('.',',')}× la moins d'usure).`:mko&&mko.out?`La ${st.maker.replace(' min','')} du fabricant a été éliminée (${mko.why=='channels'?`elle creuse un sillon à ${T(t)} °C`:WHY[mko.why]||mko.why}), donc on prend la moins d'usure.`:mko?`La ${st.maker.replace(' min','')} du fabricant est hors de la bande, donc on prend la moins d'usure.`:`C'est la moins d'usure.`;
+ const X=m=>m.toFixed(1).replace('.',',')+'×',chipW=x=>`<span class="chip">${x.o.n}<span class="v">${X(x.m)}</span></span>`;
+ const band2=alive.filter(x=>x!==pick&&x.m<2.05),more=alive.filter(x=>x.m>=2.05&&x.m<5),lose=alive.filter(x=>x.m>=5);
+ wk.innerHTML=`${rail()}<p class="kicker">${none?'L\'huile la moins pire':'Votre huile'}</p><p class="res">${nm(pick)}</p>
+ <p class="resband">À ${T(t)} °C : ${fmt(pick.v)} au démarrage · usure ${X(pick.m)}</p>
+ <p class="wexp">${why}</p>
+ ${band2.length?`<div class="shelf"><span class="lbl">Bande des gagnantes : à moins de 2× de la moins d'usure</span><div class="chips">${band2.map(chipW).join('')}</div></div>`:''}
+ ${more.length?`<div class="shelf"><span class="lbl">Plus d'usure (2 à 5×)</span><div class="chips">${more.map(chipW).join('')}</div></div>`:''}
+ ${lose.length?`<div class="shelf"><span class="lbl">Nettement perdantes (5× ou plus)</span><div class="chips">${lose.map(chipW).join('')}</div></div>`:''}
+ <div class="shelf"><span class="lbl">Éliminées</span><div class="chips">${st.shelf.filter(x=>x.out&&!alive.some(a=>a.o===x.o)).map(x=>`<span class="chip out">${x.o.n}</span>`).join('')}</div></div>
+ <p class="tagline">Choisissez pour le froid dehors, pas pour le garage.</p>
+ <p class="wexp">La 0W-30, c'est une assurance : plus d'usure les jours doux, mais sûre le pire matin. Les chiffres saison par saison sont dans le <a href="gear-wear.html#season">classement de l'usure</a> (en anglais).</p>
+ <p class="mut">Les viscosités sont des valeurs typiques prolongées avec l'équation de Walther (ASTM D341), à environ ±30 % au froid. L'usure vient du <a href="gear-wear.html">classement de l'usure</a> (en anglais).</p>
+ <div class="nav"><button id="wBack">← Retour</button><button id="wRe">Recommencer</button></div>${trail()}`;
+ bindNav();
+}
+function bindNav(){const b=document.getElementById('wBack'),r=document.getElementById('wRe');if(b)b.onclick=()=>{A.pop();render();focusTop()};if(r)r.onclick=()=>{A=[];render();focusTop()}}
+function focusTop(){const h=wk.querySelector('.wq,.res');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}const r=document.getElementById('walk').getBoundingClientRect();if(r.top<0)document.getElementById('walk').scrollIntoView({behavior:'smooth'})}
+render();
+const mW=document.getElementById('mWalk'),mF=document.getElementById('mFull'),walk=document.getElementById('walk'),full=document.getElementById('full');
+const mode=w=>{walk.hidden=!w;full.hidden=w;mW.setAttribute('aria-pressed',w);mF.setAttribute('aria-pressed',!w)};
+mW.onclick=()=>mode(true);mF.onclick=()=>mode(false);
+if(location.hash==='#full')mode(false);
+}
+</script>
+<script>
+{
+const VM_SLIDES=()=>{
+const D=document,q=s=>D.querySelector(s),casesNote=q('#full .cases + p.mut');
+// split the full chart's nine steps into three slides of three, side by side
+const steps=n=>box=>{const ol=D.createElement('ol');ol.className='vmsteps';[...D.querySelectorAll('#flow>li.step')].slice(0,3).forEach(li=>ol.appendChild(li));box.appendChild(ol);};
+// click-through: after each render, put the question on the left and the shelf on the right
+const wrapWk=()=>{const wk=D.getElementById('wk');const go=()=>{if(wk.querySelector(':scope>.wG'))return;
+ const L=D.createElement('div'),Rt=D.createElement('div'),G=D.createElement('div');L.className='wL';Rt.className='wR';G.className='wG';
+ [...wk.children].forEach(c=>{if(c.classList.contains('rail'))return;(c.matches('.shelf,.nav,.trail')?Rt:L).appendChild(c);});
+ G.append(L,Rt);wk.appendChild(G);wk.classList.toggle('isRes',!!wk.querySelector('.res'));};
+ new MutationObserver(go).observe(wk,{childList:true});go();};
+return [
+ {cls:'cover',t:'Pick your gearbox oil: start with your coldest morning',b:['<p class="flag" style="border-color:var(--ink)">Nine questions knock oils off the shelf. Three example cases: Kapuskasing at its worst (−40°C), a typical Kapuskasing morning (−30°C) and a typical Montreal morning (−20°C).</p>']},
+ {cls:'walkS',inter:1,b:['#wk'],init:wrapWk},
+ {t:'#full .ch',b:['#full .cases'],f:[casesNote]},
+ {t:'The full chart: questions 1 to 3',b:[steps(0)]},
+ {t:'Questions 4 to 6',b:[steps(3)]},
+ {t:'Questions 7 to 9',b:[steps(6)]},
+ {cls:'endS',b:['.end h2','.end p']}
+];};
+
+/* ---- Video mode. Open the page with #video (or #video-3 for slide 3). It builds 1920×1080 slides for OBS out of the page's own parts; without the hash nothing here runs and the page is unchanged.
+ Keys: → / Space / PageDown / right side click = next, ← / PageUp / right-click = back, 1–9 and 0 = slide 1–10, Home / End.
+ Shift+G shows the webcam (bottom-right 420×300) and hour-meter (bottom-left 330×230) zones. Shift+N shows the slide number. ---- */
+(()=>{
+const M=/^#video(?:-(\d+))?$/.exec(location.hash);if(!M)return;
+const D=document,R=D.documentElement;
+R.classList.add('vm');R.dataset.theme='dark';window.VMF=1.6;
+const S=VM_SLIDES();
+if(!D.querySelector('link[href*="Archivo"]')){const l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap';D.head.appendChild(l);}
+const $=s=>typeof s==='string'?D.querySelector(s):s;
+const st=D.createElement('div');st.id='vmStage';D.body.appendChild(st);
+const put=(box,it)=>{if(typeof it==='function')it(box);else if(typeof it==='string'&&it.trim()[0]==='<')box.insertAdjacentHTML('beforeend',it);else{const n=$(it);if(n)box.appendChild(n);}};
+const els=S.map(s=>{const d=D.createElement('section');d.className='vs '+(s.cls||'');
+ if(s.t){const h=D.createElement('h2');h.className='vt';let n=null;try{n=D.querySelector(s.t);}catch(e){}h.innerHTML=n?n.innerHTML:s.t;d.appendChild(h);}
+ const c=D.createElement('div');c.className='vc';d.appendChild(c);(s.b||[]).forEach(it=>put(c,it));
+ if(s.f){const f=D.createElement('div');f.className='vf';d.appendChild(f);s.f.forEach(it=>put(f,it));}
+ st.appendChild(d);return d;});
+st.insertAdjacentHTML('beforeend','<div id="vmGuide"><i class="cam">webcam 420 × 300</i><i class="hm">hour meter 330 × 230</i></div><div id="vmCount"></div>');
+S.forEach((s,i)=>s.init&&s.init(els[i]));
+const ct=D.getElementById('vmCount');
+let cur=-1,step=0;
+function show(i,stp){i=Math.max(0,Math.min(S.length-1,i));const s=S[i];
+ if(i!==cur){els.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;s.show&&s.show(els[i]);dispatchEvent(new Event('resize'));}
+ step=stp==null?0:Math.max(0,Math.min(s.steps||0,stp));if(s.steps)s.step(els[i],step);
+ ct.textContent=(i+1)+' / '+S.length+(s.steps?' · '+step+'/'+s.steps:'');
+ try{history.replaceState(null,'','#video-'+(i+1));}catch(e){}}
+const next=()=>{const s=S[cur];if(s.steps&&step<s.steps)show(cur,step+1);else if(cur<S.length-1)show(cur+1);};
+const prev=()=>{const s=S[cur];if(s.steps&&step>0)show(cur,step-1);else if(cur>0)show(cur-1,S[cur-1].steps||0);};
+addEventListener('keydown',e=>{const t=e.target,tag=t.tagName||'';
+ if(e.shiftKey&&e.key==='G'){R.classList.toggle('vmg');return;}
+ if(e.shiftKey&&e.key==='N'){R.classList.toggle('vmn');return;}
+ if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.ctrlKey||e.altKey||e.metaKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k==='ArrowDown'||(k===' '&&tag!=='BUTTON')){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev();}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(/^[0-9]$/.test(k)&&S.length>1)show(k==='0'?9:+k-1);
+ else if(typeof VM_KEYS==='function')VM_KEYS(e);});
+st.addEventListener('click',e=>{if(S[cur].inter||e.target.closest('a,button,input,select,label,svg,#vmCount'))return;next();});
+st.addEventListener('contextmenu',e=>{if(S[cur].inter)return;e.preventDefault();prev();});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=Math.abs(k-1)>.002?'scale('+k+')':'';};
+addEventListener('resize',fit);fit();
+show((+M[1]||1)-1);
+})();
+}
+</script>
+</body>
+</html>
