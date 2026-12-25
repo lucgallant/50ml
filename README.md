@@ -22,7 +22,3 @@ branch root, and `CNAME` points it at 50ml.lgworks.ca.
 
 Independent owner research for the YT624 only. Not made or endorsed by Yamaha.
 No sponsors.
-
-**Status:** the full site is staged under `test/` for checking on the live domain
-(https://50ml.lgworks.ca/test/). The root `index.html` stays the coming-soon page until
-the video is live; then `test/` moves to the root.

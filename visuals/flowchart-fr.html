@@ -2,7 +2,6 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Organigramme : l'huile du boîtier</title>
 <meta name="claude:search" content="Organigramme en français, en questions oui ou non, avec trois cas de froid (−40, −30 et −20 °C), pour choisir l'huile du boîtier à vis sans fin de la tarière d'une petite souffleuse. Version cliquable et organigramme complet.">
@@ -179,7 +178,7 @@ html.vm ol.vmsteps .yt{font-size:19px}
 <h1>Neuf questions, trois cas de froid : choisir l'huile du boîtier de la tarière</h1>
 <p>On part de toutes les huiles sur la tablette. Chaque question en élimine quelques-unes. Celles qui survivent à tout sont sûres, et l'huile du fabricant départage les égalités. La note avec le trait rouge sous chaque question, c'est la réponse pour la YT624.</p>
 <p class="flag"><b>Prévoir −40 °C.</b> C'est rare, mais ça arrive. À Kapuskasing, 35 % des hivers ont une nuit à −40 °C ou plus froid, et 82 % ont un matin à −30 °C ou plus froid juste après une chute de neige de 5 cm. Le record pour un matin après une chute de neige : −42 °C, le 16 janvier 1982. L'organigramme passe donc par trois cas. Les notes sous chaque étape donnent la réponse du cas 1.</p>
-<p class="mut">Température de fonctionnement : le boîtier tourne entre la température extérieure et celle-ci + 10 °C (essai à la caméra thermique, 23 déc. 2026). Données météo : NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
+<p class="mut">Température de fonctionnement : le boîtier tourne entre la température extérieure et celle-ci + 10 °C (essai à la caméra thermique, 25 déc. 2026). Données météo : NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
 <div class="modes" role="group" aria-label="Affichage"><button id="mWalk" aria-pressed="true">Question par question</button><button id="mFull" aria-pressed="false">Voir l'organigramme complet</button></div>
 </div></header>
 
@@ -236,7 +235,7 @@ const steps=[
   yt:"Cas 1 : rien n'a passé l'épreuve du sillon, donc on prend la moins pire : la 0W-30 synthétique, la moins d'usure des cinq une fois en marche. Cas 2 : 5W-30 minérale (1,0×); 5W-30 synthétique 2,0×, 0W-30 2,4×. Cas 3 : la 10W-30 de Yamaha, dans la bande à 1,2×.",out:[],win:["0W-30 syn"]},
  {q:"Jusqu'à quelle température le boîtier va-t-il se réchauffer?",rule:"De la température extérieure à celle-ci + 10 °C, peu importe où la souffleuse est entreposée",
   ans:"Pas beaucoup. Le boîtier ne se réchauffe lui-même que de 4 à 5 °C, et la neige tassée le refroidit. Un démarrage au garage n'aide que les premières minutes, et une minute ou deux sans charge ajoute environ 1 °C. L'huile travaille donc presque à la température extérieure tout le temps. La neige et l'air froid refroidissent le boîtier si fortement que c'est la température extérieure qui domine.",
-  yt:"Essai à la caméra thermique, 23 déc. 2026 à −7 °C : sans charge, 4 à 5 °C d'auto-échauffement; dans la neige profonde, le carter est resté près de 0 °C. Cette souffleuse est remisée dans un garage, et son ancienne huile à engrenages n'était quand même pas bonne à −30 °C.",out:[],win:["0W-30 syn"]}
+  yt:"Essai à la caméra thermique, 25 déc. 2026 à −7 °C : sans charge, 4 à 5 °C d'auto-échauffement; dans la neige profonde, le carter est resté près de 0 °C. Cette souffleuse est remisée dans un garage, et son ancienne huile à engrenages n'était quand même pas bonne à −30 °C.",out:[],win:["0W-30 syn"]}
 ];
 let gone=new Set();
 document.getElementById('flow').innerHTML=steps.map((s,i)=>{
@@ -290,7 +289,7 @@ const Q=[
  {id:'leak',k:'Question 7 de 9',q:'Le boîtier fuit-il?',e:"Une huile fluide trouve un joint usé en premier. Réparez le joint; n'épaississez pas l'huile.",
   o:[{l:'Non, les joints sont bons',s:'La YT624 : joints refaits au HondaBond 4',v:'no',yt:1},{l:'Il suinte un peu',s:"Remplacez d'abord les joints (20×30×7 et 20×42×8 à double lèvre)",v:'yes'}]},
  {id:'warm',k:'Question 8 de 9',q:"Jusqu'à quelle température le boîtier va-t-il se réchauffer?",e:"Pas beaucoup. Il ne se réchauffe lui-même que de 4 à 5 °C, et la neige le refroidit. Un démarrage au garage n'aide que les premières minutes. S'il fait x °C dehors, le boîtier tourne entre x °C et environ x + 10 °C, peu importe où la souffleuse est entreposée.",
-  o:[{l:'Donc on choisit pour le froid dehors',s:'Essai à la caméra thermique, 23 déc. 2026',v:1,yt:1}]},
+  o:[{l:'Donc on choisit pour le froid dehors',s:'Essai à la caméra thermique, 25 déc. 2026',v:1,yt:1}]},
  {id:'pick',k:'Question 9 de 9',q:'Quelle survivante choisir?',e:"La moins d'usure gagne. L'usure (le k d'Archard) dépend du film d'huile à la température de fonctionnement : une huile plus épaisse qui ne creuse pas de sillon forme plus de film et use moins. À moins de 2× de la moins d'usure, c'est une égalité, et l'huile du fabricant gagne les égalités.",
   o:[{l:'Montrez-moi mon huile',s:'',v:1,yt:1}]}
 ];

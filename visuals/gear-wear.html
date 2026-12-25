@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YT624 gear wear ranking</title>
 <meta name="claude:search" content="Which oil wears a small snowblower worm gear least: Archard wear coefficient k estimated from oil film thickness for fourteen oils (engine oils, gear oils, transmission fluids, ATF) in three cold cases (−40, −30, −20°C). Three gates: cold rating, no channelling at the start, then least wear. Also called a wear ranking or lubricant wear comparison.">
@@ -86,6 +85,7 @@ dl{margin:0}dt{font-weight:600}dd{margin:0 0 10px}
 a{color:inherit}
 #sens td,#sens th{white-space:normal;text-align:left;vertical-align:top}
 #badmorning .big{font-size:1.6em;margin:6px 0}
+#life .big{font-size:1.6em;margin:6px 0}#life p.pick{font-weight:600;max-width:80ch;margin-top:18px}#life .scroll{margin-top:22px}
 sup{font-size:.6em;line-height:0}
 .fig b sup{font-size:.38em;font-weight:500;vertical-align:1.1em;margin-left:.05em}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:800px){.fgrid{grid-template-columns:1fr}}
@@ -265,11 +265,35 @@ html.vm .vs .keyrow{font-size:22px;margin:0 0 16px}html.vm .vs .key{font-size:22
 <p class="pick">One bad morning costs roughly 1 to 7 years of the premium. If a −40°C start comes along more often than every few years, as in Kapuskasing (a −40°C night in 35% of winters), the insurance pays for itself. Where it almost never comes, 10W-30 wears less, and the gamble is the scuffing risk, not the millimetres.</p>
 <p class="mut">For scale, the 0.2 mm of wear measured on this box equals 13–130 normal seasons. A few cold starts on thick oil explain it far better than normal running. The big unknown is k when starved: it isn't measured for this gearbox, and a factor of 10 either way is possible. Normal k is 1e-8 to 1e-7, central 3e-8; normal season ≈ 3.8 mm³ at 55 N·m; scars ≈ 810 mm².</p>
 </div></section>
+<section class="band alt" id="life"><div class="wrap">
+<h2>How long will a new wheel last?</h2>
+<div class="grid2">
+<div><h3>When it's worn out</h3>
+<p>The worm-gear standard (ISO 14521) puts the wear limit of a worm wheel at 0.3 × module × cos(lead angle) off the tooth flanks. On this wheel: 0.3 × 2.0 × cos 9.2° =</p>
+<p class="big"><b>0.59 mm</b> deep</p>
+<p>The scar gets deeper as volume<sup>2/3</sup> and wider as volume<sup>1/3</sup>, so at the limit it's a lens-shaped groove about <b>0.6 mm deep and 16 mm wide</b> across the 21 mm face. The original wheel (0.2 mm deep, 9 mm wide after 6 seasons) has lost about 140 of its 710 mm³: <b>a fifth</b> of the steel it can lose.</p>
+<p>The ISO limit is a plan-your-replacement number, not the breaking point. Run it until it clunks, with hooked, knife-edge teeth and 1.2–1.8 mm gone, and you get roughly 3 to 4× the hours (an estimate), until a tooth lets go under a slush load.</p></div>
+<div><h3>No oil at all</h3>
+<p>Seals leaked, the box ran dry. Dry steel on steel wears at k 1e-4 to 1e-3 (Archard's tests), thousands of times the normal rate:</p>
+<p class="big"><b>5 to 40 minutes</b></p>
+<p>Less than one driveway, in any climate. More likely the teeth scuff, weld and seize first.</p></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>New wheel, 13 h a season</th><th>Kapuskasing</th><th>Montreal</th></tr></thead>
+<tbody>
+<tr><td>0W-30 synthetic</td><td><b>about 590 h</b><br><small class="mut">46 seasons</small></td><td><b>about 450 h</b><br><small class="mut">35 seasons</small></td></tr>
+<tr><td>10W-30 mineral (Yamaha spec)</td><td><b>about 570 h</b><br><small class="mut">44 seasons · about the same as 0W-30</small></td><td><b>about 1,580 h</b><br><small class="mut">122 seasons · 3.5× longer than 0W-30</small></td></tr>
+<tr><td>80W-90 mineral</td><td class="bad"><b>about 85 h</b><br><small>7 seasons · 1/7 of 0W-30</small></td><td class="bad"><b>about 215 h</b><br><small>17 seasons · half of 0W-30</small></td></tr>
+</tbody></table></div>
+<p class="pick">Reality check on 80W-90: the in-service wheel ran it for four seasons near Timmins, a climate close to Kapuskasing's, and lost only 0.15–0.19 mm. That points to roughly 300–700 hours, not 85. The 10W-30 wheel fits the model well, so the soft spot is the channelling penalty: thick gear oil probably isn't fully starved on cold mornings, and 85 h is a worst case.</p>
+<p><b>Why Kapuskasing comes out even: oil film thickness.</b> On a normal morning, 10W-30's thicker film wears about 3.5× less than 0W-30's. But about two thirds of 10W-30's wear in Kapuskasing comes from the few −35°C mornings when it channels and the teeth run starved; without them it would last about 2,100 hours. 0W-30 never starves, so it gives that back in protection and pays for it with its thinner film every day. On average the two end up even; what the average can't show is the risk of a scuffed tooth on one of those mornings.</p>
+<p class="mut">The season model above, run on every snowfall morning on record (Kapuskasing 1,678 since 1937, Montreal 1,220): 50-minute jobs, about 16 a season, gearbox at outdoor + 7.5°C, break-in counted (about 60 mm³). k about 3e-8 while running and 2e-6 while the oil channels. Every hour figure is ×/÷ about 3; the comparisons between oils are firmer than the hours.</p>
+</div></section>
 <section class="band" id="how"><div class="wrap">
 <h2>How k is estimated</h2>
 <p>Archard: wear volume = k × load × sliding distance ÷ hardness. Load, sliding and hardness are the same whatever the oil, so the oil only changes k. And k depends mostly on the oil film between the teeth compared with their roughness, the film ratio λ.</p>
 <ol class="steps">
-<li><b>Viscosity at running temperature.</b> The box runs at outdoor + 5 to 10°C (thermal-camera test, 23 Dec 2026), so the film is worked out at outdoor + 7.5°C, from each oil's 40 and 100°C datasheet values (Walther, ASTM D341).</li>
+<li><b>Viscosity at running temperature.</b> The box runs at outdoor + 5 to 10°C (thermal-camera test, 25 Dec 2026), so the film is worked out at outdoor + 7.5°C, from each oil's 40 and 100°C datasheet values (Walther, ASTM D341).</li>
 <li><b>Film thickness.</b> Hamrock–Dowson line-contact film for the worm mesh: about 1.4 m/s entrainment, 90 N/mm of load, a 12 mm radius. Cold, thick oil heats itself in the inlet, which cuts the film by 50–80 %, so a thermal correction is applied. Thicker oil still builds more film, just not in proportion.</li>
 <li><b>Base oil.</b> Mineral oils stiffen more under contact pressure (pressure-viscosity about 22 GPa⁻¹, against 15–16 for synthetics), so at the same viscosity they build about 20 % more film. This is the least certain step.</li>
 <li><b>Film to wear.</b> NASA spur-gear tests (Krantz and Kahraman, 2004) measured about 24× less wear for 2.6× more film: wear ∝ 1/λ<sup>3.4</sup>. Above λ ≈ 3 the teeth are fully separated and the wear stops dropping.</li>

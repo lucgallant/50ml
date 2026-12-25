@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gearbox oil flowchart</title>
 <meta name="claude:search" content="A plain-language yes/no flowchart with three cold-climate cases (−40, −30 and −20°C), for choosing the oil in a small snowblower auger worm gearbox. Nine questions about maker's spec, coldest start, hottest running, gear material, leaks and change interval knock candidate oils off a list until one is left. Also called a decision tree or oil selection algorithm.">
@@ -179,7 +178,7 @@ html.vm ol.vmsteps .yt{font-size:19px}
 <h1>Nine questions, three cold cases: how to pick the auger gearbox oil</h1>
 <p>Start with every oil on the shelf. Each question knocks some off. Whatever survives them all is safe, and the maker's spec breaks the tie. The note with the red line under each question is the YT624 answer.</p>
 <p class="flag"><b>Plan for −40°C.</b> It's rare, but it's real. In Kapuskasing, 35 % of winters have a night at −40°C or colder, and 82 % have a morning at −30°C or colder right after a 5 cm snowfall. The record morning after a snowfall was −42°C, on 16 January 1982. So the flowchart works through three cases. The notes under each step give the Case 1 answer.</p>
-<p class="mut">Running temperature: the box runs at outdoor to outdoor + 10°C (thermal-camera test, 23 Dec 2026). Weather data: NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
+<p class="mut">Running temperature: the box runs at outdoor to outdoor + 10°C (thermal-camera test, 25 Dec 2026). Weather data: NOAA GHCN-Daily, Kapuskasing A, 1937–2026.</p>
 <div class="modes" role="group" aria-label="View"><button id="mWalk" aria-pressed="true">Click through it</button><button id="mFull" aria-pressed="false">See the full chart</button></div>
 </div></header>
 
@@ -236,7 +235,7 @@ const steps=[
   yt:"Case 1: nothing passed the channel test, so take the least bad: 0W-30 synthetic, the least wear of the five once running. Case 2: 5W-30 mineral (1.0×); 5W-30 synthetic 2.0×, 0W-30 2.4×. Case 3: Yamaha's 10W-30, in the band at 1.2×.",out:[],win:["0W-30 syn"]},
  {q:"How warm will the box get?",rule:"Outdoor to outdoor + 10°C, regardless of where it's stored",
   ans:"Not much. The box heats itself by only 4–5°C, and packed snow pulls it back down. A garage start only helps for the first few minutes, and a minute or two off-load adds about 1°C. So the oil works at close to the outdoor temperature the whole time.",
-  yt:"Thermal-camera test, 23 Dec 2026 at −7°C: no load gave 4–5°C of self-heating; in deep snow the case stayed near 0°C. This machine is kept in a garage, and its old gear oil still wasn't good at −30°C.",out:[],win:["0W-30 syn"]}
+  yt:"Thermal-camera test, 25 Dec 2026 at −7°C: no load gave 4–5°C of self-heating; in deep snow the case stayed near 0°C. This machine is kept in a garage, and its old gear oil still wasn't good at −30°C.",out:[],win:["0W-30 syn"]}
 ];
 let gone=new Set();
 document.getElementById('flow').innerHTML=steps.map((s,i)=>{
@@ -290,7 +289,7 @@ const Q=[
  {id:'leak',k:'Question 7 of 9',q:'Does the box leak?',e:"A thin oil finds a worn seal first. Fix the seal, don't thicken the oil.",
   o:[{l:'No, the seals are good',s:'The YT624: resealed with HondaBond 4',v:'no',yt:1},{l:'It weeps a little',s:'Replace the seals (20×30×7 and 20×42×8 double-lip) first',v:'yes'}]},
  {id:'warm',k:'Question 8 of 9',q:'How warm will the box get?',e:'Not much. It heats itself only 4–5°C and snow pulls it back down. A garage start helps for the first few minutes only. If it’s x°C outside, the box runs at x°C to about x + 10°C.',
-  o:[{l:'So pick for the cold outside',s:'Thermal-camera test, 23 Dec 2026',v:1,yt:1}]},
+  o:[{l:'So pick for the cold outside',s:'Thermal-camera test, 25 Dec 2026',v:1,yt:1}]},
  {id:'pick',k:'Question 9 of 9',q:'Which survivor do I pick?',e:"Least wear wins. Wear (Archard's k) comes from the oil film at running temperature: a thicker oil that doesn't channel builds more film and wears less. Within 2× of the least wear is a tie, and the maker's oil wins a tie.",
   o:[{l:'Show me my oil',s:'',v:1,yt:1}]}
 ];
